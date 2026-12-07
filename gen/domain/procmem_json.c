@@ -3,6 +3,7 @@
 
 #include "procmem_json.h"
 #include <yyjson.h>
+#include <stdio.h>
 #include <string.h>
 
 int ProcHandle_to_json(const ProcHandle *obj, char *buf, size_t size) {
@@ -40,7 +41,7 @@ int ProcHandle_from_json(const char *json, ProcHandle *obj) {
     yyjson_val *v_error_code = yyjson_obj_get(root, "error_code");
     if (v_error_code) obj->error_code = yyjson_get_int(v_error_code);
     yyjson_val *v_error_msg = yyjson_obj_get(root, "error_msg");
-    if (v_error_msg) strncpy(obj->error_msg, yyjson_get_str(v_error_msg), sizeof(obj->error_msg)-1);
+    if (v_error_msg) { const char *s_error_msg = yyjson_get_str(v_error_msg); if (s_error_msg) snprintf(obj->error_msg, sizeof(obj->error_msg), "%s", s_error_msg); }
 
     yyjson_doc_free(doc);
     return 0;
@@ -81,7 +82,7 @@ int MemRegion_from_json(const char *json, MemRegion *obj) {
     yyjson_val *v_type = yyjson_obj_get(root, "type");
     if (v_type) obj->type = yyjson_get_int(v_type);
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
 
     yyjson_doc_free(doc);
     return 0;
@@ -166,7 +167,7 @@ int PlatformInfo_from_json(const char *json, PlatformInfo *obj) {
     yyjson_val *v_can_self = yyjson_obj_get(root, "can_self");
     if (v_can_self) obj->can_self = yyjson_get_int(v_can_self);
     yyjson_val *v_backend = yyjson_obj_get(root, "backend");
-    if (v_backend) strncpy(obj->backend, yyjson_get_str(v_backend), sizeof(obj->backend)-1);
+    if (v_backend) { const char *s_backend = yyjson_get_str(v_backend); if (s_backend) snprintf(obj->backend, sizeof(obj->backend), "%s", s_backend); }
 
     yyjson_doc_free(doc);
     return 0;

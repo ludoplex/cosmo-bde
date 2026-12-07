@@ -3,6 +3,7 @@
 
 #include "objdiff_json.h"
 #include <yyjson.h>
+#include <stdio.h>
 #include <string.h>
 
 int ObjSymbol_to_json(const ObjSymbol *obj, char *buf, size_t size) {
@@ -33,7 +34,7 @@ int ObjSymbol_from_json(const char *json, ObjSymbol *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_address = yyjson_obj_get(root, "address");
     if (v_address) obj->address = yyjson_get_uint(v_address);
     yyjson_val *v_size = yyjson_obj_get(root, "size");
@@ -43,7 +44,7 @@ int ObjSymbol_from_json(const char *json, ObjSymbol *obj) {
     yyjson_val *v_bind = yyjson_obj_get(root, "bind");
     if (v_bind) obj->bind = yyjson_get_int(v_bind);
     yyjson_val *v_section = yyjson_obj_get(root, "section");
-    if (v_section) strncpy(obj->section, yyjson_get_str(v_section), sizeof(obj->section)-1);
+    if (v_section) { const char *s_section = yyjson_get_str(v_section); if (s_section) snprintf(obj->section, sizeof(obj->section), "%s", s_section); }
 
     yyjson_doc_free(doc);
     return 0;
@@ -78,7 +79,7 @@ int FuncDiff_from_json(const char *json, FuncDiff *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_status = yyjson_obj_get(root, "status");
     if (v_status) obj->status = yyjson_get_int(v_status);
     yyjson_val *v_old_addr = yyjson_obj_get(root, "old_addr");
@@ -128,9 +129,9 @@ int DiffSession_from_json(const char *json, DiffSession *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_old_path = yyjson_obj_get(root, "old_path");
-    if (v_old_path) strncpy(obj->old_path, yyjson_get_str(v_old_path), sizeof(obj->old_path)-1);
+    if (v_old_path) { const char *s_old_path = yyjson_get_str(v_old_path); if (s_old_path) snprintf(obj->old_path, sizeof(obj->old_path), "%s", s_old_path); }
     yyjson_val *v_new_path = yyjson_obj_get(root, "new_path");
-    if (v_new_path) strncpy(obj->new_path, yyjson_get_str(v_new_path), sizeof(obj->new_path)-1);
+    if (v_new_path) { const char *s_new_path = yyjson_get_str(v_new_path); if (s_new_path) snprintf(obj->new_path, sizeof(obj->new_path), "%s", s_new_path); }
     yyjson_val *v_backend = yyjson_obj_get(root, "backend");
     if (v_backend) obj->backend = yyjson_get_int(v_backend);
     yyjson_val *v_status = yyjson_obj_get(root, "status");
@@ -146,7 +147,7 @@ int DiffSession_from_json(const char *json, DiffSession *obj) {
     yyjson_val *v_removed_funcs = yyjson_obj_get(root, "removed_funcs");
     if (v_removed_funcs) obj->removed_funcs = yyjson_get_uint(v_removed_funcs);
     yyjson_val *v_error_msg = yyjson_obj_get(root, "error_msg");
-    if (v_error_msg) strncpy(obj->error_msg, yyjson_get_str(v_error_msg), sizeof(obj->error_msg)-1);
+    if (v_error_msg) { const char *s_error_msg = yyjson_get_str(v_error_msg); if (s_error_msg) snprintf(obj->error_msg, sizeof(obj->error_msg), "%s", s_error_msg); }
 
     yyjson_doc_free(doc);
     return 0;
@@ -180,11 +181,11 @@ int WamrState_from_json(const char *json, WamrState *obj) {
     yyjson_val *v_initialized = yyjson_obj_get(root, "initialized");
     if (v_initialized) obj->initialized = yyjson_get_int(v_initialized);
     yyjson_val *v_module_path = yyjson_obj_get(root, "module_path");
-    if (v_module_path) strncpy(obj->module_path, yyjson_get_str(v_module_path), sizeof(obj->module_path)-1);
+    if (v_module_path) { const char *s_module_path = yyjson_get_str(v_module_path); if (s_module_path) snprintf(obj->module_path, sizeof(obj->module_path), "%s", s_module_path); }
     yyjson_val *v_memory_size = yyjson_obj_get(root, "memory_size");
     if (v_memory_size) obj->memory_size = yyjson_get_uint(v_memory_size);
     yyjson_val *v_error_msg = yyjson_obj_get(root, "error_msg");
-    if (v_error_msg) strncpy(obj->error_msg, yyjson_get_str(v_error_msg), sizeof(obj->error_msg)-1);
+    if (v_error_msg) { const char *s_error_msg = yyjson_get_str(v_error_msg); if (s_error_msg) snprintf(obj->error_msg, sizeof(obj->error_msg), "%s", s_error_msg); }
 
     yyjson_doc_free(doc);
     return 0;

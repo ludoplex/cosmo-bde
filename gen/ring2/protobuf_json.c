@@ -3,6 +3,7 @@
 
 #include "protobuf_json.h"
 #include <yyjson.h>
+#include <stdio.h>
 #include <string.h>
 
 int ProtoField_to_json(const ProtoField *obj, char *buf, size_t size) {
@@ -37,17 +38,17 @@ int ProtoField_from_json(const char *json, ProtoField *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_field_number = yyjson_obj_get(root, "field_number");
     if (v_field_number) obj->field_number = yyjson_get_int(v_field_number);
     yyjson_val *v_field_type = yyjson_obj_get(root, "field_type");
     if (v_field_type) obj->field_type = yyjson_get_uint(v_field_type);
     yyjson_val *v_type_name = yyjson_obj_get(root, "type_name");
-    if (v_type_name) strncpy(obj->type_name, yyjson_get_str(v_type_name), sizeof(obj->type_name)-1);
+    if (v_type_name) { const char *s_type_name = yyjson_get_str(v_type_name); if (s_type_name) snprintf(obj->type_name, sizeof(obj->type_name), "%s", s_type_name); }
     yyjson_val *v_label = yyjson_obj_get(root, "label");
     if (v_label) obj->label = yyjson_get_uint(v_label);
     yyjson_val *v_default_value = yyjson_obj_get(root, "default_value");
-    if (v_default_value) strncpy(obj->default_value, yyjson_get_str(v_default_value), sizeof(obj->default_value)-1);
+    if (v_default_value) { const char *s_default_value = yyjson_get_str(v_default_value); if (s_default_value) snprintf(obj->default_value, sizeof(obj->default_value), "%s", s_default_value); }
     yyjson_val *v_oneof_index = yyjson_obj_get(root, "oneof_index");
     if (v_oneof_index) obj->oneof_index = yyjson_get_int(v_oneof_index);
     yyjson_val *v_packed = yyjson_obj_get(root, "packed");
@@ -55,7 +56,7 @@ int ProtoField_from_json(const char *json, ProtoField *obj) {
     yyjson_val *v_deprecated = yyjson_obj_get(root, "deprecated");
     if (v_deprecated) obj->deprecated = yyjson_get_int(v_deprecated);
     yyjson_val *v_json_name = yyjson_obj_get(root, "json_name");
-    if (v_json_name) strncpy(obj->json_name, yyjson_get_str(v_json_name), sizeof(obj->json_name)-1);
+    if (v_json_name) { const char *s_json_name = yyjson_get_str(v_json_name); if (s_json_name) snprintf(obj->json_name, sizeof(obj->json_name), "%s", s_json_name); }
 
     yyjson_doc_free(doc);
     return 0;
@@ -92,9 +93,9 @@ int ProtoMessage_from_json(const char *json, ProtoMessage *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_full_name = yyjson_obj_get(root, "full_name");
-    if (v_full_name) strncpy(obj->full_name, yyjson_get_str(v_full_name), sizeof(obj->full_name)-1);
+    if (v_full_name) { const char *s_full_name = yyjson_get_str(v_full_name); if (s_full_name) snprintf(obj->full_name, sizeof(obj->full_name), "%s", s_full_name); }
     yyjson_val *v_field_count = yyjson_obj_get(root, "field_count");
     if (v_field_count) obj->field_count = yyjson_get_int(v_field_count);
     yyjson_val *v_nested_type_count = yyjson_obj_get(root, "nested_type_count");
@@ -104,9 +105,9 @@ int ProtoMessage_from_json(const char *json, ProtoMessage *obj) {
     yyjson_val *v_oneof_count = yyjson_obj_get(root, "oneof_count");
     if (v_oneof_count) obj->oneof_count = yyjson_get_int(v_oneof_count);
     yyjson_val *v_reserved_ranges = yyjson_obj_get(root, "reserved_ranges");
-    if (v_reserved_ranges) strncpy(obj->reserved_ranges, yyjson_get_str(v_reserved_ranges), sizeof(obj->reserved_ranges)-1);
+    if (v_reserved_ranges) { const char *s_reserved_ranges = yyjson_get_str(v_reserved_ranges); if (s_reserved_ranges) snprintf(obj->reserved_ranges, sizeof(obj->reserved_ranges), "%s", s_reserved_ranges); }
     yyjson_val *v_reserved_names = yyjson_obj_get(root, "reserved_names");
-    if (v_reserved_names) strncpy(obj->reserved_names, yyjson_get_str(v_reserved_names), sizeof(obj->reserved_names)-1);
+    if (v_reserved_names) { const char *s_reserved_names = yyjson_get_str(v_reserved_names); if (s_reserved_names) snprintf(obj->reserved_names, sizeof(obj->reserved_names), "%s", s_reserved_names); }
     yyjson_val *v_deprecated = yyjson_obj_get(root, "deprecated");
     if (v_deprecated) obj->deprecated = yyjson_get_int(v_deprecated);
 
@@ -141,9 +142,9 @@ int ProtoEnum_from_json(const char *json, ProtoEnum *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_full_name = yyjson_obj_get(root, "full_name");
-    if (v_full_name) strncpy(obj->full_name, yyjson_get_str(v_full_name), sizeof(obj->full_name)-1);
+    if (v_full_name) { const char *s_full_name = yyjson_get_str(v_full_name); if (s_full_name) snprintf(obj->full_name, sizeof(obj->full_name), "%s", s_full_name); }
     yyjson_val *v_value_count = yyjson_obj_get(root, "value_count");
     if (v_value_count) obj->value_count = yyjson_get_int(v_value_count);
     yyjson_val *v_allow_alias = yyjson_obj_get(root, "allow_alias");
@@ -180,7 +181,7 @@ int ProtoEnumValue_from_json(const char *json, ProtoEnumValue *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_number = yyjson_obj_get(root, "number");
     if (v_number) obj->number = yyjson_get_int(v_number);
     yyjson_val *v_deprecated = yyjson_obj_get(root, "deprecated");
@@ -214,7 +215,7 @@ int ProtoOneof_from_json(const char *json, ProtoOneof *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_field_count = yyjson_obj_get(root, "field_count");
     if (v_field_count) obj->field_count = yyjson_get_int(v_field_count);
 
@@ -248,9 +249,9 @@ int ProtoService_from_json(const char *json, ProtoService *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_full_name = yyjson_obj_get(root, "full_name");
-    if (v_full_name) strncpy(obj->full_name, yyjson_get_str(v_full_name), sizeof(obj->full_name)-1);
+    if (v_full_name) { const char *s_full_name = yyjson_get_str(v_full_name); if (s_full_name) snprintf(obj->full_name, sizeof(obj->full_name), "%s", s_full_name); }
     yyjson_val *v_method_count = yyjson_obj_get(root, "method_count");
     if (v_method_count) obj->method_count = yyjson_get_int(v_method_count);
     yyjson_val *v_deprecated = yyjson_obj_get(root, "deprecated");
@@ -288,11 +289,11 @@ int ProtoMethod_from_json(const char *json, ProtoMethod *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_input_type = yyjson_obj_get(root, "input_type");
-    if (v_input_type) strncpy(obj->input_type, yyjson_get_str(v_input_type), sizeof(obj->input_type)-1);
+    if (v_input_type) { const char *s_input_type = yyjson_get_str(v_input_type); if (s_input_type) snprintf(obj->input_type, sizeof(obj->input_type), "%s", s_input_type); }
     yyjson_val *v_output_type = yyjson_obj_get(root, "output_type");
-    if (v_output_type) strncpy(obj->output_type, yyjson_get_str(v_output_type), sizeof(obj->output_type)-1);
+    if (v_output_type) { const char *s_output_type = yyjson_get_str(v_output_type); if (s_output_type) snprintf(obj->output_type, sizeof(obj->output_type), "%s", s_output_type); }
     yyjson_val *v_client_streaming = yyjson_obj_get(root, "client_streaming");
     if (v_client_streaming) obj->client_streaming = yyjson_get_int(v_client_streaming);
     yyjson_val *v_server_streaming = yyjson_obj_get(root, "server_streaming");
@@ -335,11 +336,11 @@ int ProtoFile_from_json(const char *json, ProtoFile *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_package = yyjson_obj_get(root, "package");
-    if (v_package) strncpy(obj->package, yyjson_get_str(v_package), sizeof(obj->package)-1);
+    if (v_package) { const char *s_package = yyjson_get_str(v_package); if (s_package) snprintf(obj->package, sizeof(obj->package), "%s", s_package); }
     yyjson_val *v_syntax = yyjson_obj_get(root, "syntax");
-    if (v_syntax) strncpy(obj->syntax, yyjson_get_str(v_syntax), sizeof(obj->syntax)-1);
+    if (v_syntax) { const char *s_syntax = yyjson_get_str(v_syntax); if (s_syntax) snprintf(obj->syntax, sizeof(obj->syntax), "%s", s_syntax); }
     yyjson_val *v_message_count = yyjson_obj_get(root, "message_count");
     if (v_message_count) obj->message_count = yyjson_get_int(v_message_count);
     yyjson_val *v_enum_count = yyjson_obj_get(root, "enum_count");
@@ -382,7 +383,7 @@ int ProtoImport_from_json(const char *json, ProtoImport *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_file_path = yyjson_obj_get(root, "file_path");
-    if (v_file_path) strncpy(obj->file_path, yyjson_get_str(v_file_path), sizeof(obj->file_path)-1);
+    if (v_file_path) { const char *s_file_path = yyjson_get_str(v_file_path); if (s_file_path) snprintf(obj->file_path, sizeof(obj->file_path), "%s", s_file_path); }
     yyjson_val *v_is_public = yyjson_obj_get(root, "is_public");
     if (v_is_public) obj->is_public = yyjson_get_int(v_is_public);
     yyjson_val *v_is_weak = yyjson_obj_get(root, "is_weak");
@@ -420,11 +421,11 @@ int ProtocCConfig_from_json(const char *json, ProtocCConfig *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_input_path = yyjson_obj_get(root, "input_path");
-    if (v_input_path) strncpy(obj->input_path, yyjson_get_str(v_input_path), sizeof(obj->input_path)-1);
+    if (v_input_path) { const char *s_input_path = yyjson_get_str(v_input_path); if (s_input_path) snprintf(obj->input_path, sizeof(obj->input_path), "%s", s_input_path); }
     yyjson_val *v_output_dir = yyjson_obj_get(root, "output_dir");
-    if (v_output_dir) strncpy(obj->output_dir, yyjson_get_str(v_output_dir), sizeof(obj->output_dir)-1);
+    if (v_output_dir) { const char *s_output_dir = yyjson_get_str(v_output_dir); if (s_output_dir) snprintf(obj->output_dir, sizeof(obj->output_dir), "%s", s_output_dir); }
     yyjson_val *v_include_paths = yyjson_obj_get(root, "include_paths");
-    if (v_include_paths) strncpy(obj->include_paths, yyjson_get_str(v_include_paths), sizeof(obj->include_paths)-1);
+    if (v_include_paths) { const char *s_include_paths = yyjson_get_str(v_include_paths); if (s_include_paths) snprintf(obj->include_paths, sizeof(obj->include_paths), "%s", s_include_paths); }
     yyjson_val *v_generate_rpc = yyjson_obj_get(root, "generate_rpc");
     if (v_generate_rpc) obj->generate_rpc = yyjson_get_int(v_generate_rpc);
     yyjson_val *v_generate_pack = yyjson_obj_get(root, "generate_pack");
@@ -474,7 +475,7 @@ int ProtoParseState_from_json(const char *json, ProtoParseState *obj) {
     yyjson_val *v_error_code = yyjson_obj_get(root, "error_code");
     if (v_error_code) obj->error_code = yyjson_get_int(v_error_code);
     yyjson_val *v_error_msg = yyjson_obj_get(root, "error_msg");
-    if (v_error_msg) strncpy(obj->error_msg, yyjson_get_str(v_error_msg), sizeof(obj->error_msg)-1);
+    if (v_error_msg) { const char *s_error_msg = yyjson_get_str(v_error_msg); if (s_error_msg) snprintf(obj->error_msg, sizeof(obj->error_msg), "%s", s_error_msg); }
 
     yyjson_doc_free(doc);
     return 0;

@@ -2,6 +2,7 @@
 /* SQLite bindings */
 
 #include "openmodelica_sql.h"
+#include <stdio.h>
 #include <string.h>
 
 int MoVariable_create_table(sqlite3 *db) {
@@ -49,18 +50,18 @@ int MoVariable_select_by_id(sqlite3 *db, int64_t id, MoVariable *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
     obj->var_type = sqlite3_column_int64(stmt, 1);
     obj->variability = sqlite3_column_int64(stmt, 2);
     obj->causality = sqlite3_column_int64(stmt, 3);
-    strncpy(obj->start_value, (const char*)sqlite3_column_text(stmt, 4), sizeof(obj->start_value)-1);
-    strncpy(obj->unit, (const char*)sqlite3_column_text(stmt, 5), sizeof(obj->unit)-1);
-    strncpy(obj->display_unit, (const char*)sqlite3_column_text(stmt, 6), sizeof(obj->display_unit)-1);
+    { const unsigned char *t_start_value = sqlite3_column_text(stmt, 4); snprintf(obj->start_value, sizeof(obj->start_value), "%s", t_start_value ? (const char*)t_start_value : ""); }
+    { const unsigned char *t_unit = sqlite3_column_text(stmt, 5); snprintf(obj->unit, sizeof(obj->unit), "%s", t_unit ? (const char*)t_unit : ""); }
+    { const unsigned char *t_display_unit = sqlite3_column_text(stmt, 6); snprintf(obj->display_unit, sizeof(obj->display_unit), "%s", t_display_unit ? (const char*)t_display_unit : ""); }
     obj->min_value = sqlite3_column_double(stmt, 7);
     obj->max_value = sqlite3_column_double(stmt, 8);
     obj->nominal = sqlite3_column_double(stmt, 9);
     obj->fixed = sqlite3_column_int64(stmt, 10);
-    strncpy(obj->description, (const char*)sqlite3_column_text(stmt, 11), sizeof(obj->description)-1);
+    { const unsigned char *t_description = sqlite3_column_text(stmt, 11); snprintf(obj->description, sizeof(obj->description), "%s", t_description ? (const char*)t_description : ""); }
     sqlite3_finalize(stmt);
     return 0;
 }
@@ -97,9 +98,9 @@ int MoEquation_select_by_id(sqlite3 *db, int64_t id, MoEquation *obj) {
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
     obj->equation_type = sqlite3_column_int64(stmt, 0);
-    strncpy(obj->lhs, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->lhs)-1);
-    strncpy(obj->rhs, (const char*)sqlite3_column_text(stmt, 2), sizeof(obj->rhs)-1);
-    strncpy(obj->condition, (const char*)sqlite3_column_text(stmt, 3), sizeof(obj->condition)-1);
+    { const unsigned char *t_lhs = sqlite3_column_text(stmt, 1); snprintf(obj->lhs, sizeof(obj->lhs), "%s", t_lhs ? (const char*)t_lhs : ""); }
+    { const unsigned char *t_rhs = sqlite3_column_text(stmt, 2); snprintf(obj->rhs, sizeof(obj->rhs), "%s", t_rhs ? (const char*)t_rhs : ""); }
+    { const unsigned char *t_condition = sqlite3_column_text(stmt, 3); snprintf(obj->condition, sizeof(obj->condition), "%s", t_condition ? (const char*)t_condition : ""); }
     obj->is_initial = sqlite3_column_int64(stmt, 4);
     sqlite3_finalize(stmt);
     return 0;
@@ -136,8 +137,8 @@ int MoConnector_select_by_id(sqlite3 *db, int64_t id, MoConnector *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
-    strncpy(obj->connector_type, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->connector_type)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
+    { const unsigned char *t_connector_type = sqlite3_column_text(stmt, 1); snprintf(obj->connector_type, sizeof(obj->connector_type), "%s", t_connector_type ? (const char*)t_connector_type : ""); }
     obj->is_flow = sqlite3_column_int64(stmt, 2);
     obj->is_stream = sqlite3_column_int64(stmt, 3);
     obj->variable_count = sqlite3_column_int64(stmt, 4);
@@ -180,8 +181,8 @@ int MoComponent_select_by_id(sqlite3 *db, int64_t id, MoComponent *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
-    strncpy(obj->type_name, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->type_name)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
+    { const unsigned char *t_type_name = sqlite3_column_text(stmt, 1); snprintf(obj->type_name, sizeof(obj->type_name), "%s", t_type_name ? (const char*)t_type_name : ""); }
     obj->is_replaceable = sqlite3_column_int64(stmt, 2);
     obj->is_final = sqlite3_column_int64(stmt, 3);
     obj->is_inner = sqlite3_column_int64(stmt, 4);
@@ -220,10 +221,10 @@ int MoConnection_select_by_id(sqlite3 *db, int64_t id, MoConnection *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->from_component, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->from_component)-1);
-    strncpy(obj->from_connector, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->from_connector)-1);
-    strncpy(obj->to_component, (const char*)sqlite3_column_text(stmt, 2), sizeof(obj->to_component)-1);
-    strncpy(obj->to_connector, (const char*)sqlite3_column_text(stmt, 3), sizeof(obj->to_connector)-1);
+    { const unsigned char *t_from_component = sqlite3_column_text(stmt, 0); snprintf(obj->from_component, sizeof(obj->from_component), "%s", t_from_component ? (const char*)t_from_component : ""); }
+    { const unsigned char *t_from_connector = sqlite3_column_text(stmt, 1); snprintf(obj->from_connector, sizeof(obj->from_connector), "%s", t_from_connector ? (const char*)t_from_connector : ""); }
+    { const unsigned char *t_to_component = sqlite3_column_text(stmt, 2); snprintf(obj->to_component, sizeof(obj->to_component), "%s", t_to_component ? (const char*)t_to_component : ""); }
+    { const unsigned char *t_to_connector = sqlite3_column_text(stmt, 3); snprintf(obj->to_connector, sizeof(obj->to_connector), "%s", t_to_connector ? (const char*)t_to_connector : ""); }
     sqlite3_finalize(stmt);
     return 0;
 }
@@ -269,7 +270,7 @@ int MoClass_select_by_id(sqlite3 *db, int64_t id, MoClass *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
     obj->class_type = sqlite3_column_int64(stmt, 1);
     obj->is_partial = sqlite3_column_int64(stmt, 2);
     obj->is_encapsulated = sqlite3_column_int64(stmt, 3);
@@ -278,7 +279,7 @@ int MoClass_select_by_id(sqlite3 *db, int64_t id, MoClass *obj) {
     obj->equation_count = sqlite3_column_int64(stmt, 6);
     obj->component_count = sqlite3_column_int64(stmt, 7);
     obj->connection_count = sqlite3_column_int64(stmt, 8);
-    strncpy(obj->description, (const char*)sqlite3_column_text(stmt, 9), sizeof(obj->description)-1);
+    { const unsigned char *t_description = sqlite3_column_text(stmt, 9); snprintf(obj->description, sizeof(obj->description), "%s", t_description ? (const char*)t_description : ""); }
     sqlite3_finalize(stmt);
     return 0;
 }
@@ -312,8 +313,8 @@ int MoPackage_select_by_id(sqlite3 *db, int64_t id, MoPackage *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
-    strncpy(obj->version, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->version)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
+    { const unsigned char *t_version = sqlite3_column_text(stmt, 1); snprintf(obj->version, sizeof(obj->version), "%s", t_version ? (const char*)t_version : ""); }
     obj->class_count = sqlite3_column_int64(stmt, 2);
     obj->uses_count = sqlite3_column_int64(stmt, 3);
     sqlite3_finalize(stmt);
@@ -359,8 +360,8 @@ int MoSimulationConfig_select_by_id(sqlite3 *db, int64_t id, MoSimulationConfig 
     obj->stop_time = sqlite3_column_double(stmt, 1);
     obj->step_size = sqlite3_column_double(stmt, 2);
     obj->tolerance = sqlite3_column_double(stmt, 3);
-    strncpy(obj->solver, (const char*)sqlite3_column_text(stmt, 4), sizeof(obj->solver)-1);
-    strncpy(obj->output_format, (const char*)sqlite3_column_text(stmt, 5), sizeof(obj->output_format)-1);
+    { const unsigned char *t_solver = sqlite3_column_text(stmt, 4); snprintf(obj->solver, sizeof(obj->solver), "%s", t_solver ? (const char*)t_solver : ""); }
+    { const unsigned char *t_output_format = sqlite3_column_text(stmt, 5); snprintf(obj->output_format, sizeof(obj->output_format), "%s", t_output_format ? (const char*)t_output_format : ""); }
     obj->number_of_intervals = sqlite3_column_int64(stmt, 6);
     sqlite3_finalize(stmt);
     return 0;
@@ -403,9 +404,9 @@ int OmcCompilerConfig_select_by_id(sqlite3 *db, int64_t id, OmcCompilerConfig *o
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->input_path, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->input_path)-1);
-    strncpy(obj->output_dir, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->output_dir)-1);
-    strncpy(obj->target, (const char*)sqlite3_column_text(stmt, 2), sizeof(obj->target)-1);
+    { const unsigned char *t_input_path = sqlite3_column_text(stmt, 0); snprintf(obj->input_path, sizeof(obj->input_path), "%s", t_input_path ? (const char*)t_input_path : ""); }
+    { const unsigned char *t_output_dir = sqlite3_column_text(stmt, 1); snprintf(obj->output_dir, sizeof(obj->output_dir), "%s", t_output_dir ? (const char*)t_output_dir : ""); }
+    { const unsigned char *t_target = sqlite3_column_text(stmt, 2); snprintf(obj->target, sizeof(obj->target), "%s", t_target ? (const char*)t_target : ""); }
     obj->generate_code = sqlite3_column_int64(stmt, 3);
     obj->generate_makefile = sqlite3_column_int64(stmt, 4);
     obj->debug_info = sqlite3_column_int64(stmt, 5);
@@ -446,11 +447,11 @@ int MoFmuConfig_select_by_id(sqlite3 *db, int64_t id, MoFmuConfig *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->fmu_name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->fmu_name)-1);
+    { const unsigned char *t_fmu_name = sqlite3_column_text(stmt, 0); snprintf(obj->fmu_name, sizeof(obj->fmu_name), "%s", t_fmu_name ? (const char*)t_fmu_name : ""); }
     obj->fmu_type = sqlite3_column_int64(stmt, 1);
-    strncpy(obj->fmu_version, (const char*)sqlite3_column_text(stmt, 2), sizeof(obj->fmu_version)-1);
+    { const unsigned char *t_fmu_version = sqlite3_column_text(stmt, 2); snprintf(obj->fmu_version, sizeof(obj->fmu_version), "%s", t_fmu_version ? (const char*)t_fmu_version : ""); }
     obj->include_source = sqlite3_column_int64(stmt, 3);
-    strncpy(obj->platforms, (const char*)sqlite3_column_text(stmt, 4), sizeof(obj->platforms)-1);
+    { const unsigned char *t_platforms = sqlite3_column_text(stmt, 4); snprintf(obj->platforms, sizeof(obj->platforms), "%s", t_platforms ? (const char*)t_platforms : ""); }
     sqlite3_finalize(stmt);
     return 0;
 }

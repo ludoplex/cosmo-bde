@@ -3,6 +3,7 @@
 
 #include "livereload_json.h"
 #include <yyjson.h>
+#include <stdio.h>
 #include <string.h>
 
 int LiveReloadConfig_to_json(const LiveReloadConfig *obj, char *buf, size_t size) {
@@ -37,13 +38,13 @@ int LiveReloadConfig_from_json(const char *json, LiveReloadConfig *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_source_dir = yyjson_obj_get(root, "source_dir");
-    if (v_source_dir) strncpy(obj->source_dir, yyjson_get_str(v_source_dir), sizeof(obj->source_dir)-1);
+    if (v_source_dir) { const char *s_source_dir = yyjson_get_str(v_source_dir); if (s_source_dir) snprintf(obj->source_dir, sizeof(obj->source_dir), "%s", s_source_dir); }
     yyjson_val *v_compiler = yyjson_obj_get(root, "compiler");
-    if (v_compiler) strncpy(obj->compiler, yyjson_get_str(v_compiler), sizeof(obj->compiler)-1);
+    if (v_compiler) { const char *s_compiler = yyjson_get_str(v_compiler); if (s_compiler) snprintf(obj->compiler, sizeof(obj->compiler), "%s", s_compiler); }
     yyjson_val *v_compiler_flags = yyjson_obj_get(root, "compiler_flags");
-    if (v_compiler_flags) strncpy(obj->compiler_flags, yyjson_get_str(v_compiler_flags), sizeof(obj->compiler_flags)-1);
+    if (v_compiler_flags) { const char *s_compiler_flags = yyjson_get_str(v_compiler_flags); if (s_compiler_flags) snprintf(obj->compiler_flags, sizeof(obj->compiler_flags), "%s", s_compiler_flags); }
     yyjson_val *v_cache_dir = yyjson_obj_get(root, "cache_dir");
-    if (v_cache_dir) strncpy(obj->cache_dir, yyjson_get_str(v_cache_dir), sizeof(obj->cache_dir)-1);
+    if (v_cache_dir) { const char *s_cache_dir = yyjson_get_str(v_cache_dir); if (s_cache_dir) snprintf(obj->cache_dir, sizeof(obj->cache_dir), "%s", s_cache_dir); }
     yyjson_val *v_watch_interval_ms = yyjson_obj_get(root, "watch_interval_ms");
     if (v_watch_interval_ms) obj->watch_interval_ms = yyjson_get_uint(v_watch_interval_ms);
     yyjson_val *v_enable_hot_patch = yyjson_obj_get(root, "enable_hot_patch");
@@ -87,13 +88,13 @@ int FunctionInfo_from_json(const char *json, FunctionInfo *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_address = yyjson_obj_get(root, "address");
     if (v_address) obj->address = yyjson_get_uint(v_address);
     yyjson_val *v_size = yyjson_obj_get(root, "size");
     if (v_size) obj->size = yyjson_get_uint(v_size);
     yyjson_val *v_section = yyjson_obj_get(root, "section");
-    if (v_section) strncpy(obj->section, yyjson_get_str(v_section), sizeof(obj->section)-1);
+    if (v_section) { const char *s_section = yyjson_get_str(v_section); if (s_section) snprintf(obj->section, sizeof(obj->section), "%s", s_section); }
 
     yyjson_doc_free(doc);
     return 0;
@@ -131,7 +132,7 @@ int PatchInfo_from_json(const char *json, PatchInfo *obj) {
     yyjson_val *v_id = yyjson_obj_get(root, "id");
     if (v_id) obj->id = yyjson_get_uint(v_id);
     yyjson_val *v_function_name = yyjson_obj_get(root, "function_name");
-    if (v_function_name) strncpy(obj->function_name, yyjson_get_str(v_function_name), sizeof(obj->function_name)-1);
+    if (v_function_name) { const char *s_function_name = yyjson_get_str(v_function_name); if (s_function_name) snprintf(obj->function_name, sizeof(obj->function_name), "%s", s_function_name); }
     yyjson_val *v_target_address = yyjson_obj_get(root, "target_address");
     if (v_target_address) obj->target_address = yyjson_get_uint(v_target_address);
     yyjson_val *v_old_size = yyjson_obj_get(root, "old_size");
@@ -141,7 +142,7 @@ int PatchInfo_from_json(const char *json, PatchInfo *obj) {
     yyjson_val *v_status = yyjson_obj_get(root, "status");
     if (v_status) obj->status = yyjson_get_int(v_status);
     yyjson_val *v_error_msg = yyjson_obj_get(root, "error_msg");
-    if (v_error_msg) strncpy(obj->error_msg, yyjson_get_str(v_error_msg), sizeof(obj->error_msg)-1);
+    if (v_error_msg) { const char *s_error_msg = yyjson_get_str(v_error_msg); if (s_error_msg) snprintf(obj->error_msg, sizeof(obj->error_msg), "%s", s_error_msg); }
     yyjson_val *v_timestamp = yyjson_obj_get(root, "timestamp");
     if (v_timestamp) obj->timestamp = yyjson_get_uint(v_timestamp);
 
@@ -188,7 +189,7 @@ int LiveReloadSession_from_json(const char *json, LiveReloadSession *obj) {
     yyjson_val *v_target_pid = yyjson_obj_get(root, "target_pid");
     if (v_target_pid) obj->target_pid = yyjson_get_int(v_target_pid);
     yyjson_val *v_target_exe = yyjson_obj_get(root, "target_exe");
-    if (v_target_exe) strncpy(obj->target_exe, yyjson_get_str(v_target_exe), sizeof(obj->target_exe)-1);
+    if (v_target_exe) { const char *s_target_exe = yyjson_get_str(v_target_exe); if (s_target_exe) snprintf(obj->target_exe, sizeof(obj->target_exe), "%s", s_target_exe); }
     yyjson_val *v_changes_detected = yyjson_obj_get(root, "changes_detected");
     if (v_changes_detected) obj->changes_detected = yyjson_get_uint(v_changes_detected);
     yyjson_val *v_patches_generated = yyjson_obj_get(root, "patches_generated");
@@ -206,7 +207,7 @@ int LiveReloadSession_from_json(const char *json, LiveReloadSession *obj) {
     yyjson_val *v_last_patch_time = yyjson_obj_get(root, "last_patch_time");
     if (v_last_patch_time) obj->last_patch_time = yyjson_get_uint(v_last_patch_time);
     yyjson_val *v_cache_dir = yyjson_obj_get(root, "cache_dir");
-    if (v_cache_dir) strncpy(obj->cache_dir, yyjson_get_str(v_cache_dir), sizeof(obj->cache_dir)-1);
+    if (v_cache_dir) { const char *s_cache_dir = yyjson_get_str(v_cache_dir); if (s_cache_dir) snprintf(obj->cache_dir, sizeof(obj->cache_dir), "%s", s_cache_dir); }
     yyjson_val *v_num_cached = yyjson_obj_get(root, "num_cached");
     if (v_num_cached) obj->num_cached = yyjson_get_uint(v_num_cached);
 
@@ -243,9 +244,9 @@ int CompileResult_from_json(const char *json, CompileResult *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_source_path = yyjson_obj_get(root, "source_path");
-    if (v_source_path) strncpy(obj->source_path, yyjson_get_str(v_source_path), sizeof(obj->source_path)-1);
+    if (v_source_path) { const char *s_source_path = yyjson_get_str(v_source_path); if (s_source_path) snprintf(obj->source_path, sizeof(obj->source_path), "%s", s_source_path); }
     yyjson_val *v_object_path = yyjson_obj_get(root, "object_path");
-    if (v_object_path) strncpy(obj->object_path, yyjson_get_str(v_object_path), sizeof(obj->object_path)-1);
+    if (v_object_path) { const char *s_object_path = yyjson_get_str(v_object_path); if (s_object_path) snprintf(obj->object_path, sizeof(obj->object_path), "%s", s_object_path); }
     yyjson_val *v_exit_code = yyjson_obj_get(root, "exit_code");
     if (v_exit_code) obj->exit_code = yyjson_get_int(v_exit_code);
     yyjson_val *v_stdout_size = yyjson_obj_get(root, "stdout_size");
@@ -296,9 +297,9 @@ int LiveReloadEvent_from_json(const char *json, LiveReloadEvent *obj) {
     yyjson_val *v_timestamp = yyjson_obj_get(root, "timestamp");
     if (v_timestamp) obj->timestamp = yyjson_get_uint(v_timestamp);
     yyjson_val *v_file_path = yyjson_obj_get(root, "file_path");
-    if (v_file_path) strncpy(obj->file_path, yyjson_get_str(v_file_path), sizeof(obj->file_path)-1);
+    if (v_file_path) { const char *s_file_path = yyjson_get_str(v_file_path); if (s_file_path) snprintf(obj->file_path, sizeof(obj->file_path), "%s", s_file_path); }
     yyjson_val *v_function_name = yyjson_obj_get(root, "function_name");
-    if (v_function_name) strncpy(obj->function_name, yyjson_get_str(v_function_name), sizeof(obj->function_name)-1);
+    if (v_function_name) { const char *s_function_name = yyjson_get_str(v_function_name); if (s_function_name) snprintf(obj->function_name, sizeof(obj->function_name), "%s", s_function_name); }
     yyjson_val *v_patch_id = yyjson_obj_get(root, "patch_id");
     if (v_patch_id) obj->patch_id = yyjson_get_uint(v_patch_id);
     yyjson_val *v_patch_address = yyjson_obj_get(root, "patch_address");
@@ -308,7 +309,7 @@ int LiveReloadEvent_from_json(const char *json, LiveReloadEvent *obj) {
     yyjson_val *v_error_code = yyjson_obj_get(root, "error_code");
     if (v_error_code) obj->error_code = yyjson_get_int(v_error_code);
     yyjson_val *v_error_msg = yyjson_obj_get(root, "error_msg");
-    if (v_error_msg) strncpy(obj->error_msg, yyjson_get_str(v_error_msg), sizeof(obj->error_msg)-1);
+    if (v_error_msg) { const char *s_error_msg = yyjson_get_str(v_error_msg); if (s_error_msg) snprintf(obj->error_msg, sizeof(obj->error_msg), "%s", s_error_msg); }
 
     yyjson_doc_free(doc);
     return 0;

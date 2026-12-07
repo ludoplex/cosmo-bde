@@ -3,6 +3,7 @@
 
 #include "bddgen_json.h"
 #include <yyjson.h>
+#include <stdio.h>
 #include <string.h>
 
 int BddStep_to_json(const BddStep *obj, char *buf, size_t size) {
@@ -37,11 +38,11 @@ int BddStep_from_json(const char *json, BddStep *obj) {
     yyjson_val *v_keyword = yyjson_obj_get(root, "keyword");
     if (v_keyword) obj->keyword = yyjson_get_uint(v_keyword);
     yyjson_val *v_text = yyjson_obj_get(root, "text");
-    if (v_text) strncpy(obj->text, yyjson_get_str(v_text), sizeof(obj->text)-1);
+    if (v_text) { const char *s_text = yyjson_get_str(v_text); if (s_text) snprintf(obj->text, sizeof(obj->text), "%s", s_text); }
     yyjson_val *v_has_docstring = yyjson_obj_get(root, "has_docstring");
     if (v_has_docstring) obj->has_docstring = yyjson_get_int(v_has_docstring);
     yyjson_val *v_docstring = yyjson_obj_get(root, "docstring");
-    if (v_docstring) strncpy(obj->docstring, yyjson_get_str(v_docstring), sizeof(obj->docstring)-1);
+    if (v_docstring) { const char *s_docstring = yyjson_get_str(v_docstring); if (s_docstring) snprintf(obj->docstring, sizeof(obj->docstring), "%s", s_docstring); }
     yyjson_val *v_has_datatable = yyjson_obj_get(root, "has_datatable");
     if (v_has_datatable) obj->has_datatable = yyjson_get_int(v_has_datatable);
     yyjson_val *v_datatable_rows = yyjson_obj_get(root, "datatable_rows");
@@ -84,7 +85,7 @@ int BddDataCell_from_json(const char *json, BddDataCell *obj) {
     yyjson_val *v_col = yyjson_obj_get(root, "col");
     if (v_col) obj->col = yyjson_get_int(v_col);
     yyjson_val *v_value = yyjson_obj_get(root, "value");
-    if (v_value) strncpy(obj->value, yyjson_get_str(v_value), sizeof(obj->value)-1);
+    if (v_value) { const char *s_value = yyjson_get_str(v_value); if (s_value) snprintf(obj->value, sizeof(obj->value), "%s", s_value); }
 
     yyjson_doc_free(doc);
     return 0;
@@ -118,7 +119,7 @@ int BddScenario_from_json(const char *json, BddScenario *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_step_count = yyjson_obj_get(root, "step_count");
     if (v_step_count) obj->step_count = yyjson_get_int(v_step_count);
     yyjson_val *v_is_outline = yyjson_obj_get(root, "is_outline");
@@ -126,7 +127,7 @@ int BddScenario_from_json(const char *json, BddScenario *obj) {
     yyjson_val *v_example_count = yyjson_obj_get(root, "example_count");
     if (v_example_count) obj->example_count = yyjson_get_int(v_example_count);
     yyjson_val *v_tags = yyjson_obj_get(root, "tags");
-    if (v_tags) strncpy(obj->tags, yyjson_get_str(v_tags), sizeof(obj->tags)-1);
+    if (v_tags) { const char *s_tags = yyjson_get_str(v_tags); if (s_tags) snprintf(obj->tags, sizeof(obj->tags), "%s", s_tags); }
     yyjson_val *v_line_number = yyjson_obj_get(root, "line_number");
     if (v_line_number) obj->line_number = yyjson_get_int(v_line_number);
 
@@ -193,13 +194,13 @@ int BddExamples_from_json(const char *json, BddExamples *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_row_count = yyjson_obj_get(root, "row_count");
     if (v_row_count) obj->row_count = yyjson_get_int(v_row_count);
     yyjson_val *v_col_count = yyjson_obj_get(root, "col_count");
     if (v_col_count) obj->col_count = yyjson_get_int(v_col_count);
     yyjson_val *v_tags = yyjson_obj_get(root, "tags");
-    if (v_tags) strncpy(obj->tags, yyjson_get_str(v_tags), sizeof(obj->tags)-1);
+    if (v_tags) { const char *s_tags = yyjson_get_str(v_tags); if (s_tags) snprintf(obj->tags, sizeof(obj->tags), "%s", s_tags); }
     yyjson_val *v_line_number = yyjson_obj_get(root, "line_number");
     if (v_line_number) obj->line_number = yyjson_get_int(v_line_number);
 
@@ -236,17 +237,17 @@ int BddFeature_from_json(const char *json, BddFeature *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_description = yyjson_obj_get(root, "description");
-    if (v_description) strncpy(obj->description, yyjson_get_str(v_description), sizeof(obj->description)-1);
+    if (v_description) { const char *s_description = yyjson_get_str(v_description); if (s_description) snprintf(obj->description, sizeof(obj->description), "%s", s_description); }
     yyjson_val *v_scenario_count = yyjson_obj_get(root, "scenario_count");
     if (v_scenario_count) obj->scenario_count = yyjson_get_int(v_scenario_count);
     yyjson_val *v_has_background = yyjson_obj_get(root, "has_background");
     if (v_has_background) obj->has_background = yyjson_get_int(v_has_background);
     yyjson_val *v_tags = yyjson_obj_get(root, "tags");
-    if (v_tags) strncpy(obj->tags, yyjson_get_str(v_tags), sizeof(obj->tags)-1);
+    if (v_tags) { const char *s_tags = yyjson_get_str(v_tags); if (s_tags) snprintf(obj->tags, sizeof(obj->tags), "%s", s_tags); }
     yyjson_val *v_language = yyjson_obj_get(root, "language");
-    if (v_language) strncpy(obj->language, yyjson_get_str(v_language), sizeof(obj->language)-1);
+    if (v_language) { const char *s_language = yyjson_get_str(v_language); if (s_language) snprintf(obj->language, sizeof(obj->language), "%s", s_language); }
     yyjson_val *v_line_number = yyjson_obj_get(root, "line_number");
     if (v_line_number) obj->line_number = yyjson_get_int(v_line_number);
 
@@ -280,13 +281,13 @@ int BddStepPattern_from_json(const char *json, BddStepPattern *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_pattern = yyjson_obj_get(root, "pattern");
-    if (v_pattern) strncpy(obj->pattern, yyjson_get_str(v_pattern), sizeof(obj->pattern)-1);
+    if (v_pattern) { const char *s_pattern = yyjson_get_str(v_pattern); if (s_pattern) snprintf(obj->pattern, sizeof(obj->pattern), "%s", s_pattern); }
     yyjson_val *v_function_name = yyjson_obj_get(root, "function_name");
-    if (v_function_name) strncpy(obj->function_name, yyjson_get_str(v_function_name), sizeof(obj->function_name)-1);
+    if (v_function_name) { const char *s_function_name = yyjson_get_str(v_function_name); if (s_function_name) snprintf(obj->function_name, sizeof(obj->function_name), "%s", s_function_name); }
     yyjson_val *v_param_count = yyjson_obj_get(root, "param_count");
     if (v_param_count) obj->param_count = yyjson_get_int(v_param_count);
     yyjson_val *v_param_types = yyjson_obj_get(root, "param_types");
-    if (v_param_types) strncpy(obj->param_types, yyjson_get_str(v_param_types), sizeof(obj->param_types)-1);
+    if (v_param_types) { const char *s_param_types = yyjson_get_str(v_param_types); if (s_param_types) snprintf(obj->param_types, sizeof(obj->param_types), "%s", s_param_types); }
 
     yyjson_doc_free(doc);
     return 0;
@@ -320,7 +321,7 @@ int BddTestResult_from_json(const char *json, BddTestResult *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_scenario_name = yyjson_obj_get(root, "scenario_name");
-    if (v_scenario_name) strncpy(obj->scenario_name, yyjson_get_str(v_scenario_name), sizeof(obj->scenario_name)-1);
+    if (v_scenario_name) { const char *s_scenario_name = yyjson_get_str(v_scenario_name); if (s_scenario_name) snprintf(obj->scenario_name, sizeof(obj->scenario_name), "%s", s_scenario_name); }
     yyjson_val *v_step_index = yyjson_obj_get(root, "step_index");
     if (v_step_index) obj->step_index = yyjson_get_int(v_step_index);
     yyjson_val *v_status = yyjson_obj_get(root, "status");
@@ -328,7 +329,7 @@ int BddTestResult_from_json(const char *json, BddTestResult *obj) {
     yyjson_val *v_duration_us = yyjson_obj_get(root, "duration_us");
     if (v_duration_us) obj->duration_us = yyjson_get_int(v_duration_us);
     yyjson_val *v_error_message = yyjson_obj_get(root, "error_message");
-    if (v_error_message) strncpy(obj->error_message, yyjson_get_str(v_error_message), sizeof(obj->error_message)-1);
+    if (v_error_message) { const char *s_error_message = yyjson_get_str(v_error_message); if (s_error_message) snprintf(obj->error_message, sizeof(obj->error_message), "%s", s_error_message); }
     yyjson_val *v_line_number = yyjson_obj_get(root, "line_number");
     if (v_line_number) obj->line_number = yyjson_get_int(v_line_number);
 
@@ -374,7 +375,7 @@ int BddParseState_from_json(const char *json, BddParseState *obj) {
     yyjson_val *v_error_code = yyjson_obj_get(root, "error_code");
     if (v_error_code) obj->error_code = yyjson_get_int(v_error_code);
     yyjson_val *v_error_msg = yyjson_obj_get(root, "error_msg");
-    if (v_error_msg) strncpy(obj->error_msg, yyjson_get_str(v_error_msg), sizeof(obj->error_msg)-1);
+    if (v_error_msg) { const char *s_error_msg = yyjson_get_str(v_error_msg); if (s_error_msg) snprintf(obj->error_msg, sizeof(obj->error_msg), "%s", s_error_msg); }
 
     yyjson_doc_free(doc);
     return 0;
@@ -408,11 +409,11 @@ int BddGenConfig_from_json(const char *json, BddGenConfig *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_input_path = yyjson_obj_get(root, "input_path");
-    if (v_input_path) strncpy(obj->input_path, yyjson_get_str(v_input_path), sizeof(obj->input_path)-1);
+    if (v_input_path) { const char *s_input_path = yyjson_get_str(v_input_path); if (s_input_path) snprintf(obj->input_path, sizeof(obj->input_path), "%s", s_input_path); }
     yyjson_val *v_output_dir = yyjson_obj_get(root, "output_dir");
-    if (v_output_dir) strncpy(obj->output_dir, yyjson_get_str(v_output_dir), sizeof(obj->output_dir)-1);
+    if (v_output_dir) { const char *s_output_dir = yyjson_get_str(v_output_dir); if (s_output_dir) snprintf(obj->output_dir, sizeof(obj->output_dir), "%s", s_output_dir); }
     yyjson_val *v_test_framework = yyjson_obj_get(root, "test_framework");
-    if (v_test_framework) strncpy(obj->test_framework, yyjson_get_str(v_test_framework), sizeof(obj->test_framework)-1);
+    if (v_test_framework) { const char *s_test_framework = yyjson_get_str(v_test_framework); if (s_test_framework) snprintf(obj->test_framework, sizeof(obj->test_framework), "%s", s_test_framework); }
     yyjson_val *v_generate_runner = yyjson_obj_get(root, "generate_runner");
     if (v_generate_runner) obj->generate_runner = yyjson_get_int(v_generate_runner);
     yyjson_val *v_generate_skeletons = yyjson_obj_get(root, "generate_skeletons");

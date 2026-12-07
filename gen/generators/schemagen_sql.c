@@ -2,6 +2,7 @@
 /* SQLite bindings */
 
 #include "schemagen_sql.h"
+#include <stdio.h>
 #include <string.h>
 
 int SchemaField_create_table(sqlite3 *db) {
@@ -47,9 +48,9 @@ int SchemaField_select_by_id(sqlite3 *db, int64_t id, SchemaField *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
     obj->base = sqlite3_column_int64(stmt, 1);
-    strncpy(obj->struct_name, (const char*)sqlite3_column_text(stmt, 2), sizeof(obj->struct_name)-1);
+    { const unsigned char *t_struct_name = sqlite3_column_text(stmt, 2); snprintf(obj->struct_name, sizeof(obj->struct_name), "%s", t_struct_name ? (const char*)t_struct_name : ""); }
     obj->array_size = sqlite3_column_int64(stmt, 3);
     obj->is_pointer = sqlite3_column_int64(stmt, 4);
     obj->has_range = sqlite3_column_int64(stmt, 5);
@@ -89,7 +90,7 @@ int SchemaTypeDef_select_by_id(sqlite3 *db, int64_t id, SchemaTypeDef *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
     obj->field_count = sqlite3_column_int64(stmt, 1);
     obj->has_json = sqlite3_column_int64(stmt, 2);
     sqlite3_finalize(stmt);
@@ -128,7 +129,7 @@ int SchemaParseState_select_by_id(sqlite3 *db, int64_t id, SchemaParseState *obj
     obj->type_count = sqlite3_column_int64(stmt, 0);
     obj->current_line = sqlite3_column_int64(stmt, 1);
     obj->error_code = sqlite3_column_int64(stmt, 2);
-    strncpy(obj->error_msg, (const char*)sqlite3_column_text(stmt, 3), sizeof(obj->error_msg)-1);
+    { const unsigned char *t_error_msg = sqlite3_column_text(stmt, 3); snprintf(obj->error_msg, sizeof(obj->error_msg), "%s", t_error_msg ? (const char*)t_error_msg : ""); }
     sqlite3_finalize(stmt);
     return 0;
 }
@@ -164,9 +165,9 @@ int SchemaGenConfig_select_by_id(sqlite3 *db, int64_t id, SchemaGenConfig *obj) 
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->input_path, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->input_path)-1);
-    strncpy(obj->output_dir, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->output_dir)-1);
-    strncpy(obj->profile, (const char*)sqlite3_column_text(stmt, 2), sizeof(obj->profile)-1);
+    { const unsigned char *t_input_path = sqlite3_column_text(stmt, 0); snprintf(obj->input_path, sizeof(obj->input_path), "%s", t_input_path ? (const char*)t_input_path : ""); }
+    { const unsigned char *t_output_dir = sqlite3_column_text(stmt, 1); snprintf(obj->output_dir, sizeof(obj->output_dir), "%s", t_output_dir ? (const char*)t_output_dir : ""); }
+    { const unsigned char *t_profile = sqlite3_column_text(stmt, 2); snprintf(obj->profile, sizeof(obj->profile), "%s", t_profile ? (const char*)t_profile : ""); }
     obj->generate_json = sqlite3_column_int64(stmt, 3);
     obj->generate_validators = sqlite3_column_int64(stmt, 4);
     sqlite3_finalize(stmt);

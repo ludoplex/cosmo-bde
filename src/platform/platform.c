@@ -13,6 +13,7 @@
 
 #define _POSIX_C_SOURCE 200809L
 
+#include <errno.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
@@ -65,11 +66,12 @@ int64_t plat_time_ms(void) {
 }
 
 void plat_sleep_ms(int ms) {
+    if (ms <= 0) return;                       /* a negative ms made nanosleep fail with EINVAL forever */
     struct timespec ts;
     ts.tv_sec = ms / 1000;
     ts.tv_nsec = (ms % 1000) * 1000000L;
-    while (nanosleep(&ts, &ts) != 0) {
-        /* resume after EINTR with the remaining time */
+    while (nanosleep(&ts, &ts) != 0 && errno == EINTR) {
+        /* resume after EINTR with the remaining time; any other error ends the sleep */
     }
 }
 

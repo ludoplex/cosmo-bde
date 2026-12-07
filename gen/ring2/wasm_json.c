@@ -3,6 +3,7 @@
 
 #include "wasm_json.h"
 #include <yyjson.h>
+#include <stdio.h>
 #include <string.h>
 
 int WasmOptPass_to_json(const WasmOptPass *obj, char *buf, size_t size) {
@@ -30,11 +31,11 @@ int WasmOptPass_from_json(const char *json, WasmOptPass *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_enabled = yyjson_obj_get(root, "enabled");
     if (v_enabled) obj->enabled = yyjson_get_int(v_enabled);
     yyjson_val *v_options = yyjson_obj_get(root, "options");
-    if (v_options) strncpy(obj->options, yyjson_get_str(v_options), sizeof(obj->options)-1);
+    if (v_options) { const char *s_options = yyjson_get_str(v_options); if (s_options) snprintf(obj->options, sizeof(obj->options), "%s", s_options); }
 
     yyjson_doc_free(doc);
     return 0;
@@ -80,9 +81,9 @@ int BinaryenConfig_from_json(const char *json, BinaryenConfig *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_input_path = yyjson_obj_get(root, "input_path");
-    if (v_input_path) strncpy(obj->input_path, yyjson_get_str(v_input_path), sizeof(obj->input_path)-1);
+    if (v_input_path) { const char *s_input_path = yyjson_get_str(v_input_path); if (s_input_path) snprintf(obj->input_path, sizeof(obj->input_path), "%s", s_input_path); }
     yyjson_val *v_output_path = yyjson_obj_get(root, "output_path");
-    if (v_output_path) strncpy(obj->output_path, yyjson_get_str(v_output_path), sizeof(obj->output_path)-1);
+    if (v_output_path) { const char *s_output_path = yyjson_get_str(v_output_path); if (s_output_path) snprintf(obj->output_path, sizeof(obj->output_path), "%s", s_output_path); }
     yyjson_val *v_optimize_level = yyjson_obj_get(root, "optimize_level");
     if (v_optimize_level) obj->optimize_level = yyjson_get_int(v_optimize_level);
     yyjson_val *v_shrink_level = yyjson_obj_get(root, "shrink_level");
@@ -112,7 +113,7 @@ int BinaryenConfig_from_json(const char *json, BinaryenConfig *obj) {
     yyjson_val *v_source_map = yyjson_obj_get(root, "source_map");
     if (v_source_map) obj->source_map = yyjson_get_int(v_source_map);
     yyjson_val *v_source_map_url = yyjson_obj_get(root, "source_map_url");
-    if (v_source_map_url) strncpy(obj->source_map_url, yyjson_get_str(v_source_map_url), sizeof(obj->source_map_url)-1);
+    if (v_source_map_url) { const char *s_source_map_url = yyjson_get_str(v_source_map_url); if (s_source_map_url) snprintf(obj->source_map_url, sizeof(obj->source_map_url), "%s", s_source_map_url); }
     yyjson_val *v_emit_text = yyjson_obj_get(root, "emit_text");
     if (v_emit_text) obj->emit_text = yyjson_get_int(v_emit_text);
 
@@ -218,9 +219,9 @@ int WamrModule_from_json(const char *json, WamrModule *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_wasm_data = yyjson_obj_get(root, "wasm_data");
-    if (v_wasm_data) strncpy(obj->wasm_data, yyjson_get_str(v_wasm_data), sizeof(obj->wasm_data)-1);
+    if (v_wasm_data) { const char *s_wasm_data = yyjson_get_str(v_wasm_data); if (s_wasm_data) snprintf(obj->wasm_data, sizeof(obj->wasm_data), "%s", s_wasm_data); }
     yyjson_val *v_wasm_size = yyjson_obj_get(root, "wasm_size");
     if (v_wasm_size) obj->wasm_size = yyjson_get_int(v_wasm_size);
     yyjson_val *v_heap_size = yyjson_obj_get(root, "heap_size");
@@ -258,13 +259,13 @@ int WamrImport_from_json(const char *json, WamrImport *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_module_name = yyjson_obj_get(root, "module_name");
-    if (v_module_name) strncpy(obj->module_name, yyjson_get_str(v_module_name), sizeof(obj->module_name)-1);
+    if (v_module_name) { const char *s_module_name = yyjson_get_str(v_module_name); if (s_module_name) snprintf(obj->module_name, sizeof(obj->module_name), "%s", s_module_name); }
     yyjson_val *v_func_name = yyjson_obj_get(root, "func_name");
-    if (v_func_name) strncpy(obj->func_name, yyjson_get_str(v_func_name), sizeof(obj->func_name)-1);
+    if (v_func_name) { const char *s_func_name = yyjson_get_str(v_func_name); if (s_func_name) snprintf(obj->func_name, sizeof(obj->func_name), "%s", s_func_name); }
     yyjson_val *v_signature = yyjson_obj_get(root, "signature");
-    if (v_signature) strncpy(obj->signature, yyjson_get_str(v_signature), sizeof(obj->signature)-1);
+    if (v_signature) { const char *s_signature = yyjson_get_str(v_signature); if (s_signature) snprintf(obj->signature, sizeof(obj->signature), "%s", s_signature); }
     yyjson_val *v_native_func = yyjson_obj_get(root, "native_func");
-    if (v_native_func) strncpy(obj->native_func, yyjson_get_str(v_native_func), sizeof(obj->native_func)-1);
+    if (v_native_func) { const char *s_native_func = yyjson_get_str(v_native_func); if (s_native_func) snprintf(obj->native_func, sizeof(obj->native_func), "%s", s_native_func); }
 
     yyjson_doc_free(doc);
     return 0;
@@ -294,9 +295,9 @@ int WamrExport_from_json(const char *json, WamrExport *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_signature = yyjson_obj_get(root, "signature");
-    if (v_signature) strncpy(obj->signature, yyjson_get_str(v_signature), sizeof(obj->signature)-1);
+    if (v_signature) { const char *s_signature = yyjson_get_str(v_signature); if (s_signature) snprintf(obj->signature, sizeof(obj->signature), "%s", s_signature); }
 
     yyjson_doc_free(doc);
     return 0;
@@ -363,7 +364,7 @@ int WamrRuntimeConfig_from_json(const char *json, WamrRuntimeConfig *obj) {
     yyjson_val *v_enable_wasi = yyjson_obj_get(root, "enable_wasi");
     if (v_enable_wasi) obj->enable_wasi = yyjson_get_int(v_enable_wasi);
     yyjson_val *v_wasi_dirs = yyjson_obj_get(root, "wasi_dirs");
-    if (v_wasi_dirs) strncpy(obj->wasi_dirs, yyjson_get_str(v_wasi_dirs), sizeof(obj->wasi_dirs)-1);
+    if (v_wasi_dirs) { const char *s_wasi_dirs = yyjson_get_str(v_wasi_dirs); if (s_wasi_dirs) snprintf(obj->wasi_dirs, sizeof(obj->wasi_dirs), "%s", s_wasi_dirs); }
     yyjson_val *v_enable_debug = yyjson_obj_get(root, "enable_debug");
     if (v_enable_debug) obj->enable_debug = yyjson_get_int(v_enable_debug);
     yyjson_val *v_debug_port = yyjson_obj_get(root, "debug_port");
@@ -407,15 +408,15 @@ int WamrAotConfig_from_json(const char *json, WamrAotConfig *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_input_wasm = yyjson_obj_get(root, "input_wasm");
-    if (v_input_wasm) strncpy(obj->input_wasm, yyjson_get_str(v_input_wasm), sizeof(obj->input_wasm)-1);
+    if (v_input_wasm) { const char *s_input_wasm = yyjson_get_str(v_input_wasm); if (s_input_wasm) snprintf(obj->input_wasm, sizeof(obj->input_wasm), "%s", s_input_wasm); }
     yyjson_val *v_output_aot = yyjson_obj_get(root, "output_aot");
-    if (v_output_aot) strncpy(obj->output_aot, yyjson_get_str(v_output_aot), sizeof(obj->output_aot)-1);
+    if (v_output_aot) { const char *s_output_aot = yyjson_get_str(v_output_aot); if (s_output_aot) snprintf(obj->output_aot, sizeof(obj->output_aot), "%s", s_output_aot); }
     yyjson_val *v_target_arch = yyjson_obj_get(root, "target_arch");
-    if (v_target_arch) strncpy(obj->target_arch, yyjson_get_str(v_target_arch), sizeof(obj->target_arch)-1);
+    if (v_target_arch) { const char *s_target_arch = yyjson_get_str(v_target_arch); if (s_target_arch) snprintf(obj->target_arch, sizeof(obj->target_arch), "%s", s_target_arch); }
     yyjson_val *v_target_abi = yyjson_obj_get(root, "target_abi");
-    if (v_target_abi) strncpy(obj->target_abi, yyjson_get_str(v_target_abi), sizeof(obj->target_abi)-1);
+    if (v_target_abi) { const char *s_target_abi = yyjson_get_str(v_target_abi); if (s_target_abi) snprintf(obj->target_abi, sizeof(obj->target_abi), "%s", s_target_abi); }
     yyjson_val *v_cpu = yyjson_obj_get(root, "cpu");
-    if (v_cpu) strncpy(obj->cpu, yyjson_get_str(v_cpu), sizeof(obj->cpu)-1);
+    if (v_cpu) { const char *s_cpu = yyjson_get_str(v_cpu); if (s_cpu) snprintf(obj->cpu, sizeof(obj->cpu), "%s", s_cpu); }
     yyjson_val *v_opt_level = yyjson_obj_get(root, "opt_level");
     if (v_opt_level) obj->opt_level = yyjson_get_int(v_opt_level);
     yyjson_val *v_size_level = yyjson_obj_get(root, "size_level");
@@ -461,11 +462,11 @@ int WasmEmbedding_from_json(const char *json, WasmEmbedding *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_module_name = yyjson_obj_get(root, "module_name");
-    if (v_module_name) strncpy(obj->module_name, yyjson_get_str(v_module_name), sizeof(obj->module_name)-1);
+    if (v_module_name) { const char *s_module_name = yyjson_get_str(v_module_name); if (s_module_name) snprintf(obj->module_name, sizeof(obj->module_name), "%s", s_module_name); }
     yyjson_val *v_wasm_file = yyjson_obj_get(root, "wasm_file");
-    if (v_wasm_file) strncpy(obj->wasm_file, yyjson_get_str(v_wasm_file), sizeof(obj->wasm_file)-1);
+    if (v_wasm_file) { const char *s_wasm_file = yyjson_get_str(v_wasm_file); if (s_wasm_file) snprintf(obj->wasm_file, sizeof(obj->wasm_file), "%s", s_wasm_file); }
     yyjson_val *v_c_symbol = yyjson_obj_get(root, "c_symbol");
-    if (v_c_symbol) strncpy(obj->c_symbol, yyjson_get_str(v_c_symbol), sizeof(obj->c_symbol)-1);
+    if (v_c_symbol) { const char *s_c_symbol = yyjson_get_str(v_c_symbol); if (s_c_symbol) snprintf(obj->c_symbol, sizeof(obj->c_symbol), "%s", s_c_symbol); }
     yyjson_val *v_compress = yyjson_obj_get(root, "compress");
     if (v_compress) obj->compress = yyjson_get_int(v_compress);
 
@@ -510,15 +511,15 @@ int WasmBuildConfig_from_json(const char *json, WasmBuildConfig *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_source_files = yyjson_obj_get(root, "source_files");
-    if (v_source_files) strncpy(obj->source_files, yyjson_get_str(v_source_files), sizeof(obj->source_files)-1);
+    if (v_source_files) { const char *s_source_files = yyjson_get_str(v_source_files); if (s_source_files) snprintf(obj->source_files, sizeof(obj->source_files), "%s", s_source_files); }
     yyjson_val *v_include_dirs = yyjson_obj_get(root, "include_dirs");
-    if (v_include_dirs) strncpy(obj->include_dirs, yyjson_get_str(v_include_dirs), sizeof(obj->include_dirs)-1);
+    if (v_include_dirs) { const char *s_include_dirs = yyjson_get_str(v_include_dirs); if (s_include_dirs) snprintf(obj->include_dirs, sizeof(obj->include_dirs), "%s", s_include_dirs); }
     yyjson_val *v_defines = yyjson_obj_get(root, "defines");
-    if (v_defines) strncpy(obj->defines, yyjson_get_str(v_defines), sizeof(obj->defines)-1);
+    if (v_defines) { const char *s_defines = yyjson_get_str(v_defines); if (s_defines) snprintf(obj->defines, sizeof(obj->defines), "%s", s_defines); }
     yyjson_val *v_clang_target = yyjson_obj_get(root, "clang_target");
-    if (v_clang_target) strncpy(obj->clang_target, yyjson_get_str(v_clang_target), sizeof(obj->clang_target)-1);
+    if (v_clang_target) { const char *s_clang_target = yyjson_get_str(v_clang_target); if (s_clang_target) snprintf(obj->clang_target, sizeof(obj->clang_target), "%s", s_clang_target); }
     yyjson_val *v_optimization = yyjson_obj_get(root, "optimization");
-    if (v_optimization) strncpy(obj->optimization, yyjson_get_str(v_optimization), sizeof(obj->optimization)-1);
+    if (v_optimization) { const char *s_optimization = yyjson_get_str(v_optimization); if (s_optimization) snprintf(obj->optimization, sizeof(obj->optimization), "%s", s_optimization); }
     yyjson_val *v_link_wasi = yyjson_obj_get(root, "link_wasi");
     if (v_link_wasi) obj->link_wasi = yyjson_get_int(v_link_wasi);
     yyjson_val *v_export_all = yyjson_obj_get(root, "export_all");
@@ -534,7 +535,7 @@ int WasmBuildConfig_from_json(const char *json, WasmBuildConfig *obj) {
     yyjson_val *v_wasm_opt_level = yyjson_obj_get(root, "wasm_opt_level");
     if (v_wasm_opt_level) obj->wasm_opt_level = yyjson_get_int(v_wasm_opt_level);
     yyjson_val *v_output_wasm = yyjson_obj_get(root, "output_wasm");
-    if (v_output_wasm) strncpy(obj->output_wasm, yyjson_get_str(v_output_wasm), sizeof(obj->output_wasm)-1);
+    if (v_output_wasm) { const char *s_output_wasm = yyjson_get_str(v_output_wasm); if (s_output_wasm) snprintf(obj->output_wasm, sizeof(obj->output_wasm), "%s", s_output_wasm); }
     yyjson_val *v_output_wat = yyjson_obj_get(root, "output_wat");
     if (v_output_wat) obj->output_wat = yyjson_get_int(v_output_wat);
     yyjson_val *v_embed_in_c = yyjson_obj_get(root, "embed_in_c");

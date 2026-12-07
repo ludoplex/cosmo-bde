@@ -3,6 +3,7 @@
 
 #include "statesmith_json.h"
 #include <yyjson.h>
+#include <stdio.h>
 #include <string.h>
 
 int SmithState_to_json(const SmithState *obj, char *buf, size_t size) {
@@ -35,19 +36,19 @@ int SmithState_from_json(const char *json, SmithState *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_parent = yyjson_obj_get(root, "parent");
-    if (v_parent) strncpy(obj->parent, yyjson_get_str(v_parent), sizeof(obj->parent)-1);
+    if (v_parent) { const char *s_parent = yyjson_get_str(v_parent); if (s_parent) snprintf(obj->parent, sizeof(obj->parent), "%s", s_parent); }
     yyjson_val *v_initial = yyjson_obj_get(root, "initial");
     if (v_initial) obj->initial = yyjson_get_int(v_initial);
     yyjson_val *v_final = yyjson_obj_get(root, "final");
     if (v_final) obj->final = yyjson_get_int(v_final);
     yyjson_val *v_entry_action = yyjson_obj_get(root, "entry_action");
-    if (v_entry_action) strncpy(obj->entry_action, yyjson_get_str(v_entry_action), sizeof(obj->entry_action)-1);
+    if (v_entry_action) { const char *s_entry_action = yyjson_get_str(v_entry_action); if (s_entry_action) snprintf(obj->entry_action, sizeof(obj->entry_action), "%s", s_entry_action); }
     yyjson_val *v_exit_action = yyjson_obj_get(root, "exit_action");
-    if (v_exit_action) strncpy(obj->exit_action, yyjson_get_str(v_exit_action), sizeof(obj->exit_action)-1);
+    if (v_exit_action) { const char *s_exit_action = yyjson_get_str(v_exit_action); if (s_exit_action) snprintf(obj->exit_action, sizeof(obj->exit_action), "%s", s_exit_action); }
     yyjson_val *v_do_action = yyjson_obj_get(root, "do_action");
-    if (v_do_action) strncpy(obj->do_action, yyjson_get_str(v_do_action), sizeof(obj->do_action)-1);
+    if (v_do_action) { const char *s_do_action = yyjson_get_str(v_do_action); if (s_do_action) snprintf(obj->do_action, sizeof(obj->do_action), "%s", s_do_action); }
     yyjson_val *v_history = yyjson_obj_get(root, "history");
     if (v_history) obj->history = yyjson_get_uint(v_history);
 
@@ -83,15 +84,15 @@ int SmithTransition_from_json(const char *json, SmithTransition *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_source = yyjson_obj_get(root, "source");
-    if (v_source) strncpy(obj->source, yyjson_get_str(v_source), sizeof(obj->source)-1);
+    if (v_source) { const char *s_source = yyjson_get_str(v_source); if (s_source) snprintf(obj->source, sizeof(obj->source), "%s", s_source); }
     yyjson_val *v_target = yyjson_obj_get(root, "target");
-    if (v_target) strncpy(obj->target, yyjson_get_str(v_target), sizeof(obj->target)-1);
+    if (v_target) { const char *s_target = yyjson_get_str(v_target); if (s_target) snprintf(obj->target, sizeof(obj->target), "%s", s_target); }
     yyjson_val *v_event = yyjson_obj_get(root, "event");
-    if (v_event) strncpy(obj->event, yyjson_get_str(v_event), sizeof(obj->event)-1);
+    if (v_event) { const char *s_event = yyjson_get_str(v_event); if (s_event) snprintf(obj->event, sizeof(obj->event), "%s", s_event); }
     yyjson_val *v_guard = yyjson_obj_get(root, "guard");
-    if (v_guard) strncpy(obj->guard, yyjson_get_str(v_guard), sizeof(obj->guard)-1);
+    if (v_guard) { const char *s_guard = yyjson_get_str(v_guard); if (s_guard) snprintf(obj->guard, sizeof(obj->guard), "%s", s_guard); }
     yyjson_val *v_action = yyjson_obj_get(root, "action");
-    if (v_action) strncpy(obj->action, yyjson_get_str(v_action), sizeof(obj->action)-1);
+    if (v_action) { const char *s_action = yyjson_get_str(v_action); if (s_action) snprintf(obj->action, sizeof(obj->action), "%s", s_action); }
     yyjson_val *v_order = yyjson_obj_get(root, "order");
     if (v_order) obj->order = yyjson_get_int(v_order);
 
@@ -124,11 +125,11 @@ int SmithEvent_from_json(const char *json, SmithEvent *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_has_data = yyjson_obj_get(root, "has_data");
     if (v_has_data) obj->has_data = yyjson_get_int(v_has_data);
     yyjson_val *v_data_type = yyjson_obj_get(root, "data_type");
-    if (v_data_type) strncpy(obj->data_type, yyjson_get_str(v_data_type), sizeof(obj->data_type)-1);
+    if (v_data_type) { const char *s_data_type = yyjson_get_str(v_data_type); if (s_data_type) snprintf(obj->data_type, sizeof(obj->data_type), "%s", s_data_type); }
 
     yyjson_doc_free(doc);
     return 0;
@@ -160,11 +161,11 @@ int SmithVariable_from_json(const char *json, SmithVariable *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_var_type = yyjson_obj_get(root, "var_type");
-    if (v_var_type) strncpy(obj->var_type, yyjson_get_str(v_var_type), sizeof(obj->var_type)-1);
+    if (v_var_type) { const char *s_var_type = yyjson_get_str(v_var_type); if (s_var_type) snprintf(obj->var_type, sizeof(obj->var_type), "%s", s_var_type); }
     yyjson_val *v_initial_value = yyjson_obj_get(root, "initial_value");
-    if (v_initial_value) strncpy(obj->initial_value, yyjson_get_str(v_initial_value), sizeof(obj->initial_value)-1);
+    if (v_initial_value) { const char *s_initial_value = yyjson_get_str(v_initial_value); if (s_initial_value) snprintf(obj->initial_value, sizeof(obj->initial_value), "%s", s_initial_value); }
     yyjson_val *v_is_const = yyjson_obj_get(root, "is_const");
     if (v_is_const) obj->is_const = yyjson_get_int(v_is_const);
 
@@ -201,7 +202,7 @@ int SmithMachine_from_json(const char *json, SmithMachine *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_state_count = yyjson_obj_get(root, "state_count");
     if (v_state_count) obj->state_count = yyjson_get_int(v_state_count);
     yyjson_val *v_transition_count = yyjson_obj_get(root, "transition_count");
@@ -211,7 +212,7 @@ int SmithMachine_from_json(const char *json, SmithMachine *obj) {
     yyjson_val *v_variable_count = yyjson_obj_get(root, "variable_count");
     if (v_variable_count) obj->variable_count = yyjson_get_int(v_variable_count);
     yyjson_val *v_initial_state = yyjson_obj_get(root, "initial_state");
-    if (v_initial_state) strncpy(obj->initial_state, yyjson_get_str(v_initial_state), sizeof(obj->initial_state)-1);
+    if (v_initial_state) { const char *s_initial_state = yyjson_get_str(v_initial_state); if (s_initial_state) snprintf(obj->initial_state, sizeof(obj->initial_state), "%s", s_initial_state); }
     yyjson_val *v_output_format = yyjson_obj_get(root, "output_format");
     if (v_output_format) obj->output_format = yyjson_get_uint(v_output_format);
 
@@ -257,21 +258,21 @@ int SmithRenderConfig_from_json(const char *json, SmithRenderConfig *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_file_top = yyjson_obj_get(root, "file_top");
-    if (v_file_top) strncpy(obj->file_top, yyjson_get_str(v_file_top), sizeof(obj->file_top)-1);
+    if (v_file_top) { const char *s_file_top = yyjson_get_str(v_file_top); if (s_file_top) snprintf(obj->file_top, sizeof(obj->file_top), "%s", s_file_top); }
     yyjson_val *v_auto_expand_begin = yyjson_obj_get(root, "auto_expand_begin");
-    if (v_auto_expand_begin) strncpy(obj->auto_expand_begin, yyjson_get_str(v_auto_expand_begin), sizeof(obj->auto_expand_begin)-1);
+    if (v_auto_expand_begin) { const char *s_auto_expand_begin = yyjson_get_str(v_auto_expand_begin); if (s_auto_expand_begin) snprintf(obj->auto_expand_begin, sizeof(obj->auto_expand_begin), "%s", s_auto_expand_begin); }
     yyjson_val *v_auto_expand_end = yyjson_obj_get(root, "auto_expand_end");
-    if (v_auto_expand_end) strncpy(obj->auto_expand_end, yyjson_get_str(v_auto_expand_end), sizeof(obj->auto_expand_end)-1);
+    if (v_auto_expand_end) { const char *s_auto_expand_end = yyjson_get_str(v_auto_expand_end); if (s_auto_expand_end) snprintf(obj->auto_expand_end, sizeof(obj->auto_expand_end), "%s", s_auto_expand_end); }
     yyjson_val *v_output_directory = yyjson_obj_get(root, "output_directory");
-    if (v_output_directory) strncpy(obj->output_directory, yyjson_get_str(v_output_directory), sizeof(obj->output_directory)-1);
+    if (v_output_directory) { const char *s_output_directory = yyjson_get_str(v_output_directory); if (s_output_directory) snprintf(obj->output_directory, sizeof(obj->output_directory), "%s", s_output_directory); }
     yyjson_val *v_output_file_name_no_ext = yyjson_obj_get(root, "output_file_name_no_ext");
-    if (v_output_file_name_no_ext) strncpy(obj->output_file_name_no_ext, yyjson_get_str(v_output_file_name_no_ext), sizeof(obj->output_file_name_no_ext)-1);
+    if (v_output_file_name_no_ext) { const char *s_output_file_name_no_ext = yyjson_get_str(v_output_file_name_no_ext); if (s_output_file_name_no_ext) snprintf(obj->output_file_name_no_ext, sizeof(obj->output_file_name_no_ext), "%s", s_output_file_name_no_ext); }
     yyjson_val *v_use_partial_class = yyjson_obj_get(root, "use_partial_class");
     if (v_use_partial_class) obj->use_partial_class = yyjson_get_int(v_use_partial_class);
     yyjson_val *v_c_file_extension = yyjson_obj_get(root, "c_file_extension");
-    if (v_c_file_extension) strncpy(obj->c_file_extension, yyjson_get_str(v_c_file_extension), sizeof(obj->c_file_extension)-1);
+    if (v_c_file_extension) { const char *s_c_file_extension = yyjson_get_str(v_c_file_extension); if (s_c_file_extension) snprintf(obj->c_file_extension, sizeof(obj->c_file_extension), "%s", s_c_file_extension); }
     yyjson_val *v_h_file_extension = yyjson_obj_get(root, "h_file_extension");
-    if (v_h_file_extension) strncpy(obj->h_file_extension, yyjson_get_str(v_h_file_extension), sizeof(obj->h_file_extension)-1);
+    if (v_h_file_extension) { const char *s_h_file_extension = yyjson_get_str(v_h_file_extension); if (s_h_file_extension) snprintf(obj->h_file_extension, sizeof(obj->h_file_extension), "%s", s_h_file_extension); }
     yyjson_val *v_c_state_enum_typedef = yyjson_obj_get(root, "c_state_enum_typedef");
     if (v_c_state_enum_typedef) obj->c_state_enum_typedef = yyjson_get_int(v_c_state_enum_typedef);
     yyjson_val *v_c_event_enum_typedef = yyjson_obj_get(root, "c_event_enum_typedef");
@@ -283,11 +284,11 @@ int SmithRenderConfig_from_json(const char *json, SmithRenderConfig *obj) {
     yyjson_val *v_trace_enabled = yyjson_obj_get(root, "trace_enabled");
     if (v_trace_enabled) obj->trace_enabled = yyjson_get_int(v_trace_enabled);
     yyjson_val *v_trace_entry = yyjson_obj_get(root, "trace_entry");
-    if (v_trace_entry) strncpy(obj->trace_entry, yyjson_get_str(v_trace_entry), sizeof(obj->trace_entry)-1);
+    if (v_trace_entry) { const char *s_trace_entry = yyjson_get_str(v_trace_entry); if (s_trace_entry) snprintf(obj->trace_entry, sizeof(obj->trace_entry), "%s", s_trace_entry); }
     yyjson_val *v_trace_exit = yyjson_obj_get(root, "trace_exit");
-    if (v_trace_exit) strncpy(obj->trace_exit, yyjson_get_str(v_trace_exit), sizeof(obj->trace_exit)-1);
+    if (v_trace_exit) { const char *s_trace_exit = yyjson_get_str(v_trace_exit); if (s_trace_exit) snprintf(obj->trace_exit, sizeof(obj->trace_exit), "%s", s_trace_exit); }
     yyjson_val *v_trace_transition = yyjson_obj_get(root, "trace_transition");
-    if (v_trace_transition) strncpy(obj->trace_transition, yyjson_get_str(v_trace_transition), sizeof(obj->trace_transition)-1);
+    if (v_trace_transition) { const char *s_trace_transition = yyjson_get_str(v_trace_transition); if (s_trace_transition) snprintf(obj->trace_transition, sizeof(obj->trace_transition), "%s", s_trace_transition); }
 
     yyjson_doc_free(doc);
     return 0;
@@ -320,9 +321,9 @@ int SmithInputSource_from_json(const char *json, SmithInputSource *obj) {
     yyjson_val *v_input_type = yyjson_obj_get(root, "input_type");
     if (v_input_type) obj->input_type = yyjson_get_uint(v_input_type);
     yyjson_val *v_file_path = yyjson_obj_get(root, "file_path");
-    if (v_file_path) strncpy(obj->file_path, yyjson_get_str(v_file_path), sizeof(obj->file_path)-1);
+    if (v_file_path) { const char *s_file_path = yyjson_get_str(v_file_path); if (s_file_path) snprintf(obj->file_path, sizeof(obj->file_path), "%s", s_file_path); }
     yyjson_val *v_page_name = yyjson_obj_get(root, "page_name");
-    if (v_page_name) strncpy(obj->page_name, yyjson_get_str(v_page_name), sizeof(obj->page_name)-1);
+    if (v_page_name) { const char *s_page_name = yyjson_get_str(v_page_name); if (s_page_name) snprintf(obj->page_name, sizeof(obj->page_name), "%s", s_page_name); }
 
     yyjson_doc_free(doc);
     return 0;
@@ -357,15 +358,15 @@ int SmithProjectConfig_from_json(const char *json, SmithProjectConfig *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_input_path = yyjson_obj_get(root, "input_path");
-    if (v_input_path) strncpy(obj->input_path, yyjson_get_str(v_input_path), sizeof(obj->input_path)-1);
+    if (v_input_path) { const char *s_input_path = yyjson_get_str(v_input_path); if (s_input_path) snprintf(obj->input_path, sizeof(obj->input_path), "%s", s_input_path); }
     yyjson_val *v_input_type = yyjson_obj_get(root, "input_type");
-    if (v_input_type) strncpy(obj->input_type, yyjson_get_str(v_input_type), sizeof(obj->input_type)-1);
+    if (v_input_type) { const char *s_input_type = yyjson_get_str(v_input_type); if (s_input_type) snprintf(obj->input_type, sizeof(obj->input_type), "%s", s_input_type); }
     yyjson_val *v_output_dir = yyjson_obj_get(root, "output_dir");
-    if (v_output_dir) strncpy(obj->output_dir, yyjson_get_str(v_output_dir), sizeof(obj->output_dir)-1);
+    if (v_output_dir) { const char *s_output_dir = yyjson_get_str(v_output_dir); if (s_output_dir) snprintf(obj->output_dir, sizeof(obj->output_dir), "%s", s_output_dir); }
     yyjson_val *v_output_lang = yyjson_obj_get(root, "output_lang");
-    if (v_output_lang) strncpy(obj->output_lang, yyjson_get_str(v_output_lang), sizeof(obj->output_lang)-1);
+    if (v_output_lang) { const char *s_output_lang = yyjson_get_str(v_output_lang); if (s_output_lang) snprintf(obj->output_lang, sizeof(obj->output_lang), "%s", s_output_lang); }
     yyjson_val *v_render_config_file = yyjson_obj_get(root, "render_config_file");
-    if (v_render_config_file) strncpy(obj->render_config_file, yyjson_get_str(v_render_config_file), sizeof(obj->render_config_file)-1);
+    if (v_render_config_file) { const char *s_render_config_file = yyjson_get_str(v_render_config_file); if (s_render_config_file) snprintf(obj->render_config_file, sizeof(obj->render_config_file), "%s", s_render_config_file); }
     yyjson_val *v_validate_only = yyjson_obj_get(root, "validate_only");
     if (v_validate_only) obj->validate_only = yyjson_get_int(v_validate_only);
     yyjson_val *v_dump_graph = yyjson_obj_get(root, "dump_graph");
@@ -403,9 +404,9 @@ int SmithValidationError_from_json(const char *json, SmithValidationError *obj) 
     yyjson_val *v_error_type = yyjson_obj_get(root, "error_type");
     if (v_error_type) obj->error_type = yyjson_get_uint(v_error_type);
     yyjson_val *v_message = yyjson_obj_get(root, "message");
-    if (v_message) strncpy(obj->message, yyjson_get_str(v_message), sizeof(obj->message)-1);
+    if (v_message) { const char *s_message = yyjson_get_str(v_message); if (s_message) snprintf(obj->message, sizeof(obj->message), "%s", s_message); }
     yyjson_val *v_state_name = yyjson_obj_get(root, "state_name");
-    if (v_state_name) strncpy(obj->state_name, yyjson_get_str(v_state_name), sizeof(obj->state_name)-1);
+    if (v_state_name) { const char *s_state_name = yyjson_get_str(v_state_name); if (s_state_name) snprintf(obj->state_name, sizeof(obj->state_name), "%s", s_state_name); }
     yyjson_val *v_line_number = yyjson_obj_get(root, "line_number");
     if (v_line_number) obj->line_number = yyjson_get_int(v_line_number);
 

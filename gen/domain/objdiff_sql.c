@@ -2,6 +2,7 @@
 /* SQLite bindings */
 
 #include "objdiff_sql.h"
+#include <stdio.h>
 #include <string.h>
 
 int ObjSymbol_create_table(sqlite3 *db) {
@@ -37,12 +38,12 @@ int ObjSymbol_select_by_id(sqlite3 *db, int64_t id, ObjSymbol *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
     obj->address = sqlite3_column_int64(stmt, 1);
     obj->size = sqlite3_column_int64(stmt, 2);
     obj->type = sqlite3_column_int64(stmt, 3);
     obj->bind = sqlite3_column_int64(stmt, 4);
-    strncpy(obj->section, (const char*)sqlite3_column_text(stmt, 5), sizeof(obj->section)-1);
+    { const unsigned char *t_section = sqlite3_column_text(stmt, 5); snprintf(obj->section, sizeof(obj->section), "%s", t_section ? (const char*)t_section : ""); }
     sqlite3_finalize(stmt);
     return 0;
 }
@@ -82,7 +83,7 @@ int FuncDiff_select_by_id(sqlite3 *db, int64_t id, FuncDiff *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
     obj->status = sqlite3_column_int64(stmt, 1);
     obj->old_addr = sqlite3_column_int64(stmt, 2);
     obj->new_addr = sqlite3_column_int64(stmt, 3);
@@ -134,8 +135,8 @@ int DiffSession_select_by_id(sqlite3 *db, int64_t id, DiffSession *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->old_path, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->old_path)-1);
-    strncpy(obj->new_path, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->new_path)-1);
+    { const unsigned char *t_old_path = sqlite3_column_text(stmt, 0); snprintf(obj->old_path, sizeof(obj->old_path), "%s", t_old_path ? (const char*)t_old_path : ""); }
+    { const unsigned char *t_new_path = sqlite3_column_text(stmt, 1); snprintf(obj->new_path, sizeof(obj->new_path), "%s", t_new_path ? (const char*)t_new_path : ""); }
     obj->backend = sqlite3_column_int64(stmt, 2);
     obj->status = sqlite3_column_int64(stmt, 3);
     obj->total_funcs = sqlite3_column_int64(stmt, 4);
@@ -143,7 +144,7 @@ int DiffSession_select_by_id(sqlite3 *db, int64_t id, DiffSession *obj) {
     obj->modified_funcs = sqlite3_column_int64(stmt, 6);
     obj->added_funcs = sqlite3_column_int64(stmt, 7);
     obj->removed_funcs = sqlite3_column_int64(stmt, 8);
-    strncpy(obj->error_msg, (const char*)sqlite3_column_text(stmt, 9), sizeof(obj->error_msg)-1);
+    { const unsigned char *t_error_msg = sqlite3_column_text(stmt, 9); snprintf(obj->error_msg, sizeof(obj->error_msg), "%s", t_error_msg ? (const char*)t_error_msg : ""); }
     sqlite3_finalize(stmt);
     return 0;
 }
@@ -178,9 +179,9 @@ int WamrState_select_by_id(sqlite3 *db, int64_t id, WamrState *obj) {
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
     obj->initialized = sqlite3_column_int64(stmt, 0);
-    strncpy(obj->module_path, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->module_path)-1);
+    { const unsigned char *t_module_path = sqlite3_column_text(stmt, 1); snprintf(obj->module_path, sizeof(obj->module_path), "%s", t_module_path ? (const char*)t_module_path : ""); }
     obj->memory_size = sqlite3_column_int64(stmt, 2);
-    strncpy(obj->error_msg, (const char*)sqlite3_column_text(stmt, 3), sizeof(obj->error_msg)-1);
+    { const unsigned char *t_error_msg = sqlite3_column_text(stmt, 3); snprintf(obj->error_msg, sizeof(obj->error_msg), "%s", t_error_msg ? (const char*)t_error_msg : ""); }
     sqlite3_finalize(stmt);
     return 0;
 }

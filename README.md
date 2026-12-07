@@ -256,7 +256,7 @@ The distinction is licensing/certification, not portability. All tools are auto-
 
 | Ring | Bootstrap | Examples |
 |------|-----------|----------|
-| **0** | C + sh + make | schemagen, Lemon, SQLite, Nuklear, yyjson, CLIPS |
+| **0** | C + sh + make | schemagen, Lemon, SQLite (Cosmopolitan `third_party/sqlite3`), yyjson (vendored). Nuklear and CLIPS are planned, not vendored yet |
 | **1** | Ring 0 + C tools | gengetopt, cppcheck, sanitizers |
 | **2** | External toolchains | StateSmith, protobuf-c, MATLAB, Rhapsody |
 
@@ -287,7 +287,7 @@ cosmo-bde/
 │   ├── interface/     # .api, .ggo, .proto
 │   ├── parsing/       # .lex, .grammar
 │   └── testing/       # .feature
-├── model/             # Ring 2 visual sources
+├── model/             # Ring 2 visual sources (placeholder dirs; no models committed yet)
 │   ├── statesmith/    # .drawio files
 │   └── simulink/      # .slx (commercial)
 ├── gen/               # Generated code (committed, drift-gated)
@@ -304,7 +304,7 @@ cosmo-bde/
 make              # Build Ring 0 tools + application
 make regen        # Auto-detect tools, regenerate all code
 make verify       # Regen + check for drift (CI gate)
-make test         # Run BDD tests
+make test         # Parse the BDD .feature files (step bodies in gen/testing are still stubs)
 make check        # Unit tests + SQLite round-trip (make cosmo-src first)
 make clean        # Remove build artifacts
 make help         # Show all targets
@@ -319,7 +319,7 @@ Hot-patch running binaries in real-time. Edit C source, save, see changes instan
 ./build/app
 
 # Terminal 2: Attach live reload
-sudo ./vendors/e9studio/test/livereload/livereload $(pgrep app) src/main.c
+sudo ./vendors/submodules/e9studio/test/livereload/livereload $(pgrep app) src/main.c
 
 # Terminal 3: Edit and save
 vim src/main.c

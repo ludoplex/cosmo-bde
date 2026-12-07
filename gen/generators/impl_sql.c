@@ -2,6 +2,7 @@
 /* SQLite bindings */
 
 #include "impl_sql.h"
+#include <stdio.h>
 #include <string.h>
 
 int ImplPlatformTarget_create_table(sqlite3 *db) {
@@ -33,8 +34,8 @@ int ImplPlatformTarget_select_by_id(sqlite3 *db, int64_t id, ImplPlatformTarget 
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->platform, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->platform)-1);
-    strncpy(obj->source_file, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->source_file)-1);
+    { const unsigned char *t_platform = sqlite3_column_text(stmt, 0); snprintf(obj->platform, sizeof(obj->platform), "%s", t_platform ? (const char*)t_platform : ""); }
+    { const unsigned char *t_source_file = sqlite3_column_text(stmt, 1); snprintf(obj->source_file, sizeof(obj->source_file), "%s", t_source_file ? (const char*)t_source_file : ""); }
     obj->enabled = sqlite3_column_int64(stmt, 2);
     obj->priority = sqlite3_column_int64(stmt, 3);
     sqlite3_finalize(stmt);
@@ -70,9 +71,9 @@ int ImplPlatform_select_by_id(sqlite3 *db, int64_t id, ImplPlatform *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
     obj->target_count = sqlite3_column_int64(stmt, 1);
-    strncpy(obj->fallback_file, (const char*)sqlite3_column_text(stmt, 2), sizeof(obj->fallback_file)-1);
+    { const unsigned char *t_fallback_file = sqlite3_column_text(stmt, 2); snprintf(obj->fallback_file, sizeof(obj->fallback_file), "%s", t_fallback_file ? (const char*)t_fallback_file : ""); }
     obj->dispatch_style = sqlite3_column_int64(stmt, 3);
     sqlite3_finalize(stmt);
     return 0;
@@ -113,7 +114,7 @@ int ImplOptimizeFunc_select_by_id(sqlite3 *db, int64_t id, ImplOptimizeFunc *obj
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
     obj->force_inline = sqlite3_column_int64(stmt, 1);
     obj->no_inline = sqlite3_column_int64(stmt, 2);
     obj->hot = sqlite3_column_int64(stmt, 3);
@@ -155,11 +156,11 @@ int ImplOptimizeType_select_by_id(sqlite3 *db, int64_t id, ImplOptimizeType *obj
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
     obj->alignment = sqlite3_column_int64(stmt, 1);
     obj->pack = sqlite3_column_int64(stmt, 2);
     obj->cache_align = sqlite3_column_int64(stmt, 3);
-    strncpy(obj->inline_funcs, (const char*)sqlite3_column_text(stmt, 4), sizeof(obj->inline_funcs)-1);
+    { const unsigned char *t_inline_funcs = sqlite3_column_text(stmt, 4); snprintf(obj->inline_funcs, sizeof(obj->inline_funcs), "%s", t_inline_funcs ? (const char*)t_inline_funcs : ""); }
     sqlite3_finalize(stmt);
     return 0;
 }
@@ -222,7 +223,7 @@ int ImplSimdTarget_select_by_id(sqlite3 *db, int64_t id, ImplSimdTarget *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
     obj->enabled = sqlite3_column_int64(stmt, 1);
     obj->priority = sqlite3_column_int64(stmt, 2);
     sqlite3_finalize(stmt);
@@ -259,7 +260,7 @@ int ImplSimd_select_by_id(sqlite3 *db, int64_t id, ImplSimd *obj) {
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
     obj->target_count = sqlite3_column_int64(stmt, 0);
-    strncpy(obj->fallback, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->fallback)-1);
+    { const unsigned char *t_fallback = sqlite3_column_text(stmt, 1); snprintf(obj->fallback, sizeof(obj->fallback), "%s", t_fallback ? (const char*)t_fallback : ""); }
     obj->runtime_detect = sqlite3_column_int64(stmt, 2);
     obj->compile_all = sqlite3_column_int64(stmt, 3);
     sqlite3_finalize(stmt);
@@ -295,7 +296,7 @@ int ImplAllocArena_select_by_id(sqlite3 *db, int64_t id, ImplAllocArena *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
     obj->initial_size = sqlite3_column_int64(stmt, 1);
     obj->max_size = sqlite3_column_int64(stmt, 2);
     obj->alignment = sqlite3_column_int64(stmt, 3);
@@ -334,8 +335,8 @@ int ImplAllocPool_select_by_id(sqlite3 *db, int64_t id, ImplAllocPool *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
-    strncpy(obj->element_type, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->element_type)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
+    { const unsigned char *t_element_type = sqlite3_column_text(stmt, 1); snprintf(obj->element_type, sizeof(obj->element_type), "%s", t_element_type ? (const char*)t_element_type : ""); }
     obj->initial_count = sqlite3_column_int64(stmt, 2);
     obj->max_count = sqlite3_column_int64(stmt, 3);
     obj->thread_local = sqlite3_column_int64(stmt, 4);
@@ -372,7 +373,7 @@ int ImplAlloc_select_by_id(sqlite3 *db, int64_t id, ImplAlloc *obj) {
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
     obj->arena_count = sqlite3_column_int64(stmt, 0);
     obj->pool_count = sqlite3_column_int64(stmt, 1);
-    strncpy(obj->default_allocator, (const char*)sqlite3_column_text(stmt, 2), sizeof(obj->default_allocator)-1);
+    { const unsigned char *t_default_allocator = sqlite3_column_text(stmt, 2); snprintf(obj->default_allocator, sizeof(obj->default_allocator), "%s", t_default_allocator ? (const char*)t_default_allocator : ""); }
     sqlite3_finalize(stmt);
     return 0;
 }
@@ -407,7 +408,7 @@ int ImplError_select_by_id(sqlite3 *db, int64_t id, ImplError *obj) {
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
     obj->strategy = sqlite3_column_int64(stmt, 0);
-    strncpy(obj->error_type, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->error_type)-1);
+    { const unsigned char *t_error_type = sqlite3_column_text(stmt, 1); snprintf(obj->error_type, sizeof(obj->error_type), "%s", t_error_type ? (const char*)t_error_type : ""); }
     obj->generate_strerror = sqlite3_column_int64(stmt, 2);
     obj->log_on_error = sqlite3_column_int64(stmt, 3);
     sqlite3_finalize(stmt);
@@ -455,7 +456,7 @@ int ImplParseState_select_by_id(sqlite3 *db, int64_t id, ImplParseState *obj) {
     obj->alloc_count = sqlite3_column_int64(stmt, 3);
     obj->current_line = sqlite3_column_int64(stmt, 4);
     obj->error_code = sqlite3_column_int64(stmt, 5);
-    strncpy(obj->error_msg, (const char*)sqlite3_column_text(stmt, 6), sizeof(obj->error_msg)-1);
+    { const unsigned char *t_error_msg = sqlite3_column_text(stmt, 6); snprintf(obj->error_msg, sizeof(obj->error_msg), "%s", t_error_msg ? (const char*)t_error_msg : ""); }
     sqlite3_finalize(stmt);
     return 0;
 }
@@ -489,10 +490,10 @@ int ImplGenConfig_select_by_id(sqlite3 *db, int64_t id, ImplGenConfig *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->input_path, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->input_path)-1);
-    strncpy(obj->output_dir, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->output_dir)-1);
-    strncpy(obj->target_platform, (const char*)sqlite3_column_text(stmt, 2), sizeof(obj->target_platform)-1);
-    strncpy(obj->target_simd, (const char*)sqlite3_column_text(stmt, 3), sizeof(obj->target_simd)-1);
+    { const unsigned char *t_input_path = sqlite3_column_text(stmt, 0); snprintf(obj->input_path, sizeof(obj->input_path), "%s", t_input_path ? (const char*)t_input_path : ""); }
+    { const unsigned char *t_output_dir = sqlite3_column_text(stmt, 1); snprintf(obj->output_dir, sizeof(obj->output_dir), "%s", t_output_dir ? (const char*)t_output_dir : ""); }
+    { const unsigned char *t_target_platform = sqlite3_column_text(stmt, 2); snprintf(obj->target_platform, sizeof(obj->target_platform), "%s", t_target_platform ? (const char*)t_target_platform : ""); }
+    { const unsigned char *t_target_simd = sqlite3_column_text(stmt, 3); snprintf(obj->target_simd, sizeof(obj->target_simd), "%s", t_target_simd ? (const char*)t_target_simd : ""); }
     sqlite3_finalize(stmt);
     return 0;
 }

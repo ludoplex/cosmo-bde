@@ -2,6 +2,7 @@
 /* SQLite bindings */
 
 #include "eez_studio_sql.h"
+#include <stdio.h>
 #include <string.h>
 
 int EezWidget_create_table(sqlite3 *db) {
@@ -49,17 +50,17 @@ int EezWidget_select_by_id(sqlite3 *db, int64_t id, EezWidget *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->object_type, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->object_type)-1);
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->name)-1);
+    { const unsigned char *t_object_type = sqlite3_column_text(stmt, 0); snprintf(obj->object_type, sizeof(obj->object_type), "%s", t_object_type ? (const char*)t_object_type : ""); }
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 1); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
     obj->x = sqlite3_column_int64(stmt, 2);
     obj->y = sqlite3_column_int64(stmt, 3);
     obj->width = sqlite3_column_int64(stmt, 4);
     obj->height = sqlite3_column_int64(stmt, 5);
-    strncpy(obj->style, (const char*)sqlite3_column_text(stmt, 6), sizeof(obj->style)-1);
+    { const unsigned char *t_style = sqlite3_column_text(stmt, 6); snprintf(obj->style, sizeof(obj->style), "%s", t_style ? (const char*)t_style : ""); }
     obj->visible = sqlite3_column_int64(stmt, 7);
     obj->enabled = sqlite3_column_int64(stmt, 8);
-    strncpy(obj->data, (const char*)sqlite3_column_text(stmt, 9), sizeof(obj->data)-1);
-    strncpy(obj->action, (const char*)sqlite3_column_text(stmt, 10), sizeof(obj->action)-1);
+    { const unsigned char *t_data = sqlite3_column_text(stmt, 9); snprintf(obj->data, sizeof(obj->data), "%s", t_data ? (const char*)t_data : ""); }
+    { const unsigned char *t_action = sqlite3_column_text(stmt, 10); snprintf(obj->action, sizeof(obj->action), "%s", t_action ? (const char*)t_action : ""); }
     obj->children_count = sqlite3_column_int64(stmt, 11);
     sqlite3_finalize(stmt);
     return 0;
@@ -94,9 +95,9 @@ int EezLabel_select_by_id(sqlite3 *db, int64_t id, EezLabel *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->text, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->text)-1);
+    { const unsigned char *t_text = sqlite3_column_text(stmt, 0); snprintf(obj->text, sizeof(obj->text), "%s", t_text ? (const char*)t_text : ""); }
     obj->text_type = sqlite3_column_int64(stmt, 1);
-    strncpy(obj->font, (const char*)sqlite3_column_text(stmt, 2), sizeof(obj->font)-1);
+    { const unsigned char *t_font = sqlite3_column_text(stmt, 2); snprintf(obj->font, sizeof(obj->font), "%s", t_font ? (const char*)t_font : ""); }
     obj->text_align = sqlite3_column_int64(stmt, 3);
     sqlite3_finalize(stmt);
     return 0;
@@ -135,12 +136,12 @@ int EezButton_select_by_id(sqlite3 *db, int64_t id, EezButton *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->text, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->text)-1);
-    strncpy(obj->icon, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->icon)-1);
+    { const unsigned char *t_text = sqlite3_column_text(stmt, 0); snprintf(obj->text, sizeof(obj->text), "%s", t_text ? (const char*)t_text : ""); }
+    { const unsigned char *t_icon = sqlite3_column_text(stmt, 1); snprintf(obj->icon, sizeof(obj->icon), "%s", t_icon ? (const char*)t_icon : ""); }
     obj->checkable = sqlite3_column_int64(stmt, 2);
     obj->checked = sqlite3_column_int64(stmt, 3);
-    strncpy(obj->disabled_style, (const char*)sqlite3_column_text(stmt, 4), sizeof(obj->disabled_style)-1);
-    strncpy(obj->pressed_style, (const char*)sqlite3_column_text(stmt, 5), sizeof(obj->pressed_style)-1);
+    { const unsigned char *t_disabled_style = sqlite3_column_text(stmt, 4); snprintf(obj->disabled_style, sizeof(obj->disabled_style), "%s", t_disabled_style ? (const char*)t_disabled_style : ""); }
+    { const unsigned char *t_pressed_style = sqlite3_column_text(stmt, 5); snprintf(obj->pressed_style, sizeof(obj->pressed_style), "%s", t_pressed_style ? (const char*)t_pressed_style : ""); }
     sqlite3_finalize(stmt);
     return 0;
 }
@@ -182,8 +183,8 @@ int EezInput_select_by_id(sqlite3 *db, int64_t id, EezInput *obj) {
     obj->min_value = sqlite3_column_double(stmt, 1);
     obj->max_value = sqlite3_column_double(stmt, 2);
     obj->step = sqlite3_column_double(stmt, 3);
-    strncpy(obj->placeholder, (const char*)sqlite3_column_text(stmt, 4), sizeof(obj->placeholder)-1);
-    strncpy(obj->unit, (const char*)sqlite3_column_text(stmt, 5), sizeof(obj->unit)-1);
+    { const unsigned char *t_placeholder = sqlite3_column_text(stmt, 4); snprintf(obj->placeholder, sizeof(obj->placeholder), "%s", t_placeholder ? (const char*)t_placeholder : ""); }
+    { const unsigned char *t_unit = sqlite3_column_text(stmt, 5); snprintf(obj->unit, sizeof(obj->unit), "%s", t_unit ? (const char*)t_unit : ""); }
     sqlite3_finalize(stmt);
     return 0;
 }
@@ -233,7 +234,7 @@ int EezStyle_select_by_id(sqlite3 *db, int64_t id, EezStyle *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
     obj->bg_color = sqlite3_column_int64(stmt, 1);
     obj->text_color = sqlite3_column_int64(stmt, 2);
     obj->border_color = sqlite3_column_int64(stmt, 3);
@@ -243,7 +244,7 @@ int EezStyle_select_by_id(sqlite3 *db, int64_t id, EezStyle *obj) {
     obj->padding_bottom = sqlite3_column_int64(stmt, 7);
     obj->padding_left = sqlite3_column_int64(stmt, 8);
     obj->padding_right = sqlite3_column_int64(stmt, 9);
-    strncpy(obj->font, (const char*)sqlite3_column_text(stmt, 10), sizeof(obj->font)-1);
+    { const unsigned char *t_font = sqlite3_column_text(stmt, 10); snprintf(obj->font, sizeof(obj->font), "%s", t_font ? (const char*)t_font : ""); }
     obj->opacity = sqlite3_column_int64(stmt, 11);
     sqlite3_finalize(stmt);
     return 0;
@@ -284,11 +285,11 @@ int EezPage_select_by_id(sqlite3 *db, int64_t id, EezPage *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
     obj->width = sqlite3_column_int64(stmt, 1);
     obj->height = sqlite3_column_int64(stmt, 2);
     obj->widget_count = sqlite3_column_int64(stmt, 3);
-    strncpy(obj->style, (const char*)sqlite3_column_text(stmt, 4), sizeof(obj->style)-1);
+    { const unsigned char *t_style = sqlite3_column_text(stmt, 4); snprintf(obj->style, sizeof(obj->style), "%s", t_style ? (const char*)t_style : ""); }
     obj->close_page_if_touched_outside = sqlite3_column_int64(stmt, 5);
     obj->use_style = sqlite3_column_int64(stmt, 6);
     sqlite3_finalize(stmt);
@@ -322,9 +323,9 @@ int EezAction_select_by_id(sqlite3 *db, int64_t id, EezAction *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
     obj->action_type = sqlite3_column_int64(stmt, 1);
-    strncpy(obj->implementation, (const char*)sqlite3_column_text(stmt, 2), sizeof(obj->implementation)-1);
+    { const unsigned char *t_implementation = sqlite3_column_text(stmt, 2); snprintf(obj->implementation, sizeof(obj->implementation), "%s", t_implementation ? (const char*)t_implementation : ""); }
     sqlite3_finalize(stmt);
     return 0;
 }
@@ -358,10 +359,10 @@ int EezDataItem_select_by_id(sqlite3 *db, int64_t id, EezDataItem *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
-    strncpy(obj->data_type, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->data_type)-1);
-    strncpy(obj->default_value, (const char*)sqlite3_column_text(stmt, 2), sizeof(obj->default_value)-1);
-    strncpy(obj->enum_values, (const char*)sqlite3_column_text(stmt, 3), sizeof(obj->enum_values)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
+    { const unsigned char *t_data_type = sqlite3_column_text(stmt, 1); snprintf(obj->data_type, sizeof(obj->data_type), "%s", t_data_type ? (const char*)t_data_type : ""); }
+    { const unsigned char *t_default_value = sqlite3_column_text(stmt, 2); snprintf(obj->default_value, sizeof(obj->default_value), "%s", t_default_value ? (const char*)t_default_value : ""); }
+    { const unsigned char *t_enum_values = sqlite3_column_text(stmt, 3); snprintf(obj->enum_values, sizeof(obj->enum_values), "%s", t_enum_values ? (const char*)t_enum_values : ""); }
     sqlite3_finalize(stmt);
     return 0;
 }
@@ -397,11 +398,11 @@ int EezFont_select_by_id(sqlite3 *db, int64_t id, EezFont *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
-    strncpy(obj->source, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->source)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
+    { const unsigned char *t_source = sqlite3_column_text(stmt, 1); snprintf(obj->source, sizeof(obj->source), "%s", t_source ? (const char*)t_source : ""); }
     obj->size = sqlite3_column_int64(stmt, 2);
     obj->bpp = sqlite3_column_int64(stmt, 3);
-    strncpy(obj->include_glyphs, (const char*)sqlite3_column_text(stmt, 4), sizeof(obj->include_glyphs)-1);
+    { const unsigned char *t_include_glyphs = sqlite3_column_text(stmt, 4); snprintf(obj->include_glyphs, sizeof(obj->include_glyphs), "%s", t_include_glyphs ? (const char*)t_include_glyphs : ""); }
     sqlite3_finalize(stmt);
     return 0;
 }
@@ -435,8 +436,8 @@ int EezBitmap_select_by_id(sqlite3 *db, int64_t id, EezBitmap *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
-    strncpy(obj->source, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->source)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
+    { const unsigned char *t_source = sqlite3_column_text(stmt, 1); snprintf(obj->source, sizeof(obj->source), "%s", t_source ? (const char*)t_source : ""); }
     obj->bpp = sqlite3_column_int64(stmt, 2);
     obj->compressed = sqlite3_column_int64(stmt, 3);
     sqlite3_finalize(stmt);
@@ -470,8 +471,8 @@ int EezTheme_select_by_id(sqlite3 *db, int64_t id, EezTheme *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
-    strncpy(obj->colors, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->colors)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
+    { const unsigned char *t_colors = sqlite3_column_text(stmt, 1); snprintf(obj->colors, sizeof(obj->colors), "%s", t_colors ? (const char*)t_colors : ""); }
     obj->style_count = sqlite3_column_int64(stmt, 2);
     sqlite3_finalize(stmt);
     return 0;
@@ -524,13 +525,13 @@ int EezProjectConfig_select_by_id(sqlite3 *db, int64_t id, EezProjectConfig *obj
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->project_name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->project_name)-1);
-    strncpy(obj->project_version, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->project_version)-1);
+    { const unsigned char *t_project_name = sqlite3_column_text(stmt, 0); snprintf(obj->project_name, sizeof(obj->project_name), "%s", t_project_name ? (const char*)t_project_name : ""); }
+    { const unsigned char *t_project_version = sqlite3_column_text(stmt, 1); snprintf(obj->project_version, sizeof(obj->project_version), "%s", t_project_version ? (const char*)t_project_version : ""); }
     obj->display_width = sqlite3_column_int64(stmt, 2);
     obj->display_height = sqlite3_column_int64(stmt, 3);
-    strncpy(obj->color_format, (const char*)sqlite3_column_text(stmt, 4), sizeof(obj->color_format)-1);
-    strncpy(obj->target, (const char*)sqlite3_column_text(stmt, 5), sizeof(obj->target)-1);
-    strncpy(obj->lvgl_version, (const char*)sqlite3_column_text(stmt, 6), sizeof(obj->lvgl_version)-1);
+    { const unsigned char *t_color_format = sqlite3_column_text(stmt, 4); snprintf(obj->color_format, sizeof(obj->color_format), "%s", t_color_format ? (const char*)t_color_format : ""); }
+    { const unsigned char *t_target = sqlite3_column_text(stmt, 5); snprintf(obj->target, sizeof(obj->target), "%s", t_target ? (const char*)t_target : ""); }
+    { const unsigned char *t_lvgl_version = sqlite3_column_text(stmt, 6); snprintf(obj->lvgl_version, sizeof(obj->lvgl_version), "%s", t_lvgl_version ? (const char*)t_lvgl_version : ""); }
     obj->page_count = sqlite3_column_int64(stmt, 7);
     obj->font_count = sqlite3_column_int64(stmt, 8);
     obj->bitmap_count = sqlite3_column_int64(stmt, 9);
@@ -578,14 +579,14 @@ int EezBuildConfig_select_by_id(sqlite3 *db, int64_t id, EezBuildConfig *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->output_dir, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->output_dir)-1);
+    { const unsigned char *t_output_dir = sqlite3_column_text(stmt, 0); snprintf(obj->output_dir, sizeof(obj->output_dir), "%s", t_output_dir ? (const char*)t_output_dir : ""); }
     obj->generate_images = sqlite3_column_int64(stmt, 1);
     obj->generate_fonts = sqlite3_column_int64(stmt, 2);
     obj->generate_styles = sqlite3_column_int64(stmt, 3);
     obj->generate_screens = sqlite3_column_int64(stmt, 4);
     obj->generate_actions = sqlite3_column_int64(stmt, 5);
     obj->compress_images = sqlite3_column_int64(stmt, 6);
-    strncpy(obj->lvgl_include_path, (const char*)sqlite3_column_text(stmt, 7), sizeof(obj->lvgl_include_path)-1);
+    { const unsigned char *t_lvgl_include_path = sqlite3_column_text(stmt, 7); snprintf(obj->lvgl_include_path, sizeof(obj->lvgl_include_path), "%s", t_lvgl_include_path ? (const char*)t_lvgl_include_path : ""); }
     sqlite3_finalize(stmt);
     return 0;
 }
