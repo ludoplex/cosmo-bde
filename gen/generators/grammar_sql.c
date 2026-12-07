@@ -2,6 +2,7 @@
 /* SQLite bindings */
 
 #include "grammar_sql.h"
+#include <stdio.h>
 #include <string.h>
 
 int GrammarToken_create_table(sqlite3 *db) {
@@ -31,7 +32,7 @@ int GrammarToken_select_by_id(sqlite3 *db, int64_t id, GrammarToken *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
     obj->value = sqlite3_column_int64(stmt, 1);
     obj->auto_value = sqlite3_column_int64(stmt, 2);
     sqlite3_finalize(stmt);
@@ -70,7 +71,7 @@ int GrammarPrecedence_select_by_id(sqlite3 *db, int64_t id, GrammarPrecedence *o
     obj->level = sqlite3_column_int64(stmt, 0);
     obj->assoc = sqlite3_column_int64(stmt, 1);
     obj->token_count = sqlite3_column_int64(stmt, 2);
-    strncpy(obj->tokens, (const char*)sqlite3_column_text(stmt, 3), sizeof(obj->tokens)-1);
+    { const unsigned char *t_tokens = sqlite3_column_text(stmt, 3); snprintf(obj->tokens, sizeof(obj->tokens), "%s", t_tokens ? (const char*)t_tokens : ""); }
     sqlite3_finalize(stmt);
     return 0;
 }
@@ -106,10 +107,10 @@ int GrammarSymbol_select_by_id(sqlite3 *db, int64_t id, GrammarSymbol *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
     obj->is_terminal = sqlite3_column_int64(stmt, 1);
-    strncpy(obj->type_name, (const char*)sqlite3_column_text(stmt, 2), sizeof(obj->type_name)-1);
-    strncpy(obj->destructor, (const char*)sqlite3_column_text(stmt, 3), sizeof(obj->destructor)-1);
+    { const unsigned char *t_type_name = sqlite3_column_text(stmt, 2); snprintf(obj->type_name, sizeof(obj->type_name), "%s", t_type_name ? (const char*)t_type_name : ""); }
+    { const unsigned char *t_destructor = sqlite3_column_text(stmt, 3); snprintf(obj->destructor, sizeof(obj->destructor), "%s", t_destructor ? (const char*)t_destructor : ""); }
     obj->line_number = sqlite3_column_int64(stmt, 4);
     sqlite3_finalize(stmt);
     return 0;
@@ -150,12 +151,12 @@ int GrammarRule_select_by_id(sqlite3 *db, int64_t id, GrammarRule *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->lhs, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->lhs)-1);
+    { const unsigned char *t_lhs = sqlite3_column_text(stmt, 0); snprintf(obj->lhs, sizeof(obj->lhs), "%s", t_lhs ? (const char*)t_lhs : ""); }
     obj->rhs_count = sqlite3_column_int64(stmt, 1);
-    strncpy(obj->rhs_symbols, (const char*)sqlite3_column_text(stmt, 2), sizeof(obj->rhs_symbols)-1);
-    strncpy(obj->rhs_aliases, (const char*)sqlite3_column_text(stmt, 3), sizeof(obj->rhs_aliases)-1);
-    strncpy(obj->action, (const char*)sqlite3_column_text(stmt, 4), sizeof(obj->action)-1);
-    strncpy(obj->precedence, (const char*)sqlite3_column_text(stmt, 5), sizeof(obj->precedence)-1);
+    { const unsigned char *t_rhs_symbols = sqlite3_column_text(stmt, 2); snprintf(obj->rhs_symbols, sizeof(obj->rhs_symbols), "%s", t_rhs_symbols ? (const char*)t_rhs_symbols : ""); }
+    { const unsigned char *t_rhs_aliases = sqlite3_column_text(stmt, 3); snprintf(obj->rhs_aliases, sizeof(obj->rhs_aliases), "%s", t_rhs_aliases ? (const char*)t_rhs_aliases : ""); }
+    { const unsigned char *t_action = sqlite3_column_text(stmt, 4); snprintf(obj->action, sizeof(obj->action), "%s", t_action ? (const char*)t_action : ""); }
+    { const unsigned char *t_precedence = sqlite3_column_text(stmt, 5); snprintf(obj->precedence, sizeof(obj->precedence), "%s", t_precedence ? (const char*)t_precedence : ""); }
     obj->line_number = sqlite3_column_int64(stmt, 6);
     sqlite3_finalize(stmt);
     return 0;
@@ -188,8 +189,8 @@ int GrammarDirective_select_by_id(sqlite3 *db, int64_t id, GrammarDirective *obj
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
-    strncpy(obj->value, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->value)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
+    { const unsigned char *t_value = sqlite3_column_text(stmt, 1); snprintf(obj->value, sizeof(obj->value), "%s", t_value ? (const char*)t_value : ""); }
     obj->line_number = sqlite3_column_int64(stmt, 2);
     sqlite3_finalize(stmt);
     return 0;
@@ -230,9 +231,9 @@ int GrammarDef_select_by_id(sqlite3 *db, int64_t id, GrammarDef *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
-    strncpy(obj->start_symbol, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->start_symbol)-1);
-    strncpy(obj->token_type, (const char*)sqlite3_column_text(stmt, 2), sizeof(obj->token_type)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
+    { const unsigned char *t_start_symbol = sqlite3_column_text(stmt, 1); snprintf(obj->start_symbol, sizeof(obj->start_symbol), "%s", t_start_symbol ? (const char*)t_start_symbol : ""); }
+    { const unsigned char *t_token_type = sqlite3_column_text(stmt, 2); snprintf(obj->token_type, sizeof(obj->token_type), "%s", t_token_type ? (const char*)t_token_type : ""); }
     obj->token_count = sqlite3_column_int64(stmt, 3);
     obj->rule_count = sqlite3_column_int64(stmt, 4);
     obj->precedence_levels = sqlite3_column_int64(stmt, 5);
@@ -269,7 +270,7 @@ int GrammarInclude_select_by_id(sqlite3 *db, int64_t id, GrammarInclude *obj) {
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
     obj->position = sqlite3_column_int64(stmt, 0);
-    strncpy(obj->code, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->code)-1);
+    { const unsigned char *t_code = sqlite3_column_text(stmt, 1); snprintf(obj->code, sizeof(obj->code), "%s", t_code ? (const char*)t_code : ""); }
     obj->line_number = sqlite3_column_int64(stmt, 2);
     sqlite3_finalize(stmt);
     return 0;
@@ -313,7 +314,7 @@ int GrammarParseState_select_by_id(sqlite3 *db, int64_t id, GrammarParseState *o
     obj->conflict_count = sqlite3_column_int64(stmt, 2);
     obj->current_line = sqlite3_column_int64(stmt, 3);
     obj->error_code = sqlite3_column_int64(stmt, 4);
-    strncpy(obj->error_msg, (const char*)sqlite3_column_text(stmt, 5), sizeof(obj->error_msg)-1);
+    { const unsigned char *t_error_msg = sqlite3_column_text(stmt, 5); snprintf(obj->error_msg, sizeof(obj->error_msg), "%s", t_error_msg ? (const char*)t_error_msg : ""); }
     sqlite3_finalize(stmt);
     return 0;
 }
@@ -353,10 +354,10 @@ int LemonConfig_select_by_id(sqlite3 *db, int64_t id, LemonConfig *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->input_path, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->input_path)-1);
-    strncpy(obj->output_dir, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->output_dir)-1);
-    strncpy(obj->output_base, (const char*)sqlite3_column_text(stmt, 2), sizeof(obj->output_base)-1);
-    strncpy(obj->template_file, (const char*)sqlite3_column_text(stmt, 3), sizeof(obj->template_file)-1);
+    { const unsigned char *t_input_path = sqlite3_column_text(stmt, 0); snprintf(obj->input_path, sizeof(obj->input_path), "%s", t_input_path ? (const char*)t_input_path : ""); }
+    { const unsigned char *t_output_dir = sqlite3_column_text(stmt, 1); snprintf(obj->output_dir, sizeof(obj->output_dir), "%s", t_output_dir ? (const char*)t_output_dir : ""); }
+    { const unsigned char *t_output_base = sqlite3_column_text(stmt, 2); snprintf(obj->output_base, sizeof(obj->output_base), "%s", t_output_base ? (const char*)t_output_base : ""); }
+    { const unsigned char *t_template_file = sqlite3_column_text(stmt, 3); snprintf(obj->template_file, sizeof(obj->template_file), "%s", t_template_file ? (const char*)t_template_file : ""); }
     obj->compress = sqlite3_column_int64(stmt, 4);
     obj->statistics = sqlite3_column_int64(stmt, 5);
     obj->trace = sqlite3_column_int64(stmt, 6);

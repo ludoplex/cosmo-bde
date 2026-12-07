@@ -3,6 +3,7 @@
 
 #include "openmodelica_json.h"
 #include <yyjson.h>
+#include <stdio.h>
 #include <string.h>
 
 int MoVariable_to_json(const MoVariable *obj, char *buf, size_t size) {
@@ -39,7 +40,7 @@ int MoVariable_from_json(const char *json, MoVariable *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_var_type = yyjson_obj_get(root, "var_type");
     if (v_var_type) obj->var_type = yyjson_get_uint(v_var_type);
     yyjson_val *v_variability = yyjson_obj_get(root, "variability");
@@ -47,11 +48,11 @@ int MoVariable_from_json(const char *json, MoVariable *obj) {
     yyjson_val *v_causality = yyjson_obj_get(root, "causality");
     if (v_causality) obj->causality = yyjson_get_uint(v_causality);
     yyjson_val *v_start_value = yyjson_obj_get(root, "start_value");
-    if (v_start_value) strncpy(obj->start_value, yyjson_get_str(v_start_value), sizeof(obj->start_value)-1);
+    if (v_start_value) { const char *s_start_value = yyjson_get_str(v_start_value); if (s_start_value) snprintf(obj->start_value, sizeof(obj->start_value), "%s", s_start_value); }
     yyjson_val *v_unit = yyjson_obj_get(root, "unit");
-    if (v_unit) strncpy(obj->unit, yyjson_get_str(v_unit), sizeof(obj->unit)-1);
+    if (v_unit) { const char *s_unit = yyjson_get_str(v_unit); if (s_unit) snprintf(obj->unit, sizeof(obj->unit), "%s", s_unit); }
     yyjson_val *v_display_unit = yyjson_obj_get(root, "display_unit");
-    if (v_display_unit) strncpy(obj->display_unit, yyjson_get_str(v_display_unit), sizeof(obj->display_unit)-1);
+    if (v_display_unit) { const char *s_display_unit = yyjson_get_str(v_display_unit); if (s_display_unit) snprintf(obj->display_unit, sizeof(obj->display_unit), "%s", s_display_unit); }
     yyjson_val *v_min_value = yyjson_obj_get(root, "min_value");
     if (v_min_value) obj->min_value = yyjson_get_real(v_min_value);
     yyjson_val *v_max_value = yyjson_obj_get(root, "max_value");
@@ -61,7 +62,7 @@ int MoVariable_from_json(const char *json, MoVariable *obj) {
     yyjson_val *v_fixed = yyjson_obj_get(root, "fixed");
     if (v_fixed) obj->fixed = yyjson_get_int(v_fixed);
     yyjson_val *v_description = yyjson_obj_get(root, "description");
-    if (v_description) strncpy(obj->description, yyjson_get_str(v_description), sizeof(obj->description)-1);
+    if (v_description) { const char *s_description = yyjson_get_str(v_description); if (s_description) snprintf(obj->description, sizeof(obj->description), "%s", s_description); }
 
     yyjson_doc_free(doc);
     return 0;
@@ -96,11 +97,11 @@ int MoEquation_from_json(const char *json, MoEquation *obj) {
     yyjson_val *v_equation_type = yyjson_obj_get(root, "equation_type");
     if (v_equation_type) obj->equation_type = yyjson_get_uint(v_equation_type);
     yyjson_val *v_lhs = yyjson_obj_get(root, "lhs");
-    if (v_lhs) strncpy(obj->lhs, yyjson_get_str(v_lhs), sizeof(obj->lhs)-1);
+    if (v_lhs) { const char *s_lhs = yyjson_get_str(v_lhs); if (s_lhs) snprintf(obj->lhs, sizeof(obj->lhs), "%s", s_lhs); }
     yyjson_val *v_rhs = yyjson_obj_get(root, "rhs");
-    if (v_rhs) strncpy(obj->rhs, yyjson_get_str(v_rhs), sizeof(obj->rhs)-1);
+    if (v_rhs) { const char *s_rhs = yyjson_get_str(v_rhs); if (s_rhs) snprintf(obj->rhs, sizeof(obj->rhs), "%s", s_rhs); }
     yyjson_val *v_condition = yyjson_obj_get(root, "condition");
-    if (v_condition) strncpy(obj->condition, yyjson_get_str(v_condition), sizeof(obj->condition)-1);
+    if (v_condition) { const char *s_condition = yyjson_get_str(v_condition); if (s_condition) snprintf(obj->condition, sizeof(obj->condition), "%s", s_condition); }
     yyjson_val *v_is_initial = yyjson_obj_get(root, "is_initial");
     if (v_is_initial) obj->is_initial = yyjson_get_int(v_is_initial);
 
@@ -135,9 +136,9 @@ int MoConnector_from_json(const char *json, MoConnector *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_connector_type = yyjson_obj_get(root, "connector_type");
-    if (v_connector_type) strncpy(obj->connector_type, yyjson_get_str(v_connector_type), sizeof(obj->connector_type)-1);
+    if (v_connector_type) { const char *s_connector_type = yyjson_get_str(v_connector_type); if (s_connector_type) snprintf(obj->connector_type, sizeof(obj->connector_type), "%s", s_connector_type); }
     yyjson_val *v_is_flow = yyjson_obj_get(root, "is_flow");
     if (v_is_flow) obj->is_flow = yyjson_get_int(v_is_flow);
     yyjson_val *v_is_stream = yyjson_obj_get(root, "is_stream");
@@ -178,9 +179,9 @@ int MoComponent_from_json(const char *json, MoComponent *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_type_name = yyjson_obj_get(root, "type_name");
-    if (v_type_name) strncpy(obj->type_name, yyjson_get_str(v_type_name), sizeof(obj->type_name)-1);
+    if (v_type_name) { const char *s_type_name = yyjson_get_str(v_type_name); if (s_type_name) snprintf(obj->type_name, sizeof(obj->type_name), "%s", s_type_name); }
     yyjson_val *v_is_replaceable = yyjson_obj_get(root, "is_replaceable");
     if (v_is_replaceable) obj->is_replaceable = yyjson_get_int(v_is_replaceable);
     yyjson_val *v_is_final = yyjson_obj_get(root, "is_final");
@@ -222,13 +223,13 @@ int MoConnection_from_json(const char *json, MoConnection *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_from_component = yyjson_obj_get(root, "from_component");
-    if (v_from_component) strncpy(obj->from_component, yyjson_get_str(v_from_component), sizeof(obj->from_component)-1);
+    if (v_from_component) { const char *s_from_component = yyjson_get_str(v_from_component); if (s_from_component) snprintf(obj->from_component, sizeof(obj->from_component), "%s", s_from_component); }
     yyjson_val *v_from_connector = yyjson_obj_get(root, "from_connector");
-    if (v_from_connector) strncpy(obj->from_connector, yyjson_get_str(v_from_connector), sizeof(obj->from_connector)-1);
+    if (v_from_connector) { const char *s_from_connector = yyjson_get_str(v_from_connector); if (s_from_connector) snprintf(obj->from_connector, sizeof(obj->from_connector), "%s", s_from_connector); }
     yyjson_val *v_to_component = yyjson_obj_get(root, "to_component");
-    if (v_to_component) strncpy(obj->to_component, yyjson_get_str(v_to_component), sizeof(obj->to_component)-1);
+    if (v_to_component) { const char *s_to_component = yyjson_get_str(v_to_component); if (s_to_component) snprintf(obj->to_component, sizeof(obj->to_component), "%s", s_to_component); }
     yyjson_val *v_to_connector = yyjson_obj_get(root, "to_connector");
-    if (v_to_connector) strncpy(obj->to_connector, yyjson_get_str(v_to_connector), sizeof(obj->to_connector)-1);
+    if (v_to_connector) { const char *s_to_connector = yyjson_get_str(v_to_connector); if (s_to_connector) snprintf(obj->to_connector, sizeof(obj->to_connector), "%s", s_to_connector); }
 
     yyjson_doc_free(doc);
     return 0;
@@ -266,7 +267,7 @@ int MoClass_from_json(const char *json, MoClass *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_class_type = yyjson_obj_get(root, "class_type");
     if (v_class_type) obj->class_type = yyjson_get_uint(v_class_type);
     yyjson_val *v_is_partial = yyjson_obj_get(root, "is_partial");
@@ -284,7 +285,7 @@ int MoClass_from_json(const char *json, MoClass *obj) {
     yyjson_val *v_connection_count = yyjson_obj_get(root, "connection_count");
     if (v_connection_count) obj->connection_count = yyjson_get_int(v_connection_count);
     yyjson_val *v_description = yyjson_obj_get(root, "description");
-    if (v_description) strncpy(obj->description, yyjson_get_str(v_description), sizeof(obj->description)-1);
+    if (v_description) { const char *s_description = yyjson_get_str(v_description); if (s_description) snprintf(obj->description, sizeof(obj->description), "%s", s_description); }
 
     yyjson_doc_free(doc);
     return 0;
@@ -316,9 +317,9 @@ int MoPackage_from_json(const char *json, MoPackage *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_version = yyjson_obj_get(root, "version");
-    if (v_version) strncpy(obj->version, yyjson_get_str(v_version), sizeof(obj->version)-1);
+    if (v_version) { const char *s_version = yyjson_get_str(v_version); if (s_version) snprintf(obj->version, sizeof(obj->version), "%s", s_version); }
     yyjson_val *v_class_count = yyjson_obj_get(root, "class_count");
     if (v_class_count) obj->class_count = yyjson_get_int(v_class_count);
     yyjson_val *v_uses_count = yyjson_obj_get(root, "uses_count");
@@ -365,9 +366,9 @@ int MoSimulationConfig_from_json(const char *json, MoSimulationConfig *obj) {
     yyjson_val *v_tolerance = yyjson_obj_get(root, "tolerance");
     if (v_tolerance) obj->tolerance = yyjson_get_real(v_tolerance);
     yyjson_val *v_solver = yyjson_obj_get(root, "solver");
-    if (v_solver) strncpy(obj->solver, yyjson_get_str(v_solver), sizeof(obj->solver)-1);
+    if (v_solver) { const char *s_solver = yyjson_get_str(v_solver); if (s_solver) snprintf(obj->solver, sizeof(obj->solver), "%s", s_solver); }
     yyjson_val *v_output_format = yyjson_obj_get(root, "output_format");
-    if (v_output_format) strncpy(obj->output_format, yyjson_get_str(v_output_format), sizeof(obj->output_format)-1);
+    if (v_output_format) { const char *s_output_format = yyjson_get_str(v_output_format); if (s_output_format) snprintf(obj->output_format, sizeof(obj->output_format), "%s", s_output_format); }
     yyjson_val *v_number_of_intervals = yyjson_obj_get(root, "number_of_intervals");
     if (v_number_of_intervals) obj->number_of_intervals = yyjson_get_int(v_number_of_intervals);
 
@@ -405,11 +406,11 @@ int OmcCompilerConfig_from_json(const char *json, OmcCompilerConfig *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_input_path = yyjson_obj_get(root, "input_path");
-    if (v_input_path) strncpy(obj->input_path, yyjson_get_str(v_input_path), sizeof(obj->input_path)-1);
+    if (v_input_path) { const char *s_input_path = yyjson_get_str(v_input_path); if (s_input_path) snprintf(obj->input_path, sizeof(obj->input_path), "%s", s_input_path); }
     yyjson_val *v_output_dir = yyjson_obj_get(root, "output_dir");
-    if (v_output_dir) strncpy(obj->output_dir, yyjson_get_str(v_output_dir), sizeof(obj->output_dir)-1);
+    if (v_output_dir) { const char *s_output_dir = yyjson_get_str(v_output_dir); if (s_output_dir) snprintf(obj->output_dir, sizeof(obj->output_dir), "%s", s_output_dir); }
     yyjson_val *v_target = yyjson_obj_get(root, "target");
-    if (v_target) strncpy(obj->target, yyjson_get_str(v_target), sizeof(obj->target)-1);
+    if (v_target) { const char *s_target = yyjson_get_str(v_target); if (s_target) snprintf(obj->target, sizeof(obj->target), "%s", s_target); }
     yyjson_val *v_generate_code = yyjson_obj_get(root, "generate_code");
     if (v_generate_code) obj->generate_code = yyjson_get_int(v_generate_code);
     yyjson_val *v_generate_makefile = yyjson_obj_get(root, "generate_makefile");
@@ -452,15 +453,15 @@ int MoFmuConfig_from_json(const char *json, MoFmuConfig *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_fmu_name = yyjson_obj_get(root, "fmu_name");
-    if (v_fmu_name) strncpy(obj->fmu_name, yyjson_get_str(v_fmu_name), sizeof(obj->fmu_name)-1);
+    if (v_fmu_name) { const char *s_fmu_name = yyjson_get_str(v_fmu_name); if (s_fmu_name) snprintf(obj->fmu_name, sizeof(obj->fmu_name), "%s", s_fmu_name); }
     yyjson_val *v_fmu_type = yyjson_obj_get(root, "fmu_type");
     if (v_fmu_type) obj->fmu_type = yyjson_get_uint(v_fmu_type);
     yyjson_val *v_fmu_version = yyjson_obj_get(root, "fmu_version");
-    if (v_fmu_version) strncpy(obj->fmu_version, yyjson_get_str(v_fmu_version), sizeof(obj->fmu_version)-1);
+    if (v_fmu_version) { const char *s_fmu_version = yyjson_get_str(v_fmu_version); if (s_fmu_version) snprintf(obj->fmu_version, sizeof(obj->fmu_version), "%s", s_fmu_version); }
     yyjson_val *v_include_source = yyjson_obj_get(root, "include_source");
     if (v_include_source) obj->include_source = yyjson_get_int(v_include_source);
     yyjson_val *v_platforms = yyjson_obj_get(root, "platforms");
-    if (v_platforms) strncpy(obj->platforms, yyjson_get_str(v_platforms), sizeof(obj->platforms)-1);
+    if (v_platforms) { const char *s_platforms = yyjson_get_str(v_platforms); if (s_platforms) snprintf(obj->platforms, sizeof(obj->platforms), "%s", s_platforms); }
 
     yyjson_doc_free(doc);
     return 0;

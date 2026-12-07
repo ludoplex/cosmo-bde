@@ -2,6 +2,7 @@
 /* SQLite bindings */
 
 #include "statesmith_sql.h"
+#include <stdio.h>
 #include <string.h>
 
 int SmithState_create_table(sqlite3 *db) {
@@ -41,13 +42,13 @@ int SmithState_select_by_id(sqlite3 *db, int64_t id, SmithState *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
-    strncpy(obj->parent, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->parent)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
+    { const unsigned char *t_parent = sqlite3_column_text(stmt, 1); snprintf(obj->parent, sizeof(obj->parent), "%s", t_parent ? (const char*)t_parent : ""); }
     obj->initial = sqlite3_column_int64(stmt, 2);
     obj->final = sqlite3_column_int64(stmt, 3);
-    strncpy(obj->entry_action, (const char*)sqlite3_column_text(stmt, 4), sizeof(obj->entry_action)-1);
-    strncpy(obj->exit_action, (const char*)sqlite3_column_text(stmt, 5), sizeof(obj->exit_action)-1);
-    strncpy(obj->do_action, (const char*)sqlite3_column_text(stmt, 6), sizeof(obj->do_action)-1);
+    { const unsigned char *t_entry_action = sqlite3_column_text(stmt, 4); snprintf(obj->entry_action, sizeof(obj->entry_action), "%s", t_entry_action ? (const char*)t_entry_action : ""); }
+    { const unsigned char *t_exit_action = sqlite3_column_text(stmt, 5); snprintf(obj->exit_action, sizeof(obj->exit_action), "%s", t_exit_action ? (const char*)t_exit_action : ""); }
+    { const unsigned char *t_do_action = sqlite3_column_text(stmt, 6); snprintf(obj->do_action, sizeof(obj->do_action), "%s", t_do_action ? (const char*)t_do_action : ""); }
     obj->history = sqlite3_column_int64(stmt, 7);
     sqlite3_finalize(stmt);
     return 0;
@@ -86,11 +87,11 @@ int SmithTransition_select_by_id(sqlite3 *db, int64_t id, SmithTransition *obj) 
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->source, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->source)-1);
-    strncpy(obj->target, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->target)-1);
-    strncpy(obj->event, (const char*)sqlite3_column_text(stmt, 2), sizeof(obj->event)-1);
-    strncpy(obj->guard, (const char*)sqlite3_column_text(stmt, 3), sizeof(obj->guard)-1);
-    strncpy(obj->action, (const char*)sqlite3_column_text(stmt, 4), sizeof(obj->action)-1);
+    { const unsigned char *t_source = sqlite3_column_text(stmt, 0); snprintf(obj->source, sizeof(obj->source), "%s", t_source ? (const char*)t_source : ""); }
+    { const unsigned char *t_target = sqlite3_column_text(stmt, 1); snprintf(obj->target, sizeof(obj->target), "%s", t_target ? (const char*)t_target : ""); }
+    { const unsigned char *t_event = sqlite3_column_text(stmt, 2); snprintf(obj->event, sizeof(obj->event), "%s", t_event ? (const char*)t_event : ""); }
+    { const unsigned char *t_guard = sqlite3_column_text(stmt, 3); snprintf(obj->guard, sizeof(obj->guard), "%s", t_guard ? (const char*)t_guard : ""); }
+    { const unsigned char *t_action = sqlite3_column_text(stmt, 4); snprintf(obj->action, sizeof(obj->action), "%s", t_action ? (const char*)t_action : ""); }
     obj->order = sqlite3_column_int64(stmt, 5);
     sqlite3_finalize(stmt);
     return 0;
@@ -123,9 +124,9 @@ int SmithEvent_select_by_id(sqlite3 *db, int64_t id, SmithEvent *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
     obj->has_data = sqlite3_column_int64(stmt, 1);
-    strncpy(obj->data_type, (const char*)sqlite3_column_text(stmt, 2), sizeof(obj->data_type)-1);
+    { const unsigned char *t_data_type = sqlite3_column_text(stmt, 2); snprintf(obj->data_type, sizeof(obj->data_type), "%s", t_data_type ? (const char*)t_data_type : ""); }
     sqlite3_finalize(stmt);
     return 0;
 }
@@ -159,9 +160,9 @@ int SmithVariable_select_by_id(sqlite3 *db, int64_t id, SmithVariable *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
-    strncpy(obj->var_type, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->var_type)-1);
-    strncpy(obj->initial_value, (const char*)sqlite3_column_text(stmt, 2), sizeof(obj->initial_value)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
+    { const unsigned char *t_var_type = sqlite3_column_text(stmt, 1); snprintf(obj->var_type, sizeof(obj->var_type), "%s", t_var_type ? (const char*)t_var_type : ""); }
+    { const unsigned char *t_initial_value = sqlite3_column_text(stmt, 2); snprintf(obj->initial_value, sizeof(obj->initial_value), "%s", t_initial_value ? (const char*)t_initial_value : ""); }
     obj->is_const = sqlite3_column_int64(stmt, 3);
     sqlite3_finalize(stmt);
     return 0;
@@ -202,12 +203,12 @@ int SmithMachine_select_by_id(sqlite3 *db, int64_t id, SmithMachine *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
     obj->state_count = sqlite3_column_int64(stmt, 1);
     obj->transition_count = sqlite3_column_int64(stmt, 2);
     obj->event_count = sqlite3_column_int64(stmt, 3);
     obj->variable_count = sqlite3_column_int64(stmt, 4);
-    strncpy(obj->initial_state, (const char*)sqlite3_column_text(stmt, 5), sizeof(obj->initial_state)-1);
+    { const unsigned char *t_initial_state = sqlite3_column_text(stmt, 5); snprintf(obj->initial_state, sizeof(obj->initial_state), "%s", t_initial_state ? (const char*)t_initial_state : ""); }
     obj->output_format = sqlite3_column_int64(stmt, 6);
     sqlite3_finalize(stmt);
     return 0;
@@ -266,22 +267,22 @@ int SmithRenderConfig_select_by_id(sqlite3 *db, int64_t id, SmithRenderConfig *o
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->file_top, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->file_top)-1);
-    strncpy(obj->auto_expand_begin, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->auto_expand_begin)-1);
-    strncpy(obj->auto_expand_end, (const char*)sqlite3_column_text(stmt, 2), sizeof(obj->auto_expand_end)-1);
-    strncpy(obj->output_directory, (const char*)sqlite3_column_text(stmt, 3), sizeof(obj->output_directory)-1);
-    strncpy(obj->output_file_name_no_ext, (const char*)sqlite3_column_text(stmt, 4), sizeof(obj->output_file_name_no_ext)-1);
+    { const unsigned char *t_file_top = sqlite3_column_text(stmt, 0); snprintf(obj->file_top, sizeof(obj->file_top), "%s", t_file_top ? (const char*)t_file_top : ""); }
+    { const unsigned char *t_auto_expand_begin = sqlite3_column_text(stmt, 1); snprintf(obj->auto_expand_begin, sizeof(obj->auto_expand_begin), "%s", t_auto_expand_begin ? (const char*)t_auto_expand_begin : ""); }
+    { const unsigned char *t_auto_expand_end = sqlite3_column_text(stmt, 2); snprintf(obj->auto_expand_end, sizeof(obj->auto_expand_end), "%s", t_auto_expand_end ? (const char*)t_auto_expand_end : ""); }
+    { const unsigned char *t_output_directory = sqlite3_column_text(stmt, 3); snprintf(obj->output_directory, sizeof(obj->output_directory), "%s", t_output_directory ? (const char*)t_output_directory : ""); }
+    { const unsigned char *t_output_file_name_no_ext = sqlite3_column_text(stmt, 4); snprintf(obj->output_file_name_no_ext, sizeof(obj->output_file_name_no_ext), "%s", t_output_file_name_no_ext ? (const char*)t_output_file_name_no_ext : ""); }
     obj->use_partial_class = sqlite3_column_int64(stmt, 5);
-    strncpy(obj->c_file_extension, (const char*)sqlite3_column_text(stmt, 6), sizeof(obj->c_file_extension)-1);
-    strncpy(obj->h_file_extension, (const char*)sqlite3_column_text(stmt, 7), sizeof(obj->h_file_extension)-1);
+    { const unsigned char *t_c_file_extension = sqlite3_column_text(stmt, 6); snprintf(obj->c_file_extension, sizeof(obj->c_file_extension), "%s", t_c_file_extension ? (const char*)t_c_file_extension : ""); }
+    { const unsigned char *t_h_file_extension = sqlite3_column_text(stmt, 7); snprintf(obj->h_file_extension, sizeof(obj->h_file_extension), "%s", t_h_file_extension ? (const char*)t_h_file_extension : ""); }
     obj->c_state_enum_typedef = sqlite3_column_int64(stmt, 8);
     obj->c_event_enum_typedef = sqlite3_column_int64(stmt, 9);
     obj->c_use_switch_dispatch = sqlite3_column_int64(stmt, 10);
     obj->c_use_packed_enum = sqlite3_column_int64(stmt, 11);
     obj->trace_enabled = sqlite3_column_int64(stmt, 12);
-    strncpy(obj->trace_entry, (const char*)sqlite3_column_text(stmt, 13), sizeof(obj->trace_entry)-1);
-    strncpy(obj->trace_exit, (const char*)sqlite3_column_text(stmt, 14), sizeof(obj->trace_exit)-1);
-    strncpy(obj->trace_transition, (const char*)sqlite3_column_text(stmt, 15), sizeof(obj->trace_transition)-1);
+    { const unsigned char *t_trace_entry = sqlite3_column_text(stmt, 13); snprintf(obj->trace_entry, sizeof(obj->trace_entry), "%s", t_trace_entry ? (const char*)t_trace_entry : ""); }
+    { const unsigned char *t_trace_exit = sqlite3_column_text(stmt, 14); snprintf(obj->trace_exit, sizeof(obj->trace_exit), "%s", t_trace_exit ? (const char*)t_trace_exit : ""); }
+    { const unsigned char *t_trace_transition = sqlite3_column_text(stmt, 15); snprintf(obj->trace_transition, sizeof(obj->trace_transition), "%s", t_trace_transition ? (const char*)t_trace_transition : ""); }
     sqlite3_finalize(stmt);
     return 0;
 }
@@ -314,8 +315,8 @@ int SmithInputSource_select_by_id(sqlite3 *db, int64_t id, SmithInputSource *obj
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
     obj->input_type = sqlite3_column_int64(stmt, 0);
-    strncpy(obj->file_path, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->file_path)-1);
-    strncpy(obj->page_name, (const char*)sqlite3_column_text(stmt, 2), sizeof(obj->page_name)-1);
+    { const unsigned char *t_file_path = sqlite3_column_text(stmt, 1); snprintf(obj->file_path, sizeof(obj->file_path), "%s", t_file_path ? (const char*)t_file_path : ""); }
+    { const unsigned char *t_page_name = sqlite3_column_text(stmt, 2); snprintf(obj->page_name, sizeof(obj->page_name), "%s", t_page_name ? (const char*)t_page_name : ""); }
     sqlite3_finalize(stmt);
     return 0;
 }
@@ -355,11 +356,11 @@ int SmithProjectConfig_select_by_id(sqlite3 *db, int64_t id, SmithProjectConfig 
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->input_path, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->input_path)-1);
-    strncpy(obj->input_type, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->input_type)-1);
-    strncpy(obj->output_dir, (const char*)sqlite3_column_text(stmt, 2), sizeof(obj->output_dir)-1);
-    strncpy(obj->output_lang, (const char*)sqlite3_column_text(stmt, 3), sizeof(obj->output_lang)-1);
-    strncpy(obj->render_config_file, (const char*)sqlite3_column_text(stmt, 4), sizeof(obj->render_config_file)-1);
+    { const unsigned char *t_input_path = sqlite3_column_text(stmt, 0); snprintf(obj->input_path, sizeof(obj->input_path), "%s", t_input_path ? (const char*)t_input_path : ""); }
+    { const unsigned char *t_input_type = sqlite3_column_text(stmt, 1); snprintf(obj->input_type, sizeof(obj->input_type), "%s", t_input_type ? (const char*)t_input_type : ""); }
+    { const unsigned char *t_output_dir = sqlite3_column_text(stmt, 2); snprintf(obj->output_dir, sizeof(obj->output_dir), "%s", t_output_dir ? (const char*)t_output_dir : ""); }
+    { const unsigned char *t_output_lang = sqlite3_column_text(stmt, 3); snprintf(obj->output_lang, sizeof(obj->output_lang), "%s", t_output_lang ? (const char*)t_output_lang : ""); }
+    { const unsigned char *t_render_config_file = sqlite3_column_text(stmt, 4); snprintf(obj->render_config_file, sizeof(obj->render_config_file), "%s", t_render_config_file ? (const char*)t_render_config_file : ""); }
     obj->validate_only = sqlite3_column_int64(stmt, 5);
     obj->dump_graph = sqlite3_column_int64(stmt, 6);
     sqlite3_finalize(stmt);
@@ -396,8 +397,8 @@ int SmithValidationError_select_by_id(sqlite3 *db, int64_t id, SmithValidationEr
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
     obj->error_type = sqlite3_column_int64(stmt, 0);
-    strncpy(obj->message, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->message)-1);
-    strncpy(obj->state_name, (const char*)sqlite3_column_text(stmt, 2), sizeof(obj->state_name)-1);
+    { const unsigned char *t_message = sqlite3_column_text(stmt, 1); snprintf(obj->message, sizeof(obj->message), "%s", t_message ? (const char*)t_message : ""); }
+    { const unsigned char *t_state_name = sqlite3_column_text(stmt, 2); snprintf(obj->state_name, sizeof(obj->state_name), "%s", t_state_name ? (const char*)t_state_name : ""); }
     obj->line_number = sqlite3_column_int64(stmt, 3);
     sqlite3_finalize(stmt);
     return 0;

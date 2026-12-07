@@ -3,6 +3,7 @@
 
 #include "eez_studio_json.h"
 #include <yyjson.h>
+#include <stdio.h>
 #include <string.h>
 
 int EezWidget_to_json(const EezWidget *obj, char *buf, size_t size) {
@@ -39,9 +40,9 @@ int EezWidget_from_json(const char *json, EezWidget *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_object_type = yyjson_obj_get(root, "object_type");
-    if (v_object_type) strncpy(obj->object_type, yyjson_get_str(v_object_type), sizeof(obj->object_type)-1);
+    if (v_object_type) { const char *s_object_type = yyjson_get_str(v_object_type); if (s_object_type) snprintf(obj->object_type, sizeof(obj->object_type), "%s", s_object_type); }
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_x = yyjson_obj_get(root, "x");
     if (v_x) obj->x = yyjson_get_int(v_x);
     yyjson_val *v_y = yyjson_obj_get(root, "y");
@@ -51,15 +52,15 @@ int EezWidget_from_json(const char *json, EezWidget *obj) {
     yyjson_val *v_height = yyjson_obj_get(root, "height");
     if (v_height) obj->height = yyjson_get_int(v_height);
     yyjson_val *v_style = yyjson_obj_get(root, "style");
-    if (v_style) strncpy(obj->style, yyjson_get_str(v_style), sizeof(obj->style)-1);
+    if (v_style) { const char *s_style = yyjson_get_str(v_style); if (s_style) snprintf(obj->style, sizeof(obj->style), "%s", s_style); }
     yyjson_val *v_visible = yyjson_obj_get(root, "visible");
     if (v_visible) obj->visible = yyjson_get_int(v_visible);
     yyjson_val *v_enabled = yyjson_obj_get(root, "enabled");
     if (v_enabled) obj->enabled = yyjson_get_int(v_enabled);
     yyjson_val *v_data = yyjson_obj_get(root, "data");
-    if (v_data) strncpy(obj->data, yyjson_get_str(v_data), sizeof(obj->data)-1);
+    if (v_data) { const char *s_data = yyjson_get_str(v_data); if (s_data) snprintf(obj->data, sizeof(obj->data), "%s", s_data); }
     yyjson_val *v_action = yyjson_obj_get(root, "action");
-    if (v_action) strncpy(obj->action, yyjson_get_str(v_action), sizeof(obj->action)-1);
+    if (v_action) { const char *s_action = yyjson_get_str(v_action); if (s_action) snprintf(obj->action, sizeof(obj->action), "%s", s_action); }
     yyjson_val *v_children_count = yyjson_obj_get(root, "children_count");
     if (v_children_count) obj->children_count = yyjson_get_int(v_children_count);
 
@@ -93,11 +94,11 @@ int EezLabel_from_json(const char *json, EezLabel *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_text = yyjson_obj_get(root, "text");
-    if (v_text) strncpy(obj->text, yyjson_get_str(v_text), sizeof(obj->text)-1);
+    if (v_text) { const char *s_text = yyjson_get_str(v_text); if (s_text) snprintf(obj->text, sizeof(obj->text), "%s", s_text); }
     yyjson_val *v_text_type = yyjson_obj_get(root, "text_type");
     if (v_text_type) obj->text_type = yyjson_get_uint(v_text_type);
     yyjson_val *v_font = yyjson_obj_get(root, "font");
-    if (v_font) strncpy(obj->font, yyjson_get_str(v_font), sizeof(obj->font)-1);
+    if (v_font) { const char *s_font = yyjson_get_str(v_font); if (s_font) snprintf(obj->font, sizeof(obj->font), "%s", s_font); }
     yyjson_val *v_text_align = yyjson_obj_get(root, "text_align");
     if (v_text_align) obj->text_align = yyjson_get_uint(v_text_align);
 
@@ -133,17 +134,17 @@ int EezButton_from_json(const char *json, EezButton *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_text = yyjson_obj_get(root, "text");
-    if (v_text) strncpy(obj->text, yyjson_get_str(v_text), sizeof(obj->text)-1);
+    if (v_text) { const char *s_text = yyjson_get_str(v_text); if (s_text) snprintf(obj->text, sizeof(obj->text), "%s", s_text); }
     yyjson_val *v_icon = yyjson_obj_get(root, "icon");
-    if (v_icon) strncpy(obj->icon, yyjson_get_str(v_icon), sizeof(obj->icon)-1);
+    if (v_icon) { const char *s_icon = yyjson_get_str(v_icon); if (s_icon) snprintf(obj->icon, sizeof(obj->icon), "%s", s_icon); }
     yyjson_val *v_checkable = yyjson_obj_get(root, "checkable");
     if (v_checkable) obj->checkable = yyjson_get_int(v_checkable);
     yyjson_val *v_checked = yyjson_obj_get(root, "checked");
     if (v_checked) obj->checked = yyjson_get_int(v_checked);
     yyjson_val *v_disabled_style = yyjson_obj_get(root, "disabled_style");
-    if (v_disabled_style) strncpy(obj->disabled_style, yyjson_get_str(v_disabled_style), sizeof(obj->disabled_style)-1);
+    if (v_disabled_style) { const char *s_disabled_style = yyjson_get_str(v_disabled_style); if (s_disabled_style) snprintf(obj->disabled_style, sizeof(obj->disabled_style), "%s", s_disabled_style); }
     yyjson_val *v_pressed_style = yyjson_obj_get(root, "pressed_style");
-    if (v_pressed_style) strncpy(obj->pressed_style, yyjson_get_str(v_pressed_style), sizeof(obj->pressed_style)-1);
+    if (v_pressed_style) { const char *s_pressed_style = yyjson_get_str(v_pressed_style); if (s_pressed_style) snprintf(obj->pressed_style, sizeof(obj->pressed_style), "%s", s_pressed_style); }
 
     yyjson_doc_free(doc);
     return 0;
@@ -185,9 +186,9 @@ int EezInput_from_json(const char *json, EezInput *obj) {
     yyjson_val *v_step = yyjson_obj_get(root, "step");
     if (v_step) obj->step = yyjson_get_real(v_step);
     yyjson_val *v_placeholder = yyjson_obj_get(root, "placeholder");
-    if (v_placeholder) strncpy(obj->placeholder, yyjson_get_str(v_placeholder), sizeof(obj->placeholder)-1);
+    if (v_placeholder) { const char *s_placeholder = yyjson_get_str(v_placeholder); if (s_placeholder) snprintf(obj->placeholder, sizeof(obj->placeholder), "%s", s_placeholder); }
     yyjson_val *v_unit = yyjson_obj_get(root, "unit");
-    if (v_unit) strncpy(obj->unit, yyjson_get_str(v_unit), sizeof(obj->unit)-1);
+    if (v_unit) { const char *s_unit = yyjson_get_str(v_unit); if (s_unit) snprintf(obj->unit, sizeof(obj->unit), "%s", s_unit); }
 
     yyjson_doc_free(doc);
     return 0;
@@ -227,7 +228,7 @@ int EezStyle_from_json(const char *json, EezStyle *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_bg_color = yyjson_obj_get(root, "bg_color");
     if (v_bg_color) obj->bg_color = yyjson_get_uint(v_bg_color);
     yyjson_val *v_text_color = yyjson_obj_get(root, "text_color");
@@ -247,7 +248,7 @@ int EezStyle_from_json(const char *json, EezStyle *obj) {
     yyjson_val *v_padding_right = yyjson_obj_get(root, "padding_right");
     if (v_padding_right) obj->padding_right = yyjson_get_int(v_padding_right);
     yyjson_val *v_font = yyjson_obj_get(root, "font");
-    if (v_font) strncpy(obj->font, yyjson_get_str(v_font), sizeof(obj->font)-1);
+    if (v_font) { const char *s_font = yyjson_get_str(v_font); if (s_font) snprintf(obj->font, sizeof(obj->font), "%s", s_font); }
     yyjson_val *v_opacity = yyjson_obj_get(root, "opacity");
     if (v_opacity) obj->opacity = yyjson_get_uint(v_opacity);
 
@@ -284,7 +285,7 @@ int EezPage_from_json(const char *json, EezPage *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_width = yyjson_obj_get(root, "width");
     if (v_width) obj->width = yyjson_get_int(v_width);
     yyjson_val *v_height = yyjson_obj_get(root, "height");
@@ -292,7 +293,7 @@ int EezPage_from_json(const char *json, EezPage *obj) {
     yyjson_val *v_widget_count = yyjson_obj_get(root, "widget_count");
     if (v_widget_count) obj->widget_count = yyjson_get_int(v_widget_count);
     yyjson_val *v_style = yyjson_obj_get(root, "style");
-    if (v_style) strncpy(obj->style, yyjson_get_str(v_style), sizeof(obj->style)-1);
+    if (v_style) { const char *s_style = yyjson_get_str(v_style); if (s_style) snprintf(obj->style, sizeof(obj->style), "%s", s_style); }
     yyjson_val *v_close_page_if_touched_outside = yyjson_obj_get(root, "close_page_if_touched_outside");
     if (v_close_page_if_touched_outside) obj->close_page_if_touched_outside = yyjson_get_int(v_close_page_if_touched_outside);
     yyjson_val *v_use_style = yyjson_obj_get(root, "use_style");
@@ -327,11 +328,11 @@ int EezAction_from_json(const char *json, EezAction *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_action_type = yyjson_obj_get(root, "action_type");
     if (v_action_type) obj->action_type = yyjson_get_uint(v_action_type);
     yyjson_val *v_implementation = yyjson_obj_get(root, "implementation");
-    if (v_implementation) strncpy(obj->implementation, yyjson_get_str(v_implementation), sizeof(obj->implementation)-1);
+    if (v_implementation) { const char *s_implementation = yyjson_get_str(v_implementation); if (s_implementation) snprintf(obj->implementation, sizeof(obj->implementation), "%s", s_implementation); }
 
     yyjson_doc_free(doc);
     return 0;
@@ -363,13 +364,13 @@ int EezDataItem_from_json(const char *json, EezDataItem *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_data_type = yyjson_obj_get(root, "data_type");
-    if (v_data_type) strncpy(obj->data_type, yyjson_get_str(v_data_type), sizeof(obj->data_type)-1);
+    if (v_data_type) { const char *s_data_type = yyjson_get_str(v_data_type); if (s_data_type) snprintf(obj->data_type, sizeof(obj->data_type), "%s", s_data_type); }
     yyjson_val *v_default_value = yyjson_obj_get(root, "default_value");
-    if (v_default_value) strncpy(obj->default_value, yyjson_get_str(v_default_value), sizeof(obj->default_value)-1);
+    if (v_default_value) { const char *s_default_value = yyjson_get_str(v_default_value); if (s_default_value) snprintf(obj->default_value, sizeof(obj->default_value), "%s", s_default_value); }
     yyjson_val *v_enum_values = yyjson_obj_get(root, "enum_values");
-    if (v_enum_values) strncpy(obj->enum_values, yyjson_get_str(v_enum_values), sizeof(obj->enum_values)-1);
+    if (v_enum_values) { const char *s_enum_values = yyjson_get_str(v_enum_values); if (s_enum_values) snprintf(obj->enum_values, sizeof(obj->enum_values), "%s", s_enum_values); }
 
     yyjson_doc_free(doc);
     return 0;
@@ -402,15 +403,15 @@ int EezFont_from_json(const char *json, EezFont *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_source = yyjson_obj_get(root, "source");
-    if (v_source) strncpy(obj->source, yyjson_get_str(v_source), sizeof(obj->source)-1);
+    if (v_source) { const char *s_source = yyjson_get_str(v_source); if (s_source) snprintf(obj->source, sizeof(obj->source), "%s", s_source); }
     yyjson_val *v_size = yyjson_obj_get(root, "size");
     if (v_size) obj->size = yyjson_get_int(v_size);
     yyjson_val *v_bpp = yyjson_obj_get(root, "bpp");
     if (v_bpp) obj->bpp = yyjson_get_uint(v_bpp);
     yyjson_val *v_include_glyphs = yyjson_obj_get(root, "include_glyphs");
-    if (v_include_glyphs) strncpy(obj->include_glyphs, yyjson_get_str(v_include_glyphs), sizeof(obj->include_glyphs)-1);
+    if (v_include_glyphs) { const char *s_include_glyphs = yyjson_get_str(v_include_glyphs); if (s_include_glyphs) snprintf(obj->include_glyphs, sizeof(obj->include_glyphs), "%s", s_include_glyphs); }
 
     yyjson_doc_free(doc);
     return 0;
@@ -442,9 +443,9 @@ int EezBitmap_from_json(const char *json, EezBitmap *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_source = yyjson_obj_get(root, "source");
-    if (v_source) strncpy(obj->source, yyjson_get_str(v_source), sizeof(obj->source)-1);
+    if (v_source) { const char *s_source = yyjson_get_str(v_source); if (s_source) snprintf(obj->source, sizeof(obj->source), "%s", s_source); }
     yyjson_val *v_bpp = yyjson_obj_get(root, "bpp");
     if (v_bpp) obj->bpp = yyjson_get_uint(v_bpp);
     yyjson_val *v_compressed = yyjson_obj_get(root, "compressed");
@@ -479,9 +480,9 @@ int EezTheme_from_json(const char *json, EezTheme *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_colors = yyjson_obj_get(root, "colors");
-    if (v_colors) strncpy(obj->colors, yyjson_get_str(v_colors), sizeof(obj->colors)-1);
+    if (v_colors) { const char *s_colors = yyjson_get_str(v_colors); if (s_colors) snprintf(obj->colors, sizeof(obj->colors), "%s", s_colors); }
     yyjson_val *v_style_count = yyjson_obj_get(root, "style_count");
     if (v_style_count) obj->style_count = yyjson_get_int(v_style_count);
 
@@ -524,19 +525,19 @@ int EezProjectConfig_from_json(const char *json, EezProjectConfig *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_project_name = yyjson_obj_get(root, "project_name");
-    if (v_project_name) strncpy(obj->project_name, yyjson_get_str(v_project_name), sizeof(obj->project_name)-1);
+    if (v_project_name) { const char *s_project_name = yyjson_get_str(v_project_name); if (s_project_name) snprintf(obj->project_name, sizeof(obj->project_name), "%s", s_project_name); }
     yyjson_val *v_project_version = yyjson_obj_get(root, "project_version");
-    if (v_project_version) strncpy(obj->project_version, yyjson_get_str(v_project_version), sizeof(obj->project_version)-1);
+    if (v_project_version) { const char *s_project_version = yyjson_get_str(v_project_version); if (s_project_version) snprintf(obj->project_version, sizeof(obj->project_version), "%s", s_project_version); }
     yyjson_val *v_display_width = yyjson_obj_get(root, "display_width");
     if (v_display_width) obj->display_width = yyjson_get_int(v_display_width);
     yyjson_val *v_display_height = yyjson_obj_get(root, "display_height");
     if (v_display_height) obj->display_height = yyjson_get_int(v_display_height);
     yyjson_val *v_color_format = yyjson_obj_get(root, "color_format");
-    if (v_color_format) strncpy(obj->color_format, yyjson_get_str(v_color_format), sizeof(obj->color_format)-1);
+    if (v_color_format) { const char *s_color_format = yyjson_get_str(v_color_format); if (s_color_format) snprintf(obj->color_format, sizeof(obj->color_format), "%s", s_color_format); }
     yyjson_val *v_target = yyjson_obj_get(root, "target");
-    if (v_target) strncpy(obj->target, yyjson_get_str(v_target), sizeof(obj->target)-1);
+    if (v_target) { const char *s_target = yyjson_get_str(v_target); if (s_target) snprintf(obj->target, sizeof(obj->target), "%s", s_target); }
     yyjson_val *v_lvgl_version = yyjson_obj_get(root, "lvgl_version");
-    if (v_lvgl_version) strncpy(obj->lvgl_version, yyjson_get_str(v_lvgl_version), sizeof(obj->lvgl_version)-1);
+    if (v_lvgl_version) { const char *s_lvgl_version = yyjson_get_str(v_lvgl_version); if (s_lvgl_version) snprintf(obj->lvgl_version, sizeof(obj->lvgl_version), "%s", s_lvgl_version); }
     yyjson_val *v_page_count = yyjson_obj_get(root, "page_count");
     if (v_page_count) obj->page_count = yyjson_get_int(v_page_count);
     yyjson_val *v_font_count = yyjson_obj_get(root, "font_count");
@@ -584,7 +585,7 @@ int EezBuildConfig_from_json(const char *json, EezBuildConfig *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_output_dir = yyjson_obj_get(root, "output_dir");
-    if (v_output_dir) strncpy(obj->output_dir, yyjson_get_str(v_output_dir), sizeof(obj->output_dir)-1);
+    if (v_output_dir) { const char *s_output_dir = yyjson_get_str(v_output_dir); if (s_output_dir) snprintf(obj->output_dir, sizeof(obj->output_dir), "%s", s_output_dir); }
     yyjson_val *v_generate_images = yyjson_obj_get(root, "generate_images");
     if (v_generate_images) obj->generate_images = yyjson_get_int(v_generate_images);
     yyjson_val *v_generate_fonts = yyjson_obj_get(root, "generate_fonts");
@@ -598,7 +599,7 @@ int EezBuildConfig_from_json(const char *json, EezBuildConfig *obj) {
     yyjson_val *v_compress_images = yyjson_obj_get(root, "compress_images");
     if (v_compress_images) obj->compress_images = yyjson_get_int(v_compress_images);
     yyjson_val *v_lvgl_include_path = yyjson_obj_get(root, "lvgl_include_path");
-    if (v_lvgl_include_path) strncpy(obj->lvgl_include_path, yyjson_get_str(v_lvgl_include_path), sizeof(obj->lvgl_include_path)-1);
+    if (v_lvgl_include_path) { const char *s_lvgl_include_path = yyjson_get_str(v_lvgl_include_path); if (s_lvgl_include_path) snprintf(obj->lvgl_include_path, sizeof(obj->lvgl_include_path), "%s", s_lvgl_include_path); }
 
     yyjson_doc_free(doc);
     return 0;

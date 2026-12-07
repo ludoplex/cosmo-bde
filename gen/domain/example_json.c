@@ -3,6 +3,7 @@
 
 #include "example_json.h"
 #include <yyjson.h>
+#include <stdio.h>
 #include <string.h>
 
 int Example_to_json(const Example *obj, char *buf, size_t size) {
@@ -33,7 +34,7 @@ int Example_from_json(const char *json, Example *obj) {
     yyjson_val *v_id = yyjson_obj_get(root, "id");
     if (v_id) obj->id = yyjson_get_uint(v_id);
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_value = yyjson_obj_get(root, "value");
     if (v_value) obj->value = yyjson_get_int(v_value);
     yyjson_val *v_enabled = yyjson_obj_get(root, "enabled");

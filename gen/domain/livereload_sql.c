@@ -2,6 +2,7 @@
 /* SQLite bindings */
 
 #include "livereload_sql.h"
+#include <stdio.h>
 #include <string.h>
 
 int LiveReloadConfig_create_table(sqlite3 *db) {
@@ -45,10 +46,10 @@ int LiveReloadConfig_select_by_id(sqlite3 *db, int64_t id, LiveReloadConfig *obj
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->source_dir, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->source_dir)-1);
-    strncpy(obj->compiler, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->compiler)-1);
-    strncpy(obj->compiler_flags, (const char*)sqlite3_column_text(stmt, 2), sizeof(obj->compiler_flags)-1);
-    strncpy(obj->cache_dir, (const char*)sqlite3_column_text(stmt, 3), sizeof(obj->cache_dir)-1);
+    { const unsigned char *t_source_dir = sqlite3_column_text(stmt, 0); snprintf(obj->source_dir, sizeof(obj->source_dir), "%s", t_source_dir ? (const char*)t_source_dir : ""); }
+    { const unsigned char *t_compiler = sqlite3_column_text(stmt, 1); snprintf(obj->compiler, sizeof(obj->compiler), "%s", t_compiler ? (const char*)t_compiler : ""); }
+    { const unsigned char *t_compiler_flags = sqlite3_column_text(stmt, 2); snprintf(obj->compiler_flags, sizeof(obj->compiler_flags), "%s", t_compiler_flags ? (const char*)t_compiler_flags : ""); }
+    { const unsigned char *t_cache_dir = sqlite3_column_text(stmt, 3); snprintf(obj->cache_dir, sizeof(obj->cache_dir), "%s", t_cache_dir ? (const char*)t_cache_dir : ""); }
     obj->watch_interval_ms = sqlite3_column_int64(stmt, 4);
     obj->enable_hot_patch = sqlite3_column_int64(stmt, 5);
     obj->enable_file_patch = sqlite3_column_int64(stmt, 6);
@@ -88,10 +89,10 @@ int FunctionInfo_select_by_id(sqlite3 *db, int64_t id, FunctionInfo *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
     obj->address = sqlite3_column_int64(stmt, 1);
     obj->size = sqlite3_column_int64(stmt, 2);
-    strncpy(obj->section, (const char*)sqlite3_column_text(stmt, 3), sizeof(obj->section)-1);
+    { const unsigned char *t_section = sqlite3_column_text(stmt, 3); snprintf(obj->section, sizeof(obj->section), "%s", t_section ? (const char*)t_section : ""); }
     sqlite3_finalize(stmt);
     return 0;
 }
@@ -134,12 +135,12 @@ int PatchInfo_select_by_id(sqlite3 *db, int64_t id, PatchInfo *obj) {
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
     obj->id = sqlite3_column_int64(stmt, 0);
-    strncpy(obj->function_name, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->function_name)-1);
+    { const unsigned char *t_function_name = sqlite3_column_text(stmt, 1); snprintf(obj->function_name, sizeof(obj->function_name), "%s", t_function_name ? (const char*)t_function_name : ""); }
     obj->target_address = sqlite3_column_int64(stmt, 2);
     obj->old_size = sqlite3_column_int64(stmt, 3);
     obj->new_size = sqlite3_column_int64(stmt, 4);
     obj->status = sqlite3_column_int64(stmt, 5);
-    strncpy(obj->error_msg, (const char*)sqlite3_column_text(stmt, 6), sizeof(obj->error_msg)-1);
+    { const unsigned char *t_error_msg = sqlite3_column_text(stmt, 6); snprintf(obj->error_msg, sizeof(obj->error_msg), "%s", t_error_msg ? (const char*)t_error_msg : ""); }
     obj->timestamp = sqlite3_column_int64(stmt, 7);
     sqlite3_finalize(stmt);
     return 0;
@@ -194,7 +195,7 @@ int LiveReloadSession_select_by_id(sqlite3 *db, int64_t id, LiveReloadSession *o
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
     obj->state = sqlite3_column_int64(stmt, 0);
     obj->target_pid = sqlite3_column_int64(stmt, 1);
-    strncpy(obj->target_exe, (const char*)sqlite3_column_text(stmt, 2), sizeof(obj->target_exe)-1);
+    { const unsigned char *t_target_exe = sqlite3_column_text(stmt, 2); snprintf(obj->target_exe, sizeof(obj->target_exe), "%s", t_target_exe ? (const char*)t_target_exe : ""); }
     obj->changes_detected = sqlite3_column_int64(stmt, 3);
     obj->patches_generated = sqlite3_column_int64(stmt, 4);
     obj->patches_applied = sqlite3_column_int64(stmt, 5);
@@ -203,7 +204,7 @@ int LiveReloadSession_select_by_id(sqlite3 *db, int64_t id, LiveReloadSession *o
     obj->last_change_time = sqlite3_column_int64(stmt, 8);
     obj->last_compile_time = sqlite3_column_int64(stmt, 9);
     obj->last_patch_time = sqlite3_column_int64(stmt, 10);
-    strncpy(obj->cache_dir, (const char*)sqlite3_column_text(stmt, 11), sizeof(obj->cache_dir)-1);
+    { const unsigned char *t_cache_dir = sqlite3_column_text(stmt, 11); snprintf(obj->cache_dir, sizeof(obj->cache_dir), "%s", t_cache_dir ? (const char*)t_cache_dir : ""); }
     obj->num_cached = sqlite3_column_int64(stmt, 12);
     sqlite3_finalize(stmt);
     return 0;
@@ -244,8 +245,8 @@ int CompileResult_select_by_id(sqlite3 *db, int64_t id, CompileResult *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->source_path, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->source_path)-1);
-    strncpy(obj->object_path, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->object_path)-1);
+    { const unsigned char *t_source_path = sqlite3_column_text(stmt, 0); snprintf(obj->source_path, sizeof(obj->source_path), "%s", t_source_path ? (const char*)t_source_path : ""); }
+    { const unsigned char *t_object_path = sqlite3_column_text(stmt, 1); snprintf(obj->object_path, sizeof(obj->object_path), "%s", t_object_path ? (const char*)t_object_path : ""); }
     obj->exit_code = sqlite3_column_int64(stmt, 2);
     obj->stdout_size = sqlite3_column_int64(stmt, 3);
     obj->stderr_size = sqlite3_column_int64(stmt, 4);
@@ -296,13 +297,13 @@ int LiveReloadEvent_select_by_id(sqlite3 *db, int64_t id, LiveReloadEvent *obj) 
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
     obj->event_type = sqlite3_column_int64(stmt, 0);
     obj->timestamp = sqlite3_column_int64(stmt, 1);
-    strncpy(obj->file_path, (const char*)sqlite3_column_text(stmt, 2), sizeof(obj->file_path)-1);
-    strncpy(obj->function_name, (const char*)sqlite3_column_text(stmt, 3), sizeof(obj->function_name)-1);
+    { const unsigned char *t_file_path = sqlite3_column_text(stmt, 2); snprintf(obj->file_path, sizeof(obj->file_path), "%s", t_file_path ? (const char*)t_file_path : ""); }
+    { const unsigned char *t_function_name = sqlite3_column_text(stmt, 3); snprintf(obj->function_name, sizeof(obj->function_name), "%s", t_function_name ? (const char*)t_function_name : ""); }
     obj->patch_id = sqlite3_column_int64(stmt, 4);
     obj->patch_address = sqlite3_column_int64(stmt, 5);
     obj->patch_size = sqlite3_column_int64(stmt, 6);
     obj->error_code = sqlite3_column_int64(stmt, 7);
-    strncpy(obj->error_msg, (const char*)sqlite3_column_text(stmt, 8), sizeof(obj->error_msg)-1);
+    { const unsigned char *t_error_msg = sqlite3_column_text(stmt, 8); snprintf(obj->error_msg, sizeof(obj->error_msg), "%s", t_error_msg ? (const char*)t_error_msg : ""); }
     sqlite3_finalize(stmt);
     return 0;
 }

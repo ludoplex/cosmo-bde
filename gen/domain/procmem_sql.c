@@ -2,6 +2,7 @@
 /* SQLite bindings */
 
 #include "procmem_sql.h"
+#include <stdio.h>
 #include <string.h>
 
 int ProcHandle_create_table(sqlite3 *db) {
@@ -39,7 +40,7 @@ int ProcHandle_select_by_id(sqlite3 *db, int64_t id, ProcHandle *obj) {
     obj->handle = sqlite3_column_int64(stmt, 1);
     obj->flags = sqlite3_column_int64(stmt, 2);
     obj->error_code = sqlite3_column_int64(stmt, 3);
-    strncpy(obj->error_msg, (const char*)sqlite3_column_text(stmt, 4), sizeof(obj->error_msg)-1);
+    { const unsigned char *t_error_msg = sqlite3_column_text(stmt, 4); snprintf(obj->error_msg, sizeof(obj->error_msg), "%s", t_error_msg ? (const char*)t_error_msg : ""); }
     sqlite3_finalize(stmt);
     return 0;
 }
@@ -79,7 +80,7 @@ int MemRegion_select_by_id(sqlite3 *db, int64_t id, MemRegion *obj) {
     obj->size = sqlite3_column_int64(stmt, 1);
     obj->protect = sqlite3_column_int64(stmt, 2);
     obj->type = sqlite3_column_int64(stmt, 3);
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 4), sizeof(obj->name)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 4); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
     sqlite3_finalize(stmt);
     return 0;
 }
@@ -162,7 +163,7 @@ int PlatformInfo_select_by_id(sqlite3 *db, int64_t id, PlatformInfo *obj) {
     obj->page_size = sqlite3_column_int64(stmt, 2);
     obj->can_remote = sqlite3_column_int64(stmt, 3);
     obj->can_self = sqlite3_column_int64(stmt, 4);
-    strncpy(obj->backend, (const char*)sqlite3_column_text(stmt, 5), sizeof(obj->backend)-1);
+    { const unsigned char *t_backend = sqlite3_column_text(stmt, 5); snprintf(obj->backend, sizeof(obj->backend), "%s", t_backend ? (const char*)t_backend : ""); }
     sqlite3_finalize(stmt);
     return 0;
 }

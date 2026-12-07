@@ -2,6 +2,7 @@
 /* SQLite bindings */
 
 #include "wasm_sql.h"
+#include <stdio.h>
 #include <string.h>
 
 int WasmOptPass_create_table(sqlite3 *db) {
@@ -31,9 +32,9 @@ int WasmOptPass_select_by_id(sqlite3 *db, int64_t id, WasmOptPass *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
     obj->enabled = sqlite3_column_int64(stmt, 1);
-    strncpy(obj->options, (const char*)sqlite3_column_text(stmt, 2), sizeof(obj->options)-1);
+    { const unsigned char *t_options = sqlite3_column_text(stmt, 2); snprintf(obj->options, sizeof(obj->options), "%s", t_options ? (const char*)t_options : ""); }
     sqlite3_finalize(stmt);
     return 0;
 }
@@ -95,8 +96,8 @@ int BinaryenConfig_select_by_id(sqlite3 *db, int64_t id, BinaryenConfig *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->input_path, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->input_path)-1);
-    strncpy(obj->output_path, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->output_path)-1);
+    { const unsigned char *t_input_path = sqlite3_column_text(stmt, 0); snprintf(obj->input_path, sizeof(obj->input_path), "%s", t_input_path ? (const char*)t_input_path : ""); }
+    { const unsigned char *t_output_path = sqlite3_column_text(stmt, 1); snprintf(obj->output_path, sizeof(obj->output_path), "%s", t_output_path ? (const char*)t_output_path : ""); }
     obj->optimize_level = sqlite3_column_int64(stmt, 2);
     obj->shrink_level = sqlite3_column_int64(stmt, 3);
     obj->enable_simd = sqlite3_column_int64(stmt, 4);
@@ -111,7 +112,7 @@ int BinaryenConfig_select_by_id(sqlite3 *db, int64_t id, BinaryenConfig *obj) {
     obj->fast_math = sqlite3_column_int64(stmt, 13);
     obj->debug_info = sqlite3_column_int64(stmt, 14);
     obj->source_map = sqlite3_column_int64(stmt, 15);
-    strncpy(obj->source_map_url, (const char*)sqlite3_column_text(stmt, 16), sizeof(obj->source_map_url)-1);
+    { const unsigned char *t_source_map_url = sqlite3_column_text(stmt, 16); snprintf(obj->source_map_url, sizeof(obj->source_map_url), "%s", t_source_map_url ? (const char*)t_source_map_url : ""); }
     obj->emit_text = sqlite3_column_int64(stmt, 17);
     sqlite3_finalize(stmt);
     return 0;
@@ -218,8 +219,8 @@ int WamrModule_select_by_id(sqlite3 *db, int64_t id, WamrModule *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
-    strncpy(obj->wasm_data, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->wasm_data)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
+    { const unsigned char *t_wasm_data = sqlite3_column_text(stmt, 1); snprintf(obj->wasm_data, sizeof(obj->wasm_data), "%s", t_wasm_data ? (const char*)t_wasm_data : ""); }
     obj->wasm_size = sqlite3_column_int64(stmt, 2);
     obj->heap_size = sqlite3_column_int64(stmt, 3);
     obj->stack_size = sqlite3_column_int64(stmt, 4);
@@ -256,10 +257,10 @@ int WamrImport_select_by_id(sqlite3 *db, int64_t id, WamrImport *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->module_name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->module_name)-1);
-    strncpy(obj->func_name, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->func_name)-1);
-    strncpy(obj->signature, (const char*)sqlite3_column_text(stmt, 2), sizeof(obj->signature)-1);
-    strncpy(obj->native_func, (const char*)sqlite3_column_text(stmt, 3), sizeof(obj->native_func)-1);
+    { const unsigned char *t_module_name = sqlite3_column_text(stmt, 0); snprintf(obj->module_name, sizeof(obj->module_name), "%s", t_module_name ? (const char*)t_module_name : ""); }
+    { const unsigned char *t_func_name = sqlite3_column_text(stmt, 1); snprintf(obj->func_name, sizeof(obj->func_name), "%s", t_func_name ? (const char*)t_func_name : ""); }
+    { const unsigned char *t_signature = sqlite3_column_text(stmt, 2); snprintf(obj->signature, sizeof(obj->signature), "%s", t_signature ? (const char*)t_signature : ""); }
+    { const unsigned char *t_native_func = sqlite3_column_text(stmt, 3); snprintf(obj->native_func, sizeof(obj->native_func), "%s", t_native_func ? (const char*)t_native_func : ""); }
     sqlite3_finalize(stmt);
     return 0;
 }
@@ -289,8 +290,8 @@ int WamrExport_select_by_id(sqlite3 *db, int64_t id, WamrExport *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
-    strncpy(obj->signature, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->signature)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
+    { const unsigned char *t_signature = sqlite3_column_text(stmt, 1); snprintf(obj->signature, sizeof(obj->signature), "%s", t_signature ? (const char*)t_signature : ""); }
     sqlite3_finalize(stmt);
     return 0;
 }
@@ -358,7 +359,7 @@ int WamrRuntimeConfig_select_by_id(sqlite3 *db, int64_t id, WamrRuntimeConfig *o
     obj->enable_memory64 = sqlite3_column_int64(stmt, 9);
     obj->enable_multi_memory = sqlite3_column_int64(stmt, 10);
     obj->enable_wasi = sqlite3_column_int64(stmt, 11);
-    strncpy(obj->wasi_dirs, (const char*)sqlite3_column_text(stmt, 12), sizeof(obj->wasi_dirs)-1);
+    { const unsigned char *t_wasi_dirs = sqlite3_column_text(stmt, 12); snprintf(obj->wasi_dirs, sizeof(obj->wasi_dirs), "%s", t_wasi_dirs ? (const char*)t_wasi_dirs : ""); }
     obj->enable_debug = sqlite3_column_int64(stmt, 13);
     obj->debug_port = sqlite3_column_int64(stmt, 14);
     sqlite3_finalize(stmt);
@@ -410,11 +411,11 @@ int WamrAotConfig_select_by_id(sqlite3 *db, int64_t id, WamrAotConfig *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->input_wasm, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->input_wasm)-1);
-    strncpy(obj->output_aot, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->output_aot)-1);
-    strncpy(obj->target_arch, (const char*)sqlite3_column_text(stmt, 2), sizeof(obj->target_arch)-1);
-    strncpy(obj->target_abi, (const char*)sqlite3_column_text(stmt, 3), sizeof(obj->target_abi)-1);
-    strncpy(obj->cpu, (const char*)sqlite3_column_text(stmt, 4), sizeof(obj->cpu)-1);
+    { const unsigned char *t_input_wasm = sqlite3_column_text(stmt, 0); snprintf(obj->input_wasm, sizeof(obj->input_wasm), "%s", t_input_wasm ? (const char*)t_input_wasm : ""); }
+    { const unsigned char *t_output_aot = sqlite3_column_text(stmt, 1); snprintf(obj->output_aot, sizeof(obj->output_aot), "%s", t_output_aot ? (const char*)t_output_aot : ""); }
+    { const unsigned char *t_target_arch = sqlite3_column_text(stmt, 2); snprintf(obj->target_arch, sizeof(obj->target_arch), "%s", t_target_arch ? (const char*)t_target_arch : ""); }
+    { const unsigned char *t_target_abi = sqlite3_column_text(stmt, 3); snprintf(obj->target_abi, sizeof(obj->target_abi), "%s", t_target_abi ? (const char*)t_target_abi : ""); }
+    { const unsigned char *t_cpu = sqlite3_column_text(stmt, 4); snprintf(obj->cpu, sizeof(obj->cpu), "%s", t_cpu ? (const char*)t_cpu : ""); }
     obj->opt_level = sqlite3_column_int64(stmt, 5);
     obj->size_level = sqlite3_column_int64(stmt, 6);
     obj->enable_simd = sqlite3_column_int64(stmt, 7);
@@ -455,9 +456,9 @@ int WasmEmbedding_select_by_id(sqlite3 *db, int64_t id, WasmEmbedding *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->module_name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->module_name)-1);
-    strncpy(obj->wasm_file, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->wasm_file)-1);
-    strncpy(obj->c_symbol, (const char*)sqlite3_column_text(stmt, 2), sizeof(obj->c_symbol)-1);
+    { const unsigned char *t_module_name = sqlite3_column_text(stmt, 0); snprintf(obj->module_name, sizeof(obj->module_name), "%s", t_module_name ? (const char*)t_module_name : ""); }
+    { const unsigned char *t_wasm_file = sqlite3_column_text(stmt, 1); snprintf(obj->wasm_file, sizeof(obj->wasm_file), "%s", t_wasm_file ? (const char*)t_wasm_file : ""); }
+    { const unsigned char *t_c_symbol = sqlite3_column_text(stmt, 2); snprintf(obj->c_symbol, sizeof(obj->c_symbol), "%s", t_c_symbol ? (const char*)t_c_symbol : ""); }
     obj->compress = sqlite3_column_int64(stmt, 3);
     sqlite3_finalize(stmt);
     return 0;
@@ -514,11 +515,11 @@ int WasmBuildConfig_select_by_id(sqlite3 *db, int64_t id, WasmBuildConfig *obj) 
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->source_files, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->source_files)-1);
-    strncpy(obj->include_dirs, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->include_dirs)-1);
-    strncpy(obj->defines, (const char*)sqlite3_column_text(stmt, 2), sizeof(obj->defines)-1);
-    strncpy(obj->clang_target, (const char*)sqlite3_column_text(stmt, 3), sizeof(obj->clang_target)-1);
-    strncpy(obj->optimization, (const char*)sqlite3_column_text(stmt, 4), sizeof(obj->optimization)-1);
+    { const unsigned char *t_source_files = sqlite3_column_text(stmt, 0); snprintf(obj->source_files, sizeof(obj->source_files), "%s", t_source_files ? (const char*)t_source_files : ""); }
+    { const unsigned char *t_include_dirs = sqlite3_column_text(stmt, 1); snprintf(obj->include_dirs, sizeof(obj->include_dirs), "%s", t_include_dirs ? (const char*)t_include_dirs : ""); }
+    { const unsigned char *t_defines = sqlite3_column_text(stmt, 2); snprintf(obj->defines, sizeof(obj->defines), "%s", t_defines ? (const char*)t_defines : ""); }
+    { const unsigned char *t_clang_target = sqlite3_column_text(stmt, 3); snprintf(obj->clang_target, sizeof(obj->clang_target), "%s", t_clang_target ? (const char*)t_clang_target : ""); }
+    { const unsigned char *t_optimization = sqlite3_column_text(stmt, 4); snprintf(obj->optimization, sizeof(obj->optimization), "%s", t_optimization ? (const char*)t_optimization : ""); }
     obj->link_wasi = sqlite3_column_int64(stmt, 5);
     obj->export_all = sqlite3_column_int64(stmt, 6);
     obj->stack_size = sqlite3_column_int64(stmt, 7);
@@ -526,7 +527,7 @@ int WasmBuildConfig_select_by_id(sqlite3 *db, int64_t id, WasmBuildConfig *obj) 
     obj->max_memory = sqlite3_column_int64(stmt, 9);
     obj->run_wasm_opt = sqlite3_column_int64(stmt, 10);
     obj->wasm_opt_level = sqlite3_column_int64(stmt, 11);
-    strncpy(obj->output_wasm, (const char*)sqlite3_column_text(stmt, 12), sizeof(obj->output_wasm)-1);
+    { const unsigned char *t_output_wasm = sqlite3_column_text(stmt, 12); snprintf(obj->output_wasm, sizeof(obj->output_wasm), "%s", t_output_wasm ? (const char*)t_output_wasm : ""); }
     obj->output_wat = sqlite3_column_int64(stmt, 13);
     obj->embed_in_c = sqlite3_column_int64(stmt, 14);
     sqlite3_finalize(stmt);

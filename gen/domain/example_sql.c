@@ -2,6 +2,7 @@
 /* SQLite bindings */
 
 #include "example_sql.h"
+#include <stdio.h>
 #include <string.h>
 
 int Example_create_table(sqlite3 *db) {
@@ -34,7 +35,7 @@ int Example_select_by_id(sqlite3 *db, int64_t id, Example *obj) {
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
     obj->id = sqlite3_column_int64(stmt, 0);
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->name)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 1); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
     obj->value = sqlite3_column_int64(stmt, 2);
     obj->enabled = sqlite3_column_int64(stmt, 3);
     sqlite3_finalize(stmt);

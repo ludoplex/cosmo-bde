@@ -3,6 +3,7 @@
 
 #include "schemagen_json.h"
 #include <yyjson.h>
+#include <stdio.h>
 #include <string.h>
 
 int SchemaField_to_json(const SchemaField *obj, char *buf, size_t size) {
@@ -38,11 +39,11 @@ int SchemaField_from_json(const char *json, SchemaField *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_base = yyjson_obj_get(root, "base");
     if (v_base) obj->base = yyjson_get_uint(v_base);
     yyjson_val *v_struct_name = yyjson_obj_get(root, "struct_name");
-    if (v_struct_name) strncpy(obj->struct_name, yyjson_get_str(v_struct_name), sizeof(obj->struct_name)-1);
+    if (v_struct_name) { const char *s_struct_name = yyjson_get_str(v_struct_name); if (s_struct_name) snprintf(obj->struct_name, sizeof(obj->struct_name), "%s", s_struct_name); }
     yyjson_val *v_array_size = yyjson_obj_get(root, "array_size");
     if (v_array_size) obj->array_size = yyjson_get_int(v_array_size);
     yyjson_val *v_is_pointer = yyjson_obj_get(root, "is_pointer");
@@ -89,7 +90,7 @@ int SchemaTypeDef_from_json(const char *json, SchemaTypeDef *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_field_count = yyjson_obj_get(root, "field_count");
     if (v_field_count) obj->field_count = yyjson_get_int(v_field_count);
     yyjson_val *v_has_json = yyjson_obj_get(root, "has_json");
@@ -131,7 +132,7 @@ int SchemaParseState_from_json(const char *json, SchemaParseState *obj) {
     yyjson_val *v_error_code = yyjson_obj_get(root, "error_code");
     if (v_error_code) obj->error_code = yyjson_get_int(v_error_code);
     yyjson_val *v_error_msg = yyjson_obj_get(root, "error_msg");
-    if (v_error_msg) strncpy(obj->error_msg, yyjson_get_str(v_error_msg), sizeof(obj->error_msg)-1);
+    if (v_error_msg) { const char *s_error_msg = yyjson_get_str(v_error_msg); if (s_error_msg) snprintf(obj->error_msg, sizeof(obj->error_msg), "%s", s_error_msg); }
 
     yyjson_doc_free(doc);
     return 0;
@@ -164,11 +165,11 @@ int SchemaGenConfig_from_json(const char *json, SchemaGenConfig *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_input_path = yyjson_obj_get(root, "input_path");
-    if (v_input_path) strncpy(obj->input_path, yyjson_get_str(v_input_path), sizeof(obj->input_path)-1);
+    if (v_input_path) { const char *s_input_path = yyjson_get_str(v_input_path); if (s_input_path) snprintf(obj->input_path, sizeof(obj->input_path), "%s", s_input_path); }
     yyjson_val *v_output_dir = yyjson_obj_get(root, "output_dir");
-    if (v_output_dir) strncpy(obj->output_dir, yyjson_get_str(v_output_dir), sizeof(obj->output_dir)-1);
+    if (v_output_dir) { const char *s_output_dir = yyjson_get_str(v_output_dir); if (s_output_dir) snprintf(obj->output_dir, sizeof(obj->output_dir), "%s", s_output_dir); }
     yyjson_val *v_profile = yyjson_obj_get(root, "profile");
-    if (v_profile) strncpy(obj->profile, yyjson_get_str(v_profile), sizeof(obj->profile)-1);
+    if (v_profile) { const char *s_profile = yyjson_get_str(v_profile); if (s_profile) snprintf(obj->profile, sizeof(obj->profile), "%s", s_profile); }
     yyjson_val *v_generate_json = yyjson_obj_get(root, "generate_json");
     if (v_generate_json) obj->generate_json = yyjson_get_int(v_generate_json);
     yyjson_val *v_generate_validators = yyjson_obj_get(root, "generate_validators");

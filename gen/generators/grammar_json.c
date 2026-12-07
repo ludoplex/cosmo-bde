@@ -3,6 +3,7 @@
 
 #include "grammar_json.h"
 #include <yyjson.h>
+#include <stdio.h>
 #include <string.h>
 
 int GrammarToken_to_json(const GrammarToken *obj, char *buf, size_t size) {
@@ -30,7 +31,7 @@ int GrammarToken_from_json(const char *json, GrammarToken *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_value = yyjson_obj_get(root, "value");
     if (v_value) obj->value = yyjson_get_int(v_value);
     yyjson_val *v_auto_value = yyjson_obj_get(root, "auto_value");
@@ -72,7 +73,7 @@ int GrammarPrecedence_from_json(const char *json, GrammarPrecedence *obj) {
     yyjson_val *v_token_count = yyjson_obj_get(root, "token_count");
     if (v_token_count) obj->token_count = yyjson_get_int(v_token_count);
     yyjson_val *v_tokens = yyjson_obj_get(root, "tokens");
-    if (v_tokens) strncpy(obj->tokens, yyjson_get_str(v_tokens), sizeof(obj->tokens)-1);
+    if (v_tokens) { const char *s_tokens = yyjson_get_str(v_tokens); if (s_tokens) snprintf(obj->tokens, sizeof(obj->tokens), "%s", s_tokens); }
 
     yyjson_doc_free(doc);
     return 0;
@@ -105,13 +106,13 @@ int GrammarSymbol_from_json(const char *json, GrammarSymbol *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_is_terminal = yyjson_obj_get(root, "is_terminal");
     if (v_is_terminal) obj->is_terminal = yyjson_get_int(v_is_terminal);
     yyjson_val *v_type_name = yyjson_obj_get(root, "type_name");
-    if (v_type_name) strncpy(obj->type_name, yyjson_get_str(v_type_name), sizeof(obj->type_name)-1);
+    if (v_type_name) { const char *s_type_name = yyjson_get_str(v_type_name); if (s_type_name) snprintf(obj->type_name, sizeof(obj->type_name), "%s", s_type_name); }
     yyjson_val *v_destructor = yyjson_obj_get(root, "destructor");
-    if (v_destructor) strncpy(obj->destructor, yyjson_get_str(v_destructor), sizeof(obj->destructor)-1);
+    if (v_destructor) { const char *s_destructor = yyjson_get_str(v_destructor); if (s_destructor) snprintf(obj->destructor, sizeof(obj->destructor), "%s", s_destructor); }
     yyjson_val *v_line_number = yyjson_obj_get(root, "line_number");
     if (v_line_number) obj->line_number = yyjson_get_int(v_line_number);
 
@@ -148,17 +149,17 @@ int GrammarRule_from_json(const char *json, GrammarRule *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_lhs = yyjson_obj_get(root, "lhs");
-    if (v_lhs) strncpy(obj->lhs, yyjson_get_str(v_lhs), sizeof(obj->lhs)-1);
+    if (v_lhs) { const char *s_lhs = yyjson_get_str(v_lhs); if (s_lhs) snprintf(obj->lhs, sizeof(obj->lhs), "%s", s_lhs); }
     yyjson_val *v_rhs_count = yyjson_obj_get(root, "rhs_count");
     if (v_rhs_count) obj->rhs_count = yyjson_get_int(v_rhs_count);
     yyjson_val *v_rhs_symbols = yyjson_obj_get(root, "rhs_symbols");
-    if (v_rhs_symbols) strncpy(obj->rhs_symbols, yyjson_get_str(v_rhs_symbols), sizeof(obj->rhs_symbols)-1);
+    if (v_rhs_symbols) { const char *s_rhs_symbols = yyjson_get_str(v_rhs_symbols); if (s_rhs_symbols) snprintf(obj->rhs_symbols, sizeof(obj->rhs_symbols), "%s", s_rhs_symbols); }
     yyjson_val *v_rhs_aliases = yyjson_obj_get(root, "rhs_aliases");
-    if (v_rhs_aliases) strncpy(obj->rhs_aliases, yyjson_get_str(v_rhs_aliases), sizeof(obj->rhs_aliases)-1);
+    if (v_rhs_aliases) { const char *s_rhs_aliases = yyjson_get_str(v_rhs_aliases); if (s_rhs_aliases) snprintf(obj->rhs_aliases, sizeof(obj->rhs_aliases), "%s", s_rhs_aliases); }
     yyjson_val *v_action = yyjson_obj_get(root, "action");
-    if (v_action) strncpy(obj->action, yyjson_get_str(v_action), sizeof(obj->action)-1);
+    if (v_action) { const char *s_action = yyjson_get_str(v_action); if (s_action) snprintf(obj->action, sizeof(obj->action), "%s", s_action); }
     yyjson_val *v_precedence = yyjson_obj_get(root, "precedence");
-    if (v_precedence) strncpy(obj->precedence, yyjson_get_str(v_precedence), sizeof(obj->precedence)-1);
+    if (v_precedence) { const char *s_precedence = yyjson_get_str(v_precedence); if (s_precedence) snprintf(obj->precedence, sizeof(obj->precedence), "%s", s_precedence); }
     yyjson_val *v_line_number = yyjson_obj_get(root, "line_number");
     if (v_line_number) obj->line_number = yyjson_get_int(v_line_number);
 
@@ -191,9 +192,9 @@ int GrammarDirective_from_json(const char *json, GrammarDirective *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_value = yyjson_obj_get(root, "value");
-    if (v_value) strncpy(obj->value, yyjson_get_str(v_value), sizeof(obj->value)-1);
+    if (v_value) { const char *s_value = yyjson_get_str(v_value); if (s_value) snprintf(obj->value, sizeof(obj->value), "%s", s_value); }
     yyjson_val *v_line_number = yyjson_obj_get(root, "line_number");
     if (v_line_number) obj->line_number = yyjson_get_int(v_line_number);
 
@@ -230,11 +231,11 @@ int GrammarDef_from_json(const char *json, GrammarDef *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_name = yyjson_obj_get(root, "name");
-    if (v_name) strncpy(obj->name, yyjson_get_str(v_name), sizeof(obj->name)-1);
+    if (v_name) { const char *s_name = yyjson_get_str(v_name); if (s_name) snprintf(obj->name, sizeof(obj->name), "%s", s_name); }
     yyjson_val *v_start_symbol = yyjson_obj_get(root, "start_symbol");
-    if (v_start_symbol) strncpy(obj->start_symbol, yyjson_get_str(v_start_symbol), sizeof(obj->start_symbol)-1);
+    if (v_start_symbol) { const char *s_start_symbol = yyjson_get_str(v_start_symbol); if (s_start_symbol) snprintf(obj->start_symbol, sizeof(obj->start_symbol), "%s", s_start_symbol); }
     yyjson_val *v_token_type = yyjson_obj_get(root, "token_type");
-    if (v_token_type) strncpy(obj->token_type, yyjson_get_str(v_token_type), sizeof(obj->token_type)-1);
+    if (v_token_type) { const char *s_token_type = yyjson_get_str(v_token_type); if (s_token_type) snprintf(obj->token_type, sizeof(obj->token_type), "%s", s_token_type); }
     yyjson_val *v_token_count = yyjson_obj_get(root, "token_count");
     if (v_token_count) obj->token_count = yyjson_get_int(v_token_count);
     yyjson_val *v_rule_count = yyjson_obj_get(root, "rule_count");
@@ -275,7 +276,7 @@ int GrammarInclude_from_json(const char *json, GrammarInclude *obj) {
     yyjson_val *v_position = yyjson_obj_get(root, "position");
     if (v_position) obj->position = yyjson_get_int(v_position);
     yyjson_val *v_code = yyjson_obj_get(root, "code");
-    if (v_code) strncpy(obj->code, yyjson_get_str(v_code), sizeof(obj->code)-1);
+    if (v_code) { const char *s_code = yyjson_get_str(v_code); if (s_code) snprintf(obj->code, sizeof(obj->code), "%s", s_code); }
     yyjson_val *v_line_number = yyjson_obj_get(root, "line_number");
     if (v_line_number) obj->line_number = yyjson_get_int(v_line_number);
 
@@ -321,7 +322,7 @@ int GrammarParseState_from_json(const char *json, GrammarParseState *obj) {
     yyjson_val *v_error_code = yyjson_obj_get(root, "error_code");
     if (v_error_code) obj->error_code = yyjson_get_int(v_error_code);
     yyjson_val *v_error_msg = yyjson_obj_get(root, "error_msg");
-    if (v_error_msg) strncpy(obj->error_msg, yyjson_get_str(v_error_msg), sizeof(obj->error_msg)-1);
+    if (v_error_msg) { const char *s_error_msg = yyjson_get_str(v_error_msg); if (s_error_msg) snprintf(obj->error_msg, sizeof(obj->error_msg), "%s", s_error_msg); }
 
     yyjson_doc_free(doc);
     return 0;
@@ -356,13 +357,13 @@ int LemonConfig_from_json(const char *json, LemonConfig *obj) {
     yyjson_val *root = yyjson_doc_get_root(doc);
 
     yyjson_val *v_input_path = yyjson_obj_get(root, "input_path");
-    if (v_input_path) strncpy(obj->input_path, yyjson_get_str(v_input_path), sizeof(obj->input_path)-1);
+    if (v_input_path) { const char *s_input_path = yyjson_get_str(v_input_path); if (s_input_path) snprintf(obj->input_path, sizeof(obj->input_path), "%s", s_input_path); }
     yyjson_val *v_output_dir = yyjson_obj_get(root, "output_dir");
-    if (v_output_dir) strncpy(obj->output_dir, yyjson_get_str(v_output_dir), sizeof(obj->output_dir)-1);
+    if (v_output_dir) { const char *s_output_dir = yyjson_get_str(v_output_dir); if (s_output_dir) snprintf(obj->output_dir, sizeof(obj->output_dir), "%s", s_output_dir); }
     yyjson_val *v_output_base = yyjson_obj_get(root, "output_base");
-    if (v_output_base) strncpy(obj->output_base, yyjson_get_str(v_output_base), sizeof(obj->output_base)-1);
+    if (v_output_base) { const char *s_output_base = yyjson_get_str(v_output_base); if (s_output_base) snprintf(obj->output_base, sizeof(obj->output_base), "%s", s_output_base); }
     yyjson_val *v_template_file = yyjson_obj_get(root, "template_file");
-    if (v_template_file) strncpy(obj->template_file, yyjson_get_str(v_template_file), sizeof(obj->template_file)-1);
+    if (v_template_file) { const char *s_template_file = yyjson_get_str(v_template_file); if (s_template_file) snprintf(obj->template_file, sizeof(obj->template_file), "%s", s_template_file); }
     yyjson_val *v_compress = yyjson_obj_get(root, "compress");
     if (v_compress) obj->compress = yyjson_get_int(v_compress);
     yyjson_val *v_statistics = yyjson_obj_get(root, "statistics");

@@ -2,6 +2,7 @@
 /* SQLite bindings */
 
 #include "feature_sql.h"
+#include <stdio.h>
 #include <string.h>
 
 int FeatureStep_create_table(sqlite3 *db) {
@@ -42,9 +43,9 @@ int FeatureStep_select_by_id(sqlite3 *db, int64_t id, FeatureStep *obj) {
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
     obj->keyword = sqlite3_column_int64(stmt, 0);
-    strncpy(obj->text, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->text)-1);
+    { const unsigned char *t_text = sqlite3_column_text(stmt, 1); snprintf(obj->text, sizeof(obj->text), "%s", t_text ? (const char*)t_text : ""); }
     obj->has_docstring = sqlite3_column_int64(stmt, 2);
-    strncpy(obj->docstring, (const char*)sqlite3_column_text(stmt, 3), sizeof(obj->docstring)-1);
+    { const unsigned char *t_docstring = sqlite3_column_text(stmt, 3); snprintf(obj->docstring, sizeof(obj->docstring), "%s", t_docstring ? (const char*)t_docstring : ""); }
     obj->has_datatable = sqlite3_column_int64(stmt, 4);
     obj->datatable_rows = sqlite3_column_int64(stmt, 5);
     obj->datatable_cols = sqlite3_column_int64(stmt, 6);
@@ -116,7 +117,7 @@ int FeatureDataCell_select_by_id(sqlite3 *db, int64_t id, FeatureDataCell *obj) 
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
     obj->row = sqlite3_column_int64(stmt, 0);
     obj->col = sqlite3_column_int64(stmt, 1);
-    strncpy(obj->value, (const char*)sqlite3_column_text(stmt, 2), sizeof(obj->value)-1);
+    { const unsigned char *t_value = sqlite3_column_text(stmt, 2); snprintf(obj->value, sizeof(obj->value), "%s", t_value ? (const char*)t_value : ""); }
     sqlite3_finalize(stmt);
     return 0;
 }
@@ -154,11 +155,11 @@ int FeatureScenario_select_by_id(sqlite3 *db, int64_t id, FeatureScenario *obj) 
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
     obj->step_count = sqlite3_column_int64(stmt, 1);
     obj->is_outline = sqlite3_column_int64(stmt, 2);
     obj->example_count = sqlite3_column_int64(stmt, 3);
-    strncpy(obj->tags, (const char*)sqlite3_column_text(stmt, 4), sizeof(obj->tags)-1);
+    { const unsigned char *t_tags = sqlite3_column_text(stmt, 4); snprintf(obj->tags, sizeof(obj->tags), "%s", t_tags ? (const char*)t_tags : ""); }
     obj->line_number = sqlite3_column_int64(stmt, 5);
     sqlite3_finalize(stmt);
     return 0;
@@ -226,10 +227,10 @@ int FeatureExamples_select_by_id(sqlite3 *db, int64_t id, FeatureExamples *obj) 
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
     obj->row_count = sqlite3_column_int64(stmt, 1);
     obj->col_count = sqlite3_column_int64(stmt, 2);
-    strncpy(obj->tags, (const char*)sqlite3_column_text(stmt, 3), sizeof(obj->tags)-1);
+    { const unsigned char *t_tags = sqlite3_column_text(stmt, 3); snprintf(obj->tags, sizeof(obj->tags), "%s", t_tags ? (const char*)t_tags : ""); }
     obj->line_number = sqlite3_column_int64(stmt, 4);
     sqlite3_finalize(stmt);
     return 0;
@@ -266,8 +267,8 @@ int FeatureRule_select_by_id(sqlite3 *db, int64_t id, FeatureRule *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
-    strncpy(obj->description, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->description)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
+    { const unsigned char *t_description = sqlite3_column_text(stmt, 1); snprintf(obj->description, sizeof(obj->description), "%s", t_description ? (const char*)t_description : ""); }
     obj->scenario_count = sqlite3_column_int64(stmt, 2);
     obj->has_background = sqlite3_column_int64(stmt, 3);
     obj->line_number = sqlite3_column_int64(stmt, 4);
@@ -312,13 +313,13 @@ int FeatureDef_select_by_id(sqlite3 *db, int64_t id, FeatureDef *obj) {
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->name)-1);
-    strncpy(obj->description, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->description)-1);
+    { const unsigned char *t_name = sqlite3_column_text(stmt, 0); snprintf(obj->name, sizeof(obj->name), "%s", t_name ? (const char*)t_name : ""); }
+    { const unsigned char *t_description = sqlite3_column_text(stmt, 1); snprintf(obj->description, sizeof(obj->description), "%s", t_description ? (const char*)t_description : ""); }
     obj->scenario_count = sqlite3_column_int64(stmt, 2);
     obj->rule_count = sqlite3_column_int64(stmt, 3);
     obj->has_background = sqlite3_column_int64(stmt, 4);
-    strncpy(obj->tags, (const char*)sqlite3_column_text(stmt, 5), sizeof(obj->tags)-1);
-    strncpy(obj->language, (const char*)sqlite3_column_text(stmt, 6), sizeof(obj->language)-1);
+    { const unsigned char *t_tags = sqlite3_column_text(stmt, 5); snprintf(obj->tags, sizeof(obj->tags), "%s", t_tags ? (const char*)t_tags : ""); }
+    { const unsigned char *t_language = sqlite3_column_text(stmt, 6); snprintf(obj->language, sizeof(obj->language), "%s", t_language ? (const char*)t_language : ""); }
     obj->line_number = sqlite3_column_int64(stmt, 7);
     sqlite3_finalize(stmt);
     return 0;
@@ -353,10 +354,10 @@ int FeatureStepPattern_select_by_id(sqlite3 *db, int64_t id, FeatureStepPattern 
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->pattern, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->pattern)-1);
-    strncpy(obj->function_name, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->function_name)-1);
+    { const unsigned char *t_pattern = sqlite3_column_text(stmt, 0); snprintf(obj->pattern, sizeof(obj->pattern), "%s", t_pattern ? (const char*)t_pattern : ""); }
+    { const unsigned char *t_function_name = sqlite3_column_text(stmt, 1); snprintf(obj->function_name, sizeof(obj->function_name), "%s", t_function_name ? (const char*)t_function_name : ""); }
     obj->param_count = sqlite3_column_int64(stmt, 2);
-    strncpy(obj->param_types, (const char*)sqlite3_column_text(stmt, 3), sizeof(obj->param_types)-1);
+    { const unsigned char *t_param_types = sqlite3_column_text(stmt, 3); snprintf(obj->param_types, sizeof(obj->param_types), "%s", t_param_types ? (const char*)t_param_types : ""); }
     sqlite3_finalize(stmt);
     return 0;
 }
@@ -394,11 +395,11 @@ int FeatureTestResult_select_by_id(sqlite3 *db, int64_t id, FeatureTestResult *o
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->scenario_name, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->scenario_name)-1);
+    { const unsigned char *t_scenario_name = sqlite3_column_text(stmt, 0); snprintf(obj->scenario_name, sizeof(obj->scenario_name), "%s", t_scenario_name ? (const char*)t_scenario_name : ""); }
     obj->step_index = sqlite3_column_int64(stmt, 1);
     obj->status = sqlite3_column_int64(stmt, 2);
     obj->duration_us = sqlite3_column_int64(stmt, 3);
-    strncpy(obj->error_message, (const char*)sqlite3_column_text(stmt, 4), sizeof(obj->error_message)-1);
+    { const unsigned char *t_error_message = sqlite3_column_text(stmt, 4); snprintf(obj->error_message, sizeof(obj->error_message), "%s", t_error_message ? (const char*)t_error_message : ""); }
     obj->line_number = sqlite3_column_int64(stmt, 5);
     sqlite3_finalize(stmt);
     return 0;
@@ -442,7 +443,7 @@ int FeatureParseState_select_by_id(sqlite3 *db, int64_t id, FeatureParseState *o
     obj->total_steps = sqlite3_column_int64(stmt, 2);
     obj->current_line = sqlite3_column_int64(stmt, 3);
     obj->error_code = sqlite3_column_int64(stmt, 4);
-    strncpy(obj->error_msg, (const char*)sqlite3_column_text(stmt, 5), sizeof(obj->error_msg)-1);
+    { const unsigned char *t_error_msg = sqlite3_column_text(stmt, 5); snprintf(obj->error_msg, sizeof(obj->error_msg), "%s", t_error_msg ? (const char*)t_error_msg : ""); }
     sqlite3_finalize(stmt);
     return 0;
 }
@@ -480,9 +481,9 @@ int FeatureGenConfig_select_by_id(sqlite3 *db, int64_t id, FeatureGenConfig *obj
     if (sqlite3_prepare_v2(db, sql, -1, &stmt, NULL) != SQLITE_OK) return -1;
     sqlite3_bind_int64(stmt, 1, id);
     if (sqlite3_step(stmt) != SQLITE_ROW) { sqlite3_finalize(stmt); return -1; }
-    strncpy(obj->input_path, (const char*)sqlite3_column_text(stmt, 0), sizeof(obj->input_path)-1);
-    strncpy(obj->output_dir, (const char*)sqlite3_column_text(stmt, 1), sizeof(obj->output_dir)-1);
-    strncpy(obj->test_framework, (const char*)sqlite3_column_text(stmt, 2), sizeof(obj->test_framework)-1);
+    { const unsigned char *t_input_path = sqlite3_column_text(stmt, 0); snprintf(obj->input_path, sizeof(obj->input_path), "%s", t_input_path ? (const char*)t_input_path : ""); }
+    { const unsigned char *t_output_dir = sqlite3_column_text(stmt, 1); snprintf(obj->output_dir, sizeof(obj->output_dir), "%s", t_output_dir ? (const char*)t_output_dir : ""); }
+    { const unsigned char *t_test_framework = sqlite3_column_text(stmt, 2); snprintf(obj->test_framework, sizeof(obj->test_framework), "%s", t_test_framework ? (const char*)t_test_framework : ""); }
     obj->generate_runner = sqlite3_column_int64(stmt, 3);
     obj->generate_skeletons = sqlite3_column_int64(stmt, 4);
     obj->strict_mode = sqlite3_column_int64(stmt, 5);
