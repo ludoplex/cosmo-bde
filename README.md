@@ -196,7 +196,7 @@ All paths lead to C. All C compiles with cosmocc to Actually Portable Executable
 # Clone and build
 git clone https://github.com/ludoplex/cosmo-bde.git
 cd cosmo-bde
-make toolchain   # once: pinned cosmocc 4.0.2, sha256-verified (cosmocc.mk)
+make toolchain   # once: pinned cosmocc 5.0.0, sha256-verified (cosmocc.mk)
 make             # APE build; native host-only build: make CC=cc
 
 # Run the example application

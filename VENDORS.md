@@ -10,7 +10,7 @@
 | File | Purpose |
 |------|---------|
 | README.md | Overview, philosophy, capabilities |
-| tool/cosmocc/README.md | Compiler toolchain (GCC 14.1.0 + Clang 19) |
+| tool/cosmocc/README.md | Compiler toolchain (GCC 16.2.0 + Clang 23) |
 | ape/README.md | APE binary format |
 | ape/loader.c | How APE loads on each platform |
 | libc/calls/ | Cross-platform syscall wrappers |
@@ -18,7 +18,7 @@
 
 **Critical knowledge:**
 - PE sections are ground truth (not ELF for x86-64)
-- cosmocc bundles GCC 14.1.0 (default) + Clang 19 (`-mclang`)
+- cosmocc bundles GCC 16.2.0 (default) + Clang 23 (`-mclang`)
 - ZipOS: `/zip/` virtual filesystem, zero-copy mmap
 - Platform detection: `IsWindows()`, `IsLinux()`, `IsXnu()`, etc.
 
@@ -155,7 +155,7 @@ The "Lemon bindings" pattern: lexgen + Lemon compose to parse ANY DSL → genera
 
 | Tool | Status | Notes |
 |------|--------|-------|
-| cosmocc | ✅ Required | GCC 14.1.0 + Clang 19 |
+| cosmocc | ✅ Required | GCC 16.2.0 + Clang 23 |
 | TinyCC (libtcc) | ❌ BANNED | "Invalid relocation entry" |
 | Binaryen | ✅ OK | Use ludoplex/binaryen |
 | Clang (cosmocc) | ✅ OK | `-mclang` flag, 3x faster C++ |

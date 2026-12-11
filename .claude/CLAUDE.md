@@ -51,7 +51,7 @@ All tools compile with cosmocc to APE (Actually Portable Executable).
 | Tool | Status | Notes |
 |------|--------|-------|
 | **TinyCC** | ❌ BANNED | "Invalid relocation entry" with cosmopolitan.a |
-| **cosmocc** | ✅ OK | Bundles Clang 19 + GCC 14.1.0 |
+| **cosmocc** | ✅ OK | Bundles Clang 23 + GCC 16.2.0 |
 | **libclang** | ⚠️ Avoid | Relocation issues |
 
 ## Format → Output Mapping (Ring 0)
