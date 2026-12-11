@@ -17,7 +17,7 @@ All Ring 0 and Ring 1 tools are built with [cosmocc](https://github.com/jart/cos
 ```bash
 # Install the pinned cosmocc (one-time; version + sha256 live in cosmocc.mk)
 make toolchain
-export PATH="$PWD/.cosmocc/4.0.2/bin:$PATH"
+export PATH="$PWD/.cosmocc/5.0.0/bin:$PATH"
 
 # Build portable tools
 make tools    # Ring 0: schemagen, lemon (APE)

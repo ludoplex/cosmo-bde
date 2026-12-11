@@ -77,8 +77,8 @@ sudo make livereload
 Install cosmocc:
 ```bash
 # pinned release; verify before unpacking
-curl -fsSLo /tmp/cosmocc-4.0.2.zip https://cosmo.zip/pub/cosmocc/cosmocc-4.0.2.zip
-echo "85b8c37a406d862e656ad4ec14be9f6ce474c1b436b9615e91a55208aced3f44  /tmp/cosmocc-4.0.2.zip" | shasum -a 256 -c -
-mkdir -p ~/.cosmo && unzip -q /tmp/cosmocc-4.0.2.zip -d ~/.cosmo
+curl -fsSLo /tmp/cosmocc-5.0.0.zip https://cosmo.zip/pub/cosmocc/cosmocc-5.0.0.zip
+echo "a452a98100902479a8f36eda9c2b5f99556784127799609b01bb4cffc345efe0  /tmp/cosmocc-5.0.0.zip" | shasum -a 256 -c -
+mkdir -p ~/.cosmo && unzip -q /tmp/cosmocc-5.0.0.zip -d ~/.cosmo
 export PATH="$HOME/.cosmo/bin:$PATH"
 ```
