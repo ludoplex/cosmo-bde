@@ -86,12 +86,14 @@ model/{tool}/*            →  gen/imported/{tool}/*
 
 ---
 
-## CI Workflows
+## Testing
 
-| Workflow | Purpose |
-|----------|---------|
-| `.github/workflows/repo-ci.yml` | Meta tests (developing this repo) |
-| `.github/workflows/template-ci.yml` | User tests (after template clone) |
+No hosted CI runs for this repository. Run the checks on your own machines before you push.
+
+| Command | Purpose |
+|---------|---------|
+| `./.forge/meta-test.sh` | Meta tests (developing this repo) |
+| `./scripts/test.sh` | User tests (after template clone) |
 
 ---
 

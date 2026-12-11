@@ -1,5 +1,5 @@
 # cosmocc.mk — the ONE place the Cosmopolitan toolchain is pinned.
-# Used by the Makefile (`make toolchain`) and the CI setup-cosmocc action.
+# Used by the Makefile (`make toolchain`).
 #
 # COSMOCC_SHA256 is the sha256 of cosmocc-$(COSMOCC_VERSION).zip
 # (441,763,966 bytes), the asset of the jart/cosmopolitan GitHub release

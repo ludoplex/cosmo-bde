@@ -282,66 +282,9 @@ fi
 
 echo
 
-# ── Suite 5: CI Workflow Syntax ───────────────────────────────────────────────
+# ── Suite 5: Documentation Completeness ───────────────────────────────────────
 
-echo "── Suite 5: CI Workflow Syntax ───────────────────────────────────────────────"
-
-log_test "repo-ci.yml exists"
-if [ -f .github/workflows/repo-ci.yml ]; then
-    log_pass
-else
-    log_skip "not created yet"
-fi
-
-log_test "template-ci.yml exists"
-if [ -f .github/workflows/template-ci.yml ]; then
-    log_pass
-else
-    log_skip "not created yet"
-fi
-
-log_test "repo-ci.yml has required keys"
-if [ -f .github/workflows/repo-ci.yml ]; then
-    if grep -q "^name:" .github/workflows/repo-ci.yml && \
-       grep -q "^on:" .github/workflows/repo-ci.yml && \
-       grep -q "^jobs:" .github/workflows/repo-ci.yml; then
-        log_pass
-    else
-        log_fail "missing required YAML keys"
-    fi
-else
-    log_skip "file missing"
-fi
-
-log_test "template-ci.yml has required keys"
-if [ -f .github/workflows/template-ci.yml ]; then
-    if grep -q "^name:" .github/workflows/template-ci.yml && \
-       grep -q "^on:" .github/workflows/template-ci.yml && \
-       grep -q "^jobs:" .github/workflows/template-ci.yml; then
-        log_pass
-    else
-        log_fail "missing required YAML keys"
-    fi
-else
-    log_skip "file missing"
-fi
-
-log_test "repo-ci.yml tests generators"
-if [ -f .github/workflows/repo-ci.yml ]; then
-    if grep -q "schemagen" .github/workflows/repo-ci.yml; then
-        log_pass
-    else
-        log_fail "no generator tests"
-    fi
-else
-    log_skip "file missing"
-fi
-
-echo
-
-# ── Suite 6: Documentation Completeness ───────────────────────────────────────
-
-echo "── Suite 6: Documentation Completeness ───────────────────────────────────────"
+echo "── Suite 5: Documentation Completeness ───────────────────────────────────────"
 
 log_test "README.md exists"
 if [ -f README.md ]; then
@@ -413,9 +356,9 @@ fi
 
 echo
 
-# ── Suite 7: Template Initialization ──────────────────────────────────────────
+# ── Suite 6: Template Initialization ──────────────────────────────────────────
 
-echo "── Suite 7: Template Initialization ──────────────────────────────────────────"
+echo "── Suite 6: Template Initialization ──────────────────────────────────────────"
 
 log_test "template-init.sh exists"
 if [ -f scripts/template-init.sh ]; then
@@ -461,9 +404,9 @@ fi
 
 echo
 
-# ── Suite 8: Composability Chain ──────────────────────────────────────────────
+# ── Suite 7: Composability Chain ──────────────────────────────────────────────
 
-echo "── Suite 8: Composability Chain ──────────────────────────────────────────────"
+echo "── Suite 7: Composability Chain ──────────────────────────────────────────────"
 
 log_test ".schema → .proto → (Ring 2 would compile)"
 if [ -f "$TEST_DIR/gen/example.proto" ]; then

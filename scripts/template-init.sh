@@ -66,7 +66,7 @@ cd "$ROOT_DIR"
 # Step 1: Clean up repo-development files (not needed by template users)
 log_step "Cleaning up repo-development files..."
 
-CLEANUP_FILES=".forge .forge-cache CONTRIBUTING.md .github/workflows/repo-ci.yml"
+CLEANUP_FILES=".forge .forge-cache CONTRIBUTING.md"
 CLEANUP_DIRS="strict-purist foss-visual commercial upstream templates examples"
 
 for item in $CLEANUP_FILES; do
@@ -82,13 +82,6 @@ for item in $CLEANUP_DIRS; do
         log_info "Removed: $item/ (legacy)"
     fi
 done
-
-# Rename repo-ci to just ci if template-ci exists
-if [ -f ".github/workflows/template-ci.yml" ]; then
-    mv .github/workflows/template-ci.yml .github/workflows/ci.yml 2>/dev/null || true
-    rm -f .github/workflows/repo-ci.yml 2>/dev/null || true
-    log_info "Configured CI workflow"
-fi
 
 echo
 

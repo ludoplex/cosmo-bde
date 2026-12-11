@@ -6,8 +6,8 @@
 
 | You Are... | Use This | CI Workflow | Tests |
 |------------|----------|-------------|-------|
-| **Developing cosmo-bde** | `.forge/` scripts | `repo-ci.yml` | `.forge/meta-test.sh` |
-| **Using the template** | `scripts/` | `template-ci.yml` | `scripts/test.sh` |
+| **Developing cosmo-bde** | `.forge/` scripts | `.forge/meta-test.sh` |
+| **Using the template** | `scripts/` | `scripts/test.sh` |
 
 ## Meta Scripts
 

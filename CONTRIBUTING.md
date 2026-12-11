@@ -4,10 +4,10 @@
 
 There are TWO distinct protocols depending on what you're doing:
 
-| You Are... | Protocol | CI | Tests | Docs |
-|------------|----------|-----|-------|------|
-| **Developing cosmo-bde** | Repo Protocol | `repo-ci.yml` | `.forge/meta-test.sh` | This file |
-| **Using the template** | Template Protocol | `template-ci.yml` | `scripts/test.sh` | `README.md` |
+| You Are... | Protocol | Tests | Docs |
+|------------|----------|-------|------|
+| **Developing cosmo-bde** | Repo Protocol | `.forge/meta-test.sh` | This file |
+| **Using the template** | Template Protocol | `scripts/test.sh` | `README.md` |
 
 ---
 
@@ -30,9 +30,6 @@ cosmo-bde/
 │   ├── meta-test.sh           # Test generators
 │   ├── meta-audit.sh          # Audit format coverage
 │   └── README.md              # Meta documentation
-├── .github/workflows/
-│   ├── repo-ci.yml            # CI for THIS repo
-│   └── template-ci.yml        # CI for template USERS
 ├── tools/                     # Ring 0 generators (what we're building)
 │   ├── schemagen.c            # Schema → C types
 │   ├── lemon.c                # Grammar → C parser
@@ -81,15 +78,19 @@ git commit -m "Improve schemagen: add --json flag"
 5. Add processing to `scripts/regen-all.sh`
 6. Create example in `specs/`
 
-### CI Checks (Repo)
+### Checks Before You Push (Repo)
 
-The `repo-ci.yml` workflow checks:
-- Generators compile
-- Generated code compiles
-- No drift in `gen/`
-- Meta-tests pass
-- APE build works
-- Documentation is complete
+No hosted CI runs for this repository. Run these on your own machines:
+
+```bash
+make toolchain                       # pinned cosmocc (cosmocc.mk)
+make tools && make verify            # generators compile, no drift in gen/
+make app && make run                 # APE build works
+make cosmo-src && make check         # unit tests, SQLite round-trip
+make CC=cc tools app check           # native build, needs libsqlite3-dev
+./.forge/meta-test.sh && ./.forge/meta-audit.sh
+sh .github/ci-kit/drift-gate.sh -C . -g 'python3 .github/ci-kit/manifest-gen.py .'
+```
 
 ---
 
@@ -116,13 +117,13 @@ cd my-project
 ./scripts/bde-workflow.sh build ape
 ```
 
-### CI Checks (Template)
+### Checks Before You Push (Template)
 
-The `template-ci.yml` workflow checks:
-- Build succeeds
-- No drift in `gen/`
-- Tests pass
-- Application runs
+```bash
+make tools && make verify   # no drift in gen/
+make app && make run        # build succeeds, application runs
+./scripts/test.sh           # tests pass
+```
 
 ---
 

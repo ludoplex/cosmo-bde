@@ -423,7 +423,6 @@ For developing cosmo-bde generators and infrastructure:
 | Component | Purpose |
 |-----------|---------|
 | `.forge/meta-test.sh` | Test generators, docs, structure |
-| `.github/workflows/repo-ci.yml` | CI for repo development |
 | `CONTRIBUTING.md` | Contribution guidelines |
 | `strict-purist/`, `foss-visual/` | Stack implementations |
 
@@ -441,7 +440,6 @@ For engineers using cosmo-bde as a GitHub template:
 | `scripts/template-init.sh` | Initialize project, remove repo-dev files |
 | `scripts/bde-workflow.sh` | BDE workflow commands |
 | `scripts/test.sh` | Test user's application |
-| `.github/workflows/ci.yml` | CI for user's project (renamed from template-ci.yml) |
 
 **Workflow:**
 ```
@@ -457,7 +455,6 @@ When a user clones the template and runs `./scripts/template-init.sh`:
 .forge/                           # Meta tests
 .forge-cache                      # Meta cache
 CONTRIBUTING.md                   # Repo contribution guide
-.github/workflows/repo-ci.yml     # Repo CI
 strict-purist/                    # Stack implementation
 foss-visual/                      # Stack implementation
 commercial/                       # Stack implementation
@@ -466,12 +463,14 @@ templates/                        # Template examples
 examples/                         # Usage examples
 ```
 
-### CI Workflow Separation
+### Test Separation
 
-| Workflow | Triggers | Tests |
-|----------|----------|-------|
-| `repo-ci.yml` | Changes to tools/, scripts/, .forge/ | Generators, meta-tests, APE build |
-| `template-ci.yml` | Push/PR to main | User app, drift check, BDD tests |
+No hosted CI runs for either protocol. Run the tests on your own machines.
+
+| Command | Run after | Tests |
+|---------|-----------|-------|
+| `./.forge/meta-test.sh` | Changes to tools/, scripts/, .forge/ | Generators, docs, template init |
+| `make verify && ./scripts/test.sh` | Changes to specs/ or src/ | Drift check, user app |
 
 ---
 

@@ -303,7 +303,7 @@ cosmo-bde/
 ```bash
 make              # Build Ring 0 tools + application
 make regen        # Auto-detect tools, regenerate all code
-make verify       # Regen + check for drift (CI gate)
+make verify       # Regen + check for drift (run before you push)
 make test         # Parse the BDD .feature files (step bodies in gen/testing are still stubs)
 make check        # Unit tests + SQLite round-trip (make cosmo-src first)
 make clean        # Remove build artifacts

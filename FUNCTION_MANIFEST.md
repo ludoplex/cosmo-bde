@@ -12,7 +12,7 @@ Indexed named declarations: 3651
 
 - Includes C/C++ functions, prototypes, types and #define macros; shell functions; Python functions/classes; SQL DDL.
 - Excludes third-party trees under `vendors/` (submodules and single-file libraries), build output (`build/`, `o/`) and `.github/`.
-- Regenerate with `python3 .github/ci-kit/manifest-gen.py .`; CI fails if the committed manifests drift (`.github/ci-kit/drift-gate.sh`).
+- Regenerate with `python3 .github/ci-kit/manifest-gen.py .`; `.github/ci-kit/drift-gate.sh` fails if the committed manifests drift; run it before you push.
 
 ## Directory Index
 

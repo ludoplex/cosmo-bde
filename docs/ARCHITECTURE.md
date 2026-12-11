@@ -353,54 +353,18 @@ See `docs/APE_LIVERELOAD.md` for detailed live reload documentation.
 
 ---
 
-## 7. CI/CD Pipeline
+## 7. Verification
+
+No hosted CI runs for this repository. Run the checks on your own machines before
+you push. The full list is in `CONTRIBUTING.md`.
 
 ```
-+-----------------------------------------------------------------------------+
-|                           CI/CD PIPELINE                                     |
-+-----------------------------------------------------------------------------+
-
-   .github/actions/setup-cosmocc/    (Composite Action - Shared)
-   +--------------------------------------------------------------------+
-   |  steps:                                                             |
-   |    - Cache .cosmocc (key: runner.os + hash of cosmocc.mk)           |
-   |    - make toolchain: pinned cosmocc, sha256-verified, if cache miss |
-   |    - Add .cosmocc/<version>/bin to PATH                             |
-   +--------------------------------------------------------------------+
-                                  |
-                +---------------- | ----------------+
-                |                 |                 |
-                v                 v                 v
-   +-------------------+ +-------------------+ +-------------------+
-   |    repo-ci.yml    | |  template-ci.yml  | |      ci.yml       |
-   |  (Meta Repo Dev)  | |  (Template Users) | |   (Main Build)    |
-   +-------------------+ +-------------------+ +-------------------+
-   |                   | |                   | |                   |
-   | Jobs:             | | Jobs:             | | Jobs:             |
-   | +-- generators    | | +-- build         | | +-- build (APE)   |
-   | |   Test schemagen| | |   make tools    | | |   cosmocc       |
-   | |   Test --all    | | |   make app      | | |   make tools    |
-   | |                 | | |   make run      | | |   make verify   |
-   | +-- composability | | |                 | | |   make app      |
-   | |   Test --proto  | | +-- drift         | | |   make e9studio |
-   | |   Test --fbs    | | |   make verify   | | |                 |
-   | |                 | | |                 | | +-- native        |
-   | +-- build         | | +-- ape (main)    | | |   System cc     |
-   | +-- meta-tests    | | |   Upload artifact| |   make run      |
-   | +-- ape-build     | | |                 | |                   |
-   | +-- docs          | | +-- bdd           | |                   |
-   | +-- template-init | | |   Feature files | |                   |
-   | +-- e9studio      | | |                 | |                   |
-   |     Integration   | | +-- livereload    | |                   |
-   |                   | | |   Build + test  | |                   |
-   +-------------------+ +-------------------+ +-------------------+
-
    DRIFT VERIFICATION (scripts/verify.sh):
    +--------------------------------------------------------------------+
    |  1. make regen                    <- Regenerate all from specs     |
    |  2. git diff --exit-code gen/     <- Check for uncommitted changes |
    |     (exclude GENERATOR_VERSION, REGEN_TIMESTAMP)                   |
-   |  3. Exit 1 if drift detected      <- CI fails, must commit gen/    |
+   |  3. Exit 1 if drift detected      <- Must commit gen/ before push  |
    |                                                                     |
    |  Purpose: Ensure gen/ always matches specs/ (no hidden changes)    |
    +--------------------------------------------------------------------+
@@ -431,11 +395,6 @@ See `docs/APE_LIVERELOAD.md` for detailed live reload documentation.
 |   |   +-- specs/                                                           |
 |   |   +-- gen/                                                             |
 |   |                                                                        |
-|   +-- .github/workflows/                                                   |
-|   |   +-- repo-ci.yml         <- Tests generators themselves               |
-|   |   +-- template-ci.yml     <- CI for template users (copied)            |
-|   |   +-- ci.yml              <- Main CI                                   |
-|   |                                                                        |
 |   +-- scripts/template-init.sh <- Transforms meta -> user project          |
 |   +-- templates/project/       <- Template files                           |
 +===========================================================================+
@@ -465,9 +424,6 @@ See `docs/APE_LIVERELOAD.md` for detailed live reload documentation.
 |   |   +-- schemagen           <- Pre-built APE tool                        |
 |   |   +-- app                 <- User's APE application                    |
 |   |                                                                        |
-|   +-- .github/workflows/                                                   |
-|   |   +-- ci.yml              <- Renamed from template-ci.yml              |
-|   |                                                                        |
 |   +-- Makefile                <- Same make targets work                    |
 +===========================================================================+
 
@@ -476,7 +432,7 @@ WORKFLOW IDENTICAL FOR BOTH:
    make tools   ->   make regen   ->   make verify   ->   make
        |                |                |               |
    Build Ring 0     Generate         Check drift      Build app
-   generators       from specs       (CI gate)        (APE)
+   generators       from specs     (before push)      (APE)
 ```
 
 ---
@@ -488,7 +444,7 @@ WORKFLOW IDENTICAL FOR BOTH:
 
 make tools      # Build Ring 0 generators (schemagen, lemon, etc.)
 make regen      # Regenerate all code from specs
-make verify     # Regen + drift check (CI gate)
+make verify     # Regen + drift check (before push)
 make            # Build application
 make run        # Execute application
 make test       # Run tests
